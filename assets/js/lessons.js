@@ -61,6 +61,15 @@ window.LAV_CLASSES = {
       sr: 'Osnovni principi dizajna korisničkog interfejsa i iskustva: hijerarhija, kontrast, heuristike, Fitsov i Hikov zakon i pristupačnost.',
       en: 'The basic principles of user interface and experience design: hierarchy, contrast, heuristics, Fitts\'s and Hick\'s laws and accessibility.'
     }
+  },
+  matematika: {
+    sr: 'Matematika',
+    en: 'Mathematics',
+    color: 'amber',
+    blurb: {
+      sr: 'Kvadratne nejednačine: znak trinoma, parabola, tablica znakova i zadaci sa parametrom.',
+      en: 'Quadratic inequalities: the sign of the trinomial, the parabola, the sign table and problems with a parameter.'
+    }
   }
 };
 
@@ -576,6 +585,20 @@ window.LAV_LESSONS = [
     summary: {
       sr: 'UI i UX, dizajn usmeren na korisnika, vizuelna hijerarhija i geštalt principi, kontrast boja, Nilsenove heuristike, Fitsov i Hikov zakon i pristupačnost.',
       en: 'UI and UX, user-centred design, visual hierarchy and the Gestalt principles, colour contrast, Nielsen\'s heuristics, Fitts\'s and Hick\'s laws and accessibility.'
+    },
+    tags: ['lab', 'formulas']
+  }
+,
+  {
+    slug: 'kvadratne-nejednacine',
+    cls: 'matematika',
+    date: '2026-12-09',
+    minutes: 25,
+    quiz: 'MAT01',
+    title: { sr: 'Kvadratne nejednačine', en: 'Quadratic inequalities' },
+    summary: {
+      sr: 'Znak kvadratnog trinoma, parabola i diskriminanta, postupak rešavanja, slučajevi D = 0 i D < 0, tablica znakova, racionalne nejednačine, sistemi i parametri.',
+      en: 'The sign of the quadratic trinomial, the parabola and the discriminant, how to solve, the cases D = 0 and D < 0, the sign table, rational inequalities, systems and parameters.'
     },
     tags: ['lab', 'formulas']
   }
