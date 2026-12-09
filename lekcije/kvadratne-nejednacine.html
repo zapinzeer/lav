@@ -1,0 +1,227 @@
+<!doctype html>
+<html lang="sr-Latn">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<meta name="description" content="Kvadratne nejednačine: znak kvadratnog trinoma, diskriminanta i parabola, postupak rešavanja, specijalni slučajevi, tablica znakova, racionalne nejednačine i parametri.">
+<title>Kvadratne nejednačine · lav</title>
+<script>try{var h=JSON.parse(localStorage.getItem("lav-hs"));if(h&&h.secure&&h.until>Date.now())document.documentElement.className+=" lav-locked"}catch(e){}</script>
+<script src="../assets/js/fingerprint-lock.js" data-lock></script>
+<link rel="icon" href="../assets/img/favicon.svg" type="image/svg+xml">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Archivo:wdth,wght@62..125,400..900&family=Atkinson+Hyperlegible+Next:ital,wght@0,400;0,700;1,400&family=IBM+Plex+Mono:wght@400;500;600&family=STIX+Two+Text:ital,wght@1,500;1,600&display=swap">
+<link rel="stylesheet" href="../assets/vendor/katex/katex.min.css">
+<link rel="stylesheet" href="../assets/css/lav.css">
+</head>
+<body data-nav="library">
+<div id="site-header"></div>
+
+<div class="wrap" id="lesson-top" data-slug="kvadratne-nejednacine">
+  <aside class="goals">
+    <p class="eyebrow"><span lang="sr">Posle ove lekcije umeš da</span><span lang="en">After this lesson you can</span></p>
+    <ul lang="sr"><li>prepoznaš kvadratnu nejednačinu i zapišeš njeno rešenje pomoću intervala;</li><li>iz znaka broja <span class="v">a</span> i diskriminante odrediš gde je kvadratni trinom pozitivan, a gde negativan;</li><li>rešiš svaku kvadratnu nejednačinu, i kada je D &gt; 0, i kada je D = 0 ili D &lt; 0;</li><li>tablicom znakova rešiš proizvod i količnik činilaca, sisteme nejednačina i zadatke sa parametrom.</li></ul>
+    <ul lang="en"><li>recognise a quadratic inequality and write its solution with intervals;</li><li>use the sign of <span class="v">a</span> and the discriminant to tell where a quadratic trinomial is positive and where it is negative;</li><li>solve any quadratic inequality, whether D &gt; 0, D = 0 or D &lt; 0;</li><li>use a sign table for products and quotients of factors, systems of inequalities and problems with a parameter.</li></ul>
+  </aside>
+</div>
+<nav class="lp-toc" data-slot="toc"></nav>
+
+<main class="wrap">
+
+<section class="sec" id="uvod" data-toc>
+  <div class="sec-head">
+    <p class="eyebrow"><b><span lang="sr">Deo 1</span><span lang="en">Part 1</span></b> · <span lang="sr">ideja</span><span lang="en">the idea</span></p>
+    <h2><span lang="sr">Šta je kvadratna nejednačina?</span><span lang="en">What is a quadratic inequality?</span></h2>
+  </div>
+  <div class="grid nolab">
+<div class="intro">
+<p lang="sr"><strong>Kvadratna nejednačina</strong> je nejednačina koja se svodi na jedan od četiri oblika, gde su <span class="v">a</span>, <span class="v">b</span> i <span class="v">c</span> realni brojevi i \( a \neq 0 \):</p>
+<p lang="en">A <strong>quadratic inequality</strong> is an inequality that can be brought to one of four forms, where <span class="v">a</span>, <span class="v">b</span> and <span class="v">c</span> are real numbers and \( a \neq 0 \):</p>
+<div class="formula"><div class="tex">\[ ax^2 + bx + c > 0 \qquad ax^2 + bx + c \ge 0 \qquad ax^2 + bx + c < 0 \qquad ax^2 + bx + c \le 0 \]</div></div>
+<p lang="sr">Kod kvadratne jednačine tražimo jedan ili dva broja. Kod nejednačine tražimo <strong>sve</strong> brojeve <span class="v">x</span> za koje je izraz pozitivan ili negativan. Takvih brojeva obično ima beskonačno mnogo, pa se rešenje zapisuje kao <strong>interval</strong> ili unija intervala.</p>
+<p lang="en">With a quadratic equation we look for one or two numbers. With an inequality we look for <strong>all</strong> numbers <span class="v">x</span> that make the expression positive or negative. There are usually infinitely many of them, so the solution is written as an <strong>interval</strong> or a union of intervals.</p>
+<p lang="sr">Ceo posao se zato svodi na jedno pitanje: <strong>kakvog je znaka kvadratni trinom</strong> \( ax^2 + bx + c \) za koje <span class="v">x</span>?</p>
+<p lang="en">So the whole job comes down to one question: <strong>what is the sign of the quadratic trinomial</strong> \( ax^2 + bx + c \) for which <span class="v">x</span>?</p>
+<div class="tbl-wrap"><table class="scale num"><caption><span lang="sr">Podsetnik: zapis intervala</span><span lang="en">Reminder: interval notation</span></caption><thead><tr><th><span lang="sr">Uslov</span><span lang="en">Condition</span></th><th><span lang="sr">Interval</span><span lang="en">Interval</span></th><th><span lang="sr">Krajevi</span><span lang="en">Ends</span></th></tr></thead><tbody><tr><td>\( 2 &lt; x &lt; 5 \)</td><td>\( (2, 5) \)</td><td><span lang="sr">bez krajeva, otvoren</span><span lang="en">ends excluded, open</span></td></tr><tr><td>\( 2 \le x \le 5 \)</td><td>\( [2, 5] \)</td><td><span lang="sr">sa krajevima, zatvoren</span><span lang="en">ends included, closed</span></td></tr><tr><td>\( x &lt; 2 \)</td><td>\( (-\infty, 2) \)</td><td><span lang="sr">beskonačnost je uvek sa oblom zagradom</span><span lang="en">infinity always takes a round bracket</span></td></tr><tr><td>\( x \ge 5 \)</td><td>\( [5, +\infty) \)</td><td><span lang="sr">5 je uključeno</span><span lang="en">5 is included</span></td></tr><tr><td><span lang="sr">svaki realan broj</span><span lang="en">every real number</span></td><td>\( \mathbb{R} = (-\infty, +\infty) \)</td><td>–</td></tr><tr><td><span lang="sr">nijedan broj</span><span lang="en">no number</span></td><td>\( \emptyset \)</td><td><span lang="sr">prazan skup</span><span lang="en">the empty set</span></td></tr></tbody></table></div>
+<details class="think"><summary><span lang="sr">Pomisli prvo: da li je x = 0 rešenje nejednačine x² − 4 &lt; 0? A x = 5?</span><span lang="en">Think first: is x = 0 a solution of x² − 4 &lt; 0? And x = 5?</span></summary><div class="ans"><p lang="sr">Za \( x = 0 \): \( 0 - 4 = -4 &lt; 0 \), pa jeste. Za \( x = 5 \): \( 25 - 4 = 21 \), što nije manje od nule, pa nije. Proba pojedinačnih brojeva je korisna za proveru, ali ne može da nađe <em>sva</em> rešenja. Za to nam treba parabola.</p>
+<p lang="en">For \( x = 0 \): \( 0 - 4 = -4 &lt; 0 \), so it is. For \( x = 5 \): \( 25 - 4 = 21 \), which is not less than zero, so it is not. Trying single numbers is useful for checking, but it cannot find <em>all</em> solutions. For that we need the parabola.</p></div></details>
+</div>
+  </div>
+</section>
+
+<section class="sec" id="parabola" data-toc>
+  <div class="sec-head">
+    <p class="eyebrow"><b><span lang="sr">Deo 2</span><span lang="en">Part 2</span></b> · <span lang="sr">slika govori</span><span lang="en">the picture tells</span></p>
+    <h2><span lang="sr">Parabola i znak trinoma</span><span lang="en">The parabola and the sign of the trinomial</span></h2>
+  </div>
+  <div class="grid">
+<div class="intro">
+<p lang="sr">Grafik funkcije \( y = ax^2 + bx + c \) je <strong>parabola</strong>. Tamo gde je parabola <strong>iznad x-ose</strong>, trinom je pozitivan; gde je <strong>ispod</strong>, negativan; a gde <strong>seče x-osu</strong>, jednak je nuli. Te tačke su <strong>nule</strong> trinoma, odnosno rešenja jednačine \( ax^2 + bx + c = 0 \):</p>
+<p lang="en">The graph of \( y = ax^2 + bx + c \) is a <strong>parabola</strong>. Where the parabola is <strong>above the x-axis</strong>, the trinomial is positive; where it is <strong>below</strong>, negative; and where it <strong>crosses the x-axis</strong>, it equals zero. Those points are the <strong>roots</strong> of the trinomial, the solutions of \( ax^2 + bx + c = 0 \):</p>
+<div class="formula"><div class="tex">\[ D = b^2 - 4ac \qquad x_{1,2} = \frac{-b \pm \sqrt{D}}{2a} \]</div><dl class="legend"><div><dt>D</dt><dd><span lang="sr">diskriminanta: koliko nula ima trinom</span><span lang="en">discriminant: how many roots the trinomial has</span></dd></div><div><dt>a</dt><dd><span lang="sr">znak broja a: kuda je parabola otvorena</span><span lang="en">the sign of a: which way the parabola opens</span></dd></div></dl></div>
+<p lang="sr">Dve stvari su dovoljne da nacrtaš skicu: <strong>znak broja <span class="v">a</span></strong> (za \( a &gt; 0 \) parabola je otvorena nagore, za \( a &lt; 0 \) nadole) i <strong>znak diskriminante</strong> (\( D &gt; 0 \): dve nule, \( D = 0 \): jedna dvostruka nula, \( D &lt; 0 \): nema realnih nula).</p>
+<p lang="en">Two things are enough for a sketch: <strong>the sign of <span class="v">a</span></strong> (for \( a &gt; 0 \) the parabola opens upwards, for \( a &lt; 0 \) downwards) and <strong>the sign of the discriminant</strong> (\( D &gt; 0 \): two roots, \( D = 0 \): one double root, \( D &lt; 0 \): no real roots).</p>
+</div><figure class="lab" id="lab-qineq">
+<div class="viewport" style="aspect-ratio:400/300"><canvas tabindex="0" aria-label="Parabola y = ax² + bx + c sa označenim rešenjem nejednačine na x-osi / the parabola y = ax² + bx + c with the solution of the inequality marked on the x-axis"></canvas><span class="hint"><span lang="sr">Menjaj a, b, c i znak</span><span lang="en">Change a, b, c and the sign</span></span></div>
+<div class="controls">
+<div class="ctl"><label for="q-a">a</label><output id="q-a-out" for="q-a"></output><input type="range" id="q-a" min="-3" max="3" step="0.5" value="1" data-last="1"></div>
+<div class="ctl"><label for="q-b">b</label><output id="q-b-out" for="q-b"></output><input type="range" id="q-b" min="-6" max="6" step="0.5" value="-2"></div>
+<div class="ctl"><label for="q-c">c</label><output id="q-c-out" for="q-c"></output><input type="range" id="q-c" min="-6" max="6" step="0.5" value="-3"></div>
+<div class="btns"><span class="lbl"><span lang="sr">Znak</span><span lang="en">Sign</span></span><div class="seg" id="q-rel" role="group"><button type="button" data-v="gt" aria-pressed="true">&gt; 0</button><button type="button" data-v="ge" aria-pressed="false">≥ 0</button><button type="button" data-v="lt" aria-pressed="false">&lt; 0</button><button type="button" data-v="le" aria-pressed="false">≤ 0</button></div></div>
+<div class="btns"><span class="lbl"><span lang="sr">Primeri</span><span lang="en">Examples</span></span><button type="button" class="btn" data-preset="1,-5,6,lt">x² − 5x + 6 &lt; 0</button><button type="button" class="btn" data-preset="-1,4,-3,gt">−x² + 4x − 3 &gt; 0</button><button type="button" class="btn" data-preset="1,-4,4,gt">x² − 4x + 4 &gt; 0</button><button type="button" class="btn" data-preset="1,1,1,lt">x² + x + 1 &lt; 0</button></div>
+</div>
+<div class="readout" aria-live="polite"><div class="calc" id="q-calc"></div><div class="result" id="q-result"></div><div class="calc" id="q-note"></div></div>
+<figcaption><span lang="sr">Plava kriva je parabola, žuta tačka T njeno teme. Zeleno je obojen deo gde trinom ima traženi znak, a debela zelena linija na x-osi je rešenje. Puna tačka znači da nula ulazi u rešenje (≥ ili ≤), a prazan kružić da ne ulazi (&gt; ili &lt;).</span><span lang="en">The blue curve is the parabola, the yellow point T its vertex. The part where the trinomial has the required sign is shaded green, and the thick green line on the x-axis is the solution. A filled dot means the root belongs to the solution (≥ or ≤), and an empty circle means it does not (&gt; or &lt;).</span></figcaption>
+</figure><div class="rest">
+<div class="rule-box green"><p class="eyebrow"><span lang="sr">Glavno pravilo</span><span lang="en">The main rule</span></p><p lang="sr">Ako trinom ima dve nule \( x_1 &lt; x_2 \), onda <strong>van nula ima znak broja <span class="v">a</span></strong>, a <strong>između nula suprotan znak</strong>. Za \( a &gt; 0 \): pozitivan je van nula, negativan između njih.</p>
+<p lang="en">If the trinomial has two roots \( x_1 &lt; x_2 \), then <strong>outside the roots it has the sign of <span class="v">a</span></strong>, and <strong>between the roots the opposite sign</strong>. For \( a &gt; 0 \): positive outside the roots, negative between them.</p></div>
+<details class="think"><summary><span lang="sr">Pomisli prvo: zašto je u laboratoriji a = 0 preskočeno?</span><span lang="en">Think first: why does the lab skip a = 0?</span></summary><div class="ans"><p lang="sr">Za \( a = 0 \) nema člana sa \( x^2 \), pa izraz \( bx + c \) više nije kvadratni, nego linearni. Grafik je prava, a ne parabola, i rešava se kao linearna nejednačina.</p>
+<p lang="en">For \( a = 0 \) there is no \( x^2 \) term, so \( bx + c \) is no longer quadratic but linear. The graph is a line, not a parabola, and it is solved as a linear inequality.</p></div></details>
+</div>
+  </div>
+</section>
+
+<section class="sec" id="postupak" data-toc>
+  <div class="sec-head">
+    <p class="eyebrow"><b><span lang="sr">Deo 3</span><span lang="en">Part 3</span></b> · <span lang="sr">korak po korak</span><span lang="en">step by step</span></p>
+    <h2><span lang="sr">Postupak rešavanja</span><span lang="en">How to solve one</span></h2>
+  </div>
+  <div class="grid nolab">
+<div class="intro">
+<ol class="steps-inline" lang="sr"><li><span><b>Sve na levu stranu.</b> Prebaci sve članove levo, tako da desno ostane 0, i sredi trinom.</span></li><li><span><b>Po želji napravi a &gt; 0.</b> Ako je \( a &lt; 0 \), pomnoži celu nejednačinu sa −1 i <strong>okreni znak nejednakosti</strong>.</span></li><li><span><b>Nađi nule.</b> Izračunaj \( D \) i nule \( x_1, x_2 \), ili rastavi trinom na činioce.</span></li><li><span><b>Skiciraj parabolu.</b> Dovoljni su smer otvaranja i nule na x-osi.</span></li><li><span><b>Pročitaj rešenje.</b> Za &gt; ili ≥ uzmi delove iznad ose, za &lt; ili ≤ delove ispod. Kod ≥ i ≤ nule ulaze u rešenje (uglaste zagrade), kod &gt; i &lt; ne ulaze (oble zagrade).</span></li></ol>
+<ol class="steps-inline" lang="en"><li><span><b>Everything to the left.</b> Move all terms to the left so that 0 is on the right, and simplify the trinomial.</span></li><li><span><b>Optionally make a &gt; 0.</b> If \( a &lt; 0 \), multiply the whole inequality by −1 and <strong>flip the inequality sign</strong>.</span></li><li><span><b>Find the roots.</b> Work out \( D \) and the roots \( x_1, x_2 \), or factor the trinomial.</span></li><li><span><b>Sketch the parabola.</b> The direction it opens and the roots on the x-axis are enough.</span></li><li><span><b>Read off the solution.</b> For &gt; or ≥ take the parts above the axis, for &lt; or ≤ the parts below. With ≥ and ≤ the roots belong to the solution (square brackets), with &gt; and &lt; they do not (round brackets).</span></li></ol>
+</div><div class="rest">
+<p lang="sr">Primer: \( x^2 - 5x + 6 &lt; 0 \). Diskriminanta je \( D = 25 - 24 = 1 \), nule su \( x_1 = 2 \) i \( x_2 = 3 \). Parabola je otvorena nagore, pa je ispod ose samo između nula:</p>
+<p lang="en">Example: \( x^2 - 5x + 6 &lt; 0 \). The discriminant is \( D = 25 - 24 = 1 \), the roots are \( x_1 = 2 \) and \( x_2 = 3 \). The parabola opens upwards, so it is below the axis only between the roots:</p>
+<div class="formula"><div class="tex">\[ x^2 - 5x + 6 &lt; 0 \iff 2 &lt; x &lt; 3 \iff x \in (2, 3) \]</div></div>
+<div class="tbl-wrap"><table class="scale num"><caption><span lang="sr">Rešenja za a &gt; 0 i D &gt; 0, nule x₁ &lt; x₂</span><span lang="en">Solutions for a &gt; 0 and D &gt; 0, roots x₁ &lt; x₂</span></caption><thead><tr><th><span lang="sr">Nejednačina</span><span lang="en">Inequality</span></th><th><span lang="sr">Rešenje</span><span lang="en">Solution</span></th><th><span lang="sr">Gde</span><span lang="en">Where</span></th></tr></thead><tbody><tr><td>\( ax^2 + bx + c &gt; 0 \)</td><td>\( (-\infty, x_1) \cup (x_2, +\infty) \)</td><td><span lang="sr">van nula</span><span lang="en">outside the roots</span></td></tr><tr><td>\( ax^2 + bx + c \ge 0 \)</td><td>\( (-\infty, x_1] \cup [x_2, +\infty) \)</td><td><span lang="sr">van nula, sa nulama</span><span lang="en">outside, roots included</span></td></tr><tr><td>\( ax^2 + bx + c &lt; 0 \)</td><td>\( (x_1, x_2) \)</td><td><span lang="sr">između nula</span><span lang="en">between the roots</span></td></tr><tr><td>\( ax^2 + bx + c \le 0 \)</td><td>\( [x_1, x_2] \)</td><td><span lang="sr">između nula, sa nulama</span><span lang="en">between, roots included</span></td></tr></tbody></table></div>
+<p lang="sr">Ako je \( a &lt; 0 \), sve se okreće: trinom je pozitivan <em>između</em> nula, a negativan <em>van</em> njih. Zato je najsigurnije da odmah pomnožiš sa −1 i radiš sa \( a &gt; 0 \).</p>
+<p lang="en">If \( a &lt; 0 \), everything turns around: the trinomial is positive <em>between</em> the roots and negative <em>outside</em> them. That is why it is safest to multiply by −1 straight away and work with \( a &gt; 0 \).</p>
+</div>
+  </div>
+</section>
+
+<section class="sec" id="specijalni" data-toc>
+  <div class="sec-head">
+    <p class="eyebrow"><b><span lang="sr">Deo 4</span><span lang="en">Part 4</span></b> · <span lang="sr">D = 0 i D &lt; 0</span><span lang="en">D = 0 and D &lt; 0</span></p>
+    <h2><span lang="sr">Kada parabola ne seče osu</span><span lang="en">When the parabola does not cross the axis</span></h2>
+  </div>
+  <div class="grid nolab">
+<div class="intro">
+<p lang="sr">Za \( D = 0 \) parabola samo <strong>dodiruje</strong> x-osu u tački \( x_0 = -\frac{b}{2a} \), a trinom je potpun kvadrat: \( a(x - x_0)^2 \). Za \( D &lt; 0 \) parabola je <strong>cela</strong> iznad ili cela ispod ose. U oba slučaja trinom ima <strong>znak broja <span class="v">a</span></strong> svuda (osim u \( x_0 \), gde je nula).</p>
+<p lang="en">For \( D = 0 \) the parabola only <strong>touches</strong> the x-axis at \( x_0 = -\frac{b}{2a} \), and the trinomial is a perfect square: \( a(x - x_0)^2 \). For \( D &lt; 0 \) the parabola is <strong>entirely</strong> above or entirely below the axis. In both cases the trinomial has <strong>the sign of <span class="v">a</span></strong> everywhere (except at \( x_0 \), where it is zero).</p>
+<div class="tbl-wrap"><table class="scale num"><caption><span lang="sr">Sva rešenja za a &gt; 0</span><span lang="en">All solutions for a &gt; 0</span></caption><thead><tr><th></th><th>\( &gt; 0 \)</th><th>\( \ge 0 \)</th><th>\( &lt; 0 \)</th><th>\( \le 0 \)</th></tr></thead><tbody><tr><td>\( D &gt; 0 \)</td><td>\( (-\infty, x_1) \cup (x_2, +\infty) \)</td><td>\( (-\infty, x_1] \cup [x_2, +\infty) \)</td><td>\( (x_1, x_2) \)</td><td>\( [x_1, x_2] \)</td></tr><tr><td>\( D = 0 \)</td><td>\( \mathbb{R} \setminus \{x_0\} \)</td><td>\( \mathbb{R} \)</td><td>\( \emptyset \)</td><td>\( \{x_0\} \)</td></tr><tr><td>\( D &lt; 0 \)</td><td>\( \mathbb{R} \)</td><td>\( \mathbb{R} \)</td><td>\( \emptyset \)</td><td>\( \emptyset \)</td></tr></tbody></table></div>
+</div><div class="rest">
+<div class="cases"><div><p class="h">x² − 6x + 9 &gt; 0</p><p class="note" lang="sr">\( D = 36 - 36 = 0 \), trinom je \( (x - 3)^2 \). Kvadrat je pozitivan svuda osim za \( x = 3 \): rešenje je \( \mathbb{R} \setminus \{3\} \).</p><p class="note" lang="en">\( D = 36 - 36 = 0 \), the trinomial is \( (x - 3)^2 \). A square is positive everywhere except at \( x = 3 \): the solution is \( \mathbb{R} \setminus \{3\} \).</p></div><div><p class="h">x² + x + 1 &lt; 0</p><p class="note" lang="sr">\( D = 1 - 4 = -3 &lt; 0 \) i \( a = 1 &gt; 0 \): parabola je cela iznad ose, pa nikad nije negativna. Rešenje je \( \emptyset \).</p><p class="note" lang="en">\( D = 1 - 4 = -3 &lt; 0 \) and \( a = 1 &gt; 0 \): the parabola is entirely above the axis, so it is never negative. The solution is \( \emptyset \).</p></div></div>
+<details class="think"><summary><span lang="sr">Pomisli prvo: koje je rešenje nejednačine −x² − 2 &lt; 0?</span><span lang="en">Think first: what is the solution of −x² − 2 &lt; 0?</span></summary><div class="ans"><p lang="sr">\( a = -1 &lt; 0 \) i \( D = 0 - 8 &lt; 0 \): parabola je cela ispod ose, pa je izraz negativan za svako <span class="v">x</span>. Rešenje je \( \mathbb{R} \). Isto se vidi i bez računa: \( -x^2 - 2 \le -2 \).</p>
+<p lang="en">\( a = -1 &lt; 0 \) and \( D = 0 - 8 &lt; 0 \): the parabola is entirely below the axis, so the expression is negative for every <span class="v">x</span>. The solution is \( \mathbb{R} \). You can also see it without any working: \( -x^2 - 2 \le -2 \).</p></div></details>
+</div>
+  </div>
+</section>
+
+<section class="sec" id="znak" data-toc>
+  <div class="sec-head">
+    <p class="eyebrow"><b><span lang="sr">Deo 5</span><span lang="en">Part 5</span></b> · <span lang="sr">činioci</span><span lang="en">factors</span></p>
+    <h2><span lang="sr">Tablica znakova i racionalne nejednačine</span><span lang="en">The sign table and rational inequalities</span></h2>
+  </div>
+  <div class="grid nolab">
+<div class="intro">
+<p lang="sr">Kada trinom ima nule, može se rastaviti na činioce:</p>
+<p lang="en">When the trinomial has roots, it can be factored:</p>
+<div class="formula"><div class="tex">\[ ax^2 + bx + c = a(x - x_1)(x - x_2) \]</div></div>
+<p lang="sr">Proizvod je pozitivan kada ima paran broj negativnih činilaca, a negativan kada ih ima neparan broj. To se pregledno vidi u <strong>tablici znakova</strong>: nule dele brojnu pravu na delove, a u svakom delu svaki činilac ima stalan znak.</p>
+<p lang="en">A product is positive when it has an even number of negative factors and negative when it has an odd number. This is shown neatly in a <strong>sign table</strong>: the roots split the number line into pieces, and in each piece every factor has a constant sign.</p>
+<div class="tbl-wrap"><table class="scale num"><caption><span lang="sr">Tablica znakova za (x + 1)(x − 4) ≥ 0</span><span lang="en">Sign table for (x + 1)(x − 4) ≥ 0</span></caption><thead><tr><th></th><th>\( (-\infty, -1) \)</th><th>\( -1 \)</th><th>\( (-1, 4) \)</th><th>\( 4 \)</th><th>\( (4, +\infty) \)</th></tr></thead><tbody><tr><td>\( x + 1 \)</td><td>−</td><td>0</td><td>+</td><td>+</td><td>+</td></tr><tr><td>\( x - 4 \)</td><td>−</td><td>−</td><td>−</td><td>0</td><td>+</td></tr><tr><td><b><span lang="sr">proizvod</span><span lang="en">product</span></b></td><td><b>+</b></td><td><b>0</b></td><td><b>−</b></td><td><b>0</b></td><td><b>+</b></td></tr></tbody></table></div>
+<p lang="sr">Tražimo ≥ 0, pa uzimamo plus i nule: \( x \in (-\infty, -1] \cup [4, +\infty) \).</p>
+<p lang="en">We want ≥ 0, so we take the pluses and the zeros: \( x \in (-\infty, -1] \cup [4, +\infty) \).</p>
+</div><div class="rest">
+<p lang="sr"><strong>Racionalne nejednačine</strong> imaju nepoznatu u imeniocu, na primer \( \dfrac{x - 3}{x + 2} \le 0 \). Količnik ima isti znak kao proizvod \( (x - 3)(x + 2) \), pa se rešava istom tablicom, uz jedan dodatni uslov: <strong>imenilac ne sme biti nula</strong>.</p>
+<p lang="en"><strong>Rational inequalities</strong> have the unknown in the denominator, for example \( \dfrac{x - 3}{x + 2} \le 0 \). The quotient has the same sign as the product \( (x - 3)(x + 2) \), so it is solved with the same table, with one extra condition: <strong>the denominator must not be zero</strong>.</p>
+<div class="formula"><div class="tex">\[ \frac{x - 3}{x + 2} \le 0 \iff -2 &lt; x \le 3 \iff x \in (-2, 3] \]</div></div>
+<div class="rule-box"><p class="eyebrow"><span lang="sr">Ne množi imeniocem</span><span lang="en">Do not multiply by the denominator</span></p><p lang="sr">Ne znamo da li je \( x + 2 \) pozitivno ili negativno, pa ne znamo ni da li treba okrenuti znak. Zato se nejednačina ne množi imeniocem: sve se prebaci na jednu stranu, svede na jedan razlomak i poredi sa nulom.</p>
+<p lang="en">We do not know whether \( x + 2 \) is positive or negative, so we do not know whether to flip the sign. That is why the inequality is not multiplied by the denominator: move everything to one side, bring it to a single fraction and compare it with zero.</p></div>
+</div>
+  </div>
+</section>
+
+<section class="sec" id="parametar" data-toc>
+  <div class="sec-head">
+    <p class="eyebrow"><b><span lang="sr">Deo 6</span><span lang="en">Part 6</span></b> · <span lang="sr">primena</span><span lang="en">applications</span></p>
+    <h2><span lang="sr">Parametri, sistemi i domen</span><span lang="en">Parameters, systems and domains</span></h2>
+  </div>
+  <div class="grid nolab">
+<div class="intro">
+<p lang="sr"><strong>Za svako x.</strong> Često se pita kada je trinom pozitivan (ili negativan) za <em>svaki</em> realan broj. Parabola tada ne sme da dodirne x-osu, a mora biti otvorena na pravu stranu:</p>
+<p lang="en"><strong>For every x.</strong> A common question is when a trinomial is positive (or negative) for <em>every</em> real number. The parabola must then not touch the x-axis, and it must open the right way:</p>
+<div class="formula"><div class="tex">\[ ax^2 + bx + c &gt; 0 \ \ \forall x \iff a &gt; 0 \ \wedge\ D &lt; 0 \qquad ax^2 + bx + c &lt; 0 \ \ \forall x \iff a &lt; 0 \ \wedge\ D &lt; 0 \]</div></div>
+<p lang="sr">Primer: za koje <span class="v">m</span> je \( x^2 + mx + 4 &gt; 0 \) za svako <span class="v">x</span>? Ovde je \( a = 1 &gt; 0 \), pa treba \( D = m^2 - 16 &lt; 0 \). To je opet kvadratna nejednačina, sada po <span class="v">m</span>: \( m \in (-4, 4) \). Ako parametar stoji uz \( x^2 \), slučaj kada je taj koeficijent nula proveri posebno.</p>
+<p lang="en">Example: for which <span class="v">m</span> is \( x^2 + mx + 4 &gt; 0 \) for every <span class="v">x</span>? Here \( a = 1 &gt; 0 \), so we need \( D = m^2 - 16 &lt; 0 \). That is again a quadratic inequality, now in <span class="v">m</span>: \( m \in (-4, 4) \). If the parameter multiplies \( x^2 \), check the case when that coefficient is zero separately.</p>
+</div><div class="rest">
+<p lang="sr"><strong>Sistem nejednačina.</strong> Svaku nejednačinu reši posebno, nacrtaj rešenja na istoj brojnoj pravoj i uzmi <strong>presek</strong>, jer moraju da važe obe istovremeno. Na primer, \( x^2 - 4 \ge 0 \) daje \( (-\infty, -2] \cup [2, +\infty) \), a \( x^2 - 2x - 8 &lt; 0 \) ima nule −2 i 4, pa daje \( (-2, 4) \). Presek je \( [2, 4) \).</p>
+<p lang="en"><strong>A system of inequalities.</strong> Solve each inequality separately, draw the solutions on the same number line and take the <strong>intersection</strong>, because both must hold at the same time. For example, \( x^2 - 4 \ge 0 \) gives \( (-\infty, -2] \cup [2, +\infty) \), and \( x^2 - 2x - 8 &lt; 0 \) has roots −2 and 4, so it gives \( (-2, 4) \). The intersection is \( [2, 4) \).</p>
+<p lang="sr"><strong>Domen funkcije.</strong> Kvadratni koren je definisan samo za nenegativne brojeve. Domen funkcije \( f(x) = \sqrt{6 + x - x^2} \) je zato rešenje nejednačine \( 6 + x - x^2 \ge 0 \), odnosno \( x^2 - x - 6 \le 0 \). Nule su −2 i 3, pa je domen \( [-2, 3] \).</p>
+<p lang="en"><strong>The domain of a function.</strong> The square root is defined only for non-negative numbers. So the domain of \( f(x) = \sqrt{6 + x - x^2} \) is the solution of \( 6 + x - x^2 \ge 0 \), that is \( x^2 - x - 6 \le 0 \). The roots are −2 and 3, so the domain is \( [-2, 3] \).</p>
+</div>
+  </div>
+</section>
+
+<section class="sec" id="primeri" data-toc>
+  <div class="sec-head">
+    <p class="eyebrow"><b><span lang="sr">Deo 7</span><span lang="en">Part 7</span></b> · <span lang="sr">vežbaj</span><span lang="en">practice</span></p>
+    <h2><span lang="sr">Rešeni primeri</span><span lang="en">Worked examples</span></h2>
+  </div>
+  <div class="grid nolab">
+<div class="rest">
+<div class="ex"><h4><span lang="sr">Primer 1 · nule koje nisu celi brojevi</span><span lang="en">Example 1 · roots that are not whole numbers</span></h4><p class="given" lang="sr">Reši: \( 2x^2 - 3x - 2 \ge 0 \).</p><p class="given" lang="en">Solve: \( 2x^2 - 3x - 2 \ge 0 \).</p><ol lang="sr"><li>\( D = (-3)^2 - 4\cdot 2\cdot(-2) = 9 + 16 = 25 \).</li><li>\( x_{1,2} = \dfrac{3 \pm 5}{4} \), pa je \( x_1 = -\frac{1}{2} \) i \( x_2 = 2 \).</li><li>\( a = 2 &gt; 0 \), tražimo ≥ 0: uzimamo van nula, zajedno sa nulama.</li></ol>
+<ol lang="en"><li>\( D = (-3)^2 - 4\cdot 2\cdot(-2) = 9 + 16 = 25 \).</li><li>\( x_{1,2} = \dfrac{3 \pm 5}{4} \), so \( x_1 = -\frac{1}{2} \) and \( x_2 = 2 \).</li><li>\( a = 2 &gt; 0 \), we want ≥ 0: take outside the roots, roots included.</li></ol><p class="answer">x ∈ (−∞, −1/2] ∪ [2, +∞)</p></div>
+<div class="ex"><h4><span lang="sr">Primer 2 · negativan vodeći koeficijent</span><span lang="en">Example 2 · a negative leading coefficient</span></h4><p class="given" lang="sr">Reši: \( -x^2 + 4x - 3 &gt; 0 \).</p><p class="given" lang="en">Solve: \( -x^2 + 4x - 3 &gt; 0 \).</p><ol lang="sr"><li>Pomnoži sa −1 i okreni znak: \( x^2 - 4x + 3 &lt; 0 \).</li><li>\( x^2 - 4x + 3 = (x - 1)(x - 3) \), nule su 1 i 3.</li><li>Sada je \( a &gt; 0 \) i tražimo &lt; 0: između nula, bez njih.</li></ol>
+<ol lang="en"><li>Multiply by −1 and flip the sign: \( x^2 - 4x + 3 &lt; 0 \).</li><li>\( x^2 - 4x + 3 = (x - 1)(x - 3) \), the roots are 1 and 3.</li><li>Now \( a &gt; 0 \) and we want &lt; 0: between the roots, without them.</li></ol><p class="answer">x ∈ (1, 3)</p></div>
+<div class="ex"><h4><span lang="sr">Primer 3 · najpre sredi</span><span lang="en">Example 3 · tidy up first</span></h4><p class="given" lang="sr">Reši: \( x(x + 3) \le 2x + 6 \) i nađi koliko celih brojeva je rešenje.</p><p class="given" lang="en">Solve: \( x(x + 3) \le 2x + 6 \) and find how many integers are solutions.</p><ol lang="sr"><li>\( x^2 + 3x - 2x - 6 \le 0 \), odnosno \( x^2 + x - 6 \le 0 \).</li><li>\( D = 1 + 24 = 25 \), \( x_{1,2} = \dfrac{-1 \pm 5}{2} \): nule su −3 i 2.</li><li>\( a &gt; 0 \), ≤ 0: između nula, sa nulama, \( [-3, 2] \). Celi brojevi: −3, −2, −1, 0, 1, 2.</li></ol>
+<ol lang="en"><li>\( x^2 + 3x - 2x - 6 \le 0 \), that is \( x^2 + x - 6 \le 0 \).</li><li>\( D = 1 + 24 = 25 \), \( x_{1,2} = \dfrac{-1 \pm 5}{2} \): the roots are −3 and 2.</li><li>\( a &gt; 0 \), ≤ 0: between the roots, included, \( [-3, 2] \). Integers: −3, −2, −1, 0, 1, 2.</li></ol><p class="answer"><span lang="sr">x ∈ [−3, 2], ukupno 6 celih brojeva</span><span lang="en">x ∈ [−3, 2], six integers in total</span></p></div>
+<div class="ex"><h4><span lang="sr">Primer 4 · racionalna nejednačina</span><span lang="en">Example 4 · a rational inequality</span></h4><p class="given" lang="sr">Reši: \( \dfrac{2x - 1}{x - 3} &gt; 1 \).</p><p class="given" lang="en">Solve: \( \dfrac{2x - 1}{x - 3} &gt; 1 \).</p><ol lang="sr"><li>Ne množi sa \( x - 3 \). Prebaci 1 levo: \( \dfrac{2x - 1}{x - 3} - 1 &gt; 0 \).</li><li>Zajednički imenilac: \( \dfrac{2x - 1 - (x - 3)}{x - 3} = \dfrac{x + 2}{x - 3} &gt; 0 \).</li><li>Količnik je pozitivan kada brojilac i imenilac imaju isti znak, kao i proizvod \( (x + 2)(x - 3) \): van −2 i 3. Broj 3 je ionako zabranjen.</li></ol>
+<ol lang="en"><li>Do not multiply by \( x - 3 \). Move 1 to the left: \( \dfrac{2x - 1}{x - 3} - 1 &gt; 0 \).</li><li>Common denominator: \( \dfrac{2x - 1 - (x - 3)}{x - 3} = \dfrac{x + 2}{x - 3} &gt; 0 \).</li><li>The quotient is positive when numerator and denominator have the same sign, just like the product \( (x + 2)(x - 3) \): outside −2 and 3. The number 3 is forbidden anyway.</li></ol><p class="answer">x ∈ (−∞, −2) ∪ (3, +∞)</p></div>
+<div class="ex"><h4><span lang="sr">Primer 5 · parametar</span><span lang="en">Example 5 · a parameter</span></h4><p class="given" lang="sr">Za koje vrednosti <span class="v">m</span> važi \( x^2 - 2mx + 9 &gt; 0 \) za svako <span class="v">x</span>?</p><p class="given" lang="en">For which values of <span class="v">m</span> is \( x^2 - 2mx + 9 &gt; 0 \) for every <span class="v">x</span>?</p><ol lang="sr"><li>\( a = 1 &gt; 0 \), pa je dovoljno \( D &lt; 0 \).</li><li>\( D = (-2m)^2 - 4\cdot 1\cdot 9 = 4m^2 - 36 \).</li><li>\( 4m^2 - 36 &lt; 0 \iff m^2 &lt; 9 \iff -3 &lt; m &lt; 3 \).</li></ol>
+<ol lang="en"><li>\( a = 1 &gt; 0 \), so \( D &lt; 0 \) is enough.</li><li>\( D = (-2m)^2 - 4\cdot 1\cdot 9 = 4m^2 - 36 \).</li><li>\( 4m^2 - 36 &lt; 0 \iff m^2 &lt; 9 \iff -3 &lt; m &lt; 3 \).</li></ol><p class="answer">m ∈ (−3, 3)</p></div>
+</div>
+  </div>
+</section>
+
+<section class="sec" id="greske" data-toc>
+  <div class="sec-head">
+    <p class="eyebrow"><b><span lang="sr">Deo 8</span><span lang="en">Part 8</span></b> · <span lang="sr">pazi</span><span lang="en">watch out</span></p>
+    <h2><span lang="sr">Česte greške</span><span lang="en">Common mistakes</span></h2>
+  </div>
+  <div class="grid nolab">
+<div class="rest">
+<ul class="pitfalls" lang="sr"><li><div><b>Zaboravljeno okretanje znaka.</b> Pri množenju ili deljenju negativnim brojem znak nejednakosti se mora okrenuti: \( -x^2 + 1 &gt; 0 \) postaje \( x^2 - 1 &lt; 0 \).</div></li><li><div><b>Korenovanje obe strane.</b> Iz \( x^2 &lt; 9 \) ne sledi samo \( x &lt; 3 \). Tačno je \( -3 &lt; x &lt; 3 \), jer je i \( (-4)^2 = 16 &gt; 9 \).</div></li><li><div><b>Deljenje sa x.</b> Iz \( x^2 &gt; 3x \) ne sme se deliti sa <span class="v">x</span>, jer mu ne znamo znak. Tačno: \( x(x - 3) &gt; 0 \), pa \( x \in (-\infty, 0) \cup (3, +\infty) \).</div></li><li><div><b>„D &lt; 0, nema rešenja.”</b> Zavisi od znaka broja <span class="v">a</span> i znaka nejednakosti: \( x^2 + 1 &gt; 0 \) važi za svako <span class="v">x</span>.</div></li><li><div><b>Pogrešne zagrade.</b> Kod ≥ i ≤ nule ulaze u rešenje, kod &gt; i &lt; ne. Uz ∞ je uvek obla zagrada, a nula imenioca nikad ne ulazi u rešenje.</div></li></ul>
+<ul class="pitfalls" lang="en"><li><div><b>Forgetting to flip the sign.</b> When multiplying or dividing by a negative number the inequality sign must flip: \( -x^2 + 1 &gt; 0 \) becomes \( x^2 - 1 &lt; 0 \).</div></li><li><div><b>Taking the root of both sides.</b> \( x^2 &lt; 9 \) does not give just \( x &lt; 3 \). The correct answer is \( -3 &lt; x &lt; 3 \), because \( (-4)^2 = 16 &gt; 9 \) too.</div></li><li><div><b>Dividing by x.</b> In \( x^2 &gt; 3x \) you must not divide by <span class="v">x</span>, because its sign is unknown. Correct: \( x(x - 3) &gt; 0 \), so \( x \in (-\infty, 0) \cup (3, +\infty) \).</div></li><li><div><b>"D &lt; 0, no solution."</b> It depends on the sign of <span class="v">a</span> and on the inequality sign: \( x^2 + 1 &gt; 0 \) holds for every <span class="v">x</span>.</div></li><li><div><b>Wrong brackets.</b> With ≥ and ≤ the roots belong to the solution, with &gt; and &lt; they do not. Infinity always takes a round bracket, and a root of the denominator never belongs to the solution.</div></li></ul>
+</div>
+  </div>
+</section>
+
+<section class="sec" id="sazetak" data-toc>
+  <div class="sec-head">
+    <p class="eyebrow"><b><span lang="sr">Deo 9</span><span lang="en">Part 9</span></b></p>
+    <h2><span lang="sr">Sažetak</span><span lang="en">Summary</span></h2>
+  </div>
+  <div class="grid nolab">
+<div class="rest">
+<div class="summary"><ul lang="sr"><li>Kvadratna nejednačina se svodi na \( ax^2 + bx + c \) upoređeno sa nulom (&gt;, ≥, &lt;, ≤), uz \( a \neq 0 \); rešenje je skup, obično interval ili unija intervala.</li><li>Znak trinoma čitamo sa parabole: \( a \) kaže kuda je otvorena, \( D = b^2 - 4ac \) koliko puta seče x-osu.</li><li>Za \( D &gt; 0 \): van nula znak broja <span class="v">a</span>, između nula suprotan znak.</li><li>Za \( D = 0 \) i \( D &lt; 0 \) trinom svuda ima znak broja <span class="v">a</span> (osim u dvostrukoj nuli).</li><li>Množenje negativnim brojem okreće znak; ne deli se i ne množi izrazom čiji znak ne znaš.</li><li>Proizvodi i količnici se rešavaju tablicom znakova; nula imenioca nikad ne ulazi u rešenje.</li><li>Trinom je pozitivan za svako <span class="v">x</span> ako je \( a &gt; 0 \) i \( D &lt; 0 \); sistem nejednačina daje presek rešenja.</li></ul>
+<ul lang="en"><li>A quadratic inequality comes down to \( ax^2 + bx + c \) compared with zero (&gt;, ≥, &lt;, ≤), with \( a \neq 0 \); the solution is a set, usually an interval or a union of intervals.</li><li>We read the sign of the trinomial from the parabola: \( a \) says which way it opens, \( D = b^2 - 4ac \) how many times it crosses the x-axis.</li><li>For \( D &gt; 0 \): outside the roots the sign of <span class="v">a</span>, between them the opposite sign.</li><li>For \( D = 0 \) and \( D &lt; 0 \) the trinomial has the sign of <span class="v">a</span> everywhere (except at the double root).</li><li>Multiplying by a negative number flips the sign; do not divide or multiply by an expression whose sign you do not know.</li><li>Products and quotients are solved with a sign table; a root of the denominator never belongs to the solution.</li><li>A trinomial is positive for every <span class="v">x</span> if \( a &gt; 0 \) and \( D &lt; 0 \); a system of inequalities gives the intersection of the solutions.</li></ul></div>
+</div>
+  </div>
+</section>
+
+<section id="test" data-test="MAT01" data-toc data-toc-sr="Test" data-toc-en="Test"></section>
+<nav class="pager" data-slot="pager"></nav>
+</main>
+<div id="site-footer"></div>
+<script src="../config.js"></script>
+<script src="../assets/js/lessons.js"></script>
+<script src="../assets/vendor/katex/katex.min.js"></script>
+<script src="../assets/vendor/katex/auto-render.min.js"></script>
+<script src="../assets/js/core.js"></script>
+<script src="../assets/js/lab2d.js"></script>
+<script src="../assets/js/lessons/kvadratne-nejednacine.js"></script>
+</body>
+</html>
