@@ -1,0 +1,213 @@
+<!doctype html>
+<html lang="sr-Latn">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<meta name="description" content="Uzroci nestabilnosti radne tačke bipolarnog tranzistora (temperatura, rasipanje β, I_CBO) i načini stabilizacije: kolektorska povratna sprega, emitorski otpornik i razdelnik napona, faktor stabilnosti S.">
+<title>Uzroci nestabilnosti i stabilizacija radne tačke · lav</title>
+<script>try{var h=JSON.parse(localStorage.getItem("lav-hs"));if(h&&h.secure&&h.until>Date.now())document.documentElement.className+=" lav-locked"}catch(e){}</script>
+<script src="../assets/js/fingerprint-lock.js" data-lock></script>
+<link rel="icon" href="../assets/img/favicon.svg" type="image/svg+xml">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Archivo:wdth,wght@62..125,400..900&family=Atkinson+Hyperlegible+Next:ital,wght@0,400;0,700;1,400&family=IBM+Plex+Mono:wght@400;500;600&family=STIX+Two+Text:ital,wght@1,500;1,600&display=swap">
+<link rel="stylesheet" href="../assets/vendor/katex/katex.min.css">
+<link rel="stylesheet" href="../assets/css/lav.css">
+</head>
+<body data-nav="library">
+<div id="site-header"></div>
+
+<div class="wrap" id="lesson-top" data-slug="stabilizacija-radne-tacke">
+  <aside class="goals">
+    <p class="eyebrow"><span lang="sr">Posle ove lekcije umeš da</span><span lang="en">After this lesson you can</span></p>
+    <ul lang="sr"><li>nabrojiš uzroke zbog kojih se radna tačka tranzistora pomera;</li><li>objasniš zašto je fiksna polarizacija nestabilna i šta je termički beg;</li><li>opišeš tri načina stabilizacije i zašto razdelnik sa R<sub>E</sub> radi najbolje;</li><li>izračunaš radnu tačku kola sa razdelnikom i faktor stabilnosti S.</li></ul>
+    <ul lang="en"><li>list the causes that make the operating point of a transistor move;</li><li>explain why fixed bias is unstable and what thermal runaway is;</li><li>describe three ways of stabilizing and why a divider with R<sub>E</sub> works best;</li><li>calculate the operating point of a divider-biased circuit and the stability factor S.</li></ul>
+  </aside>
+</div>
+<nav class="lp-toc" data-slot="toc"></nav>
+
+<main class="wrap">
+
+<section class="sec" id="uzroci" data-toc>
+  <div class="sec-head">
+    <p class="eyebrow"><b><span lang="sr">Deo 1</span><span lang="en">Part 1</span></b> · <span lang="sr">zašto Q beži</span><span lang="en">why Q wanders</span></p>
+    <h2><span lang="sr">Uzroci nestabilnosti</span><span lang="en">Causes of instability</span></h2>
+  </div>
+  <div class="grid nolab">
+<div class="intro">
+<p lang="sr">Radna tačka Q (I<sub>C</sub>, U<sub>CE</sub>) bira se tako da tranzistor radi u aktivnom režimu, najbolje negde na sredini radne prave. Tada signal može da se ljulja i gore i dole bez odsecanja. Problem je što se Q <strong>ne drži sama na mestu</strong>: ista šema daje drugu struju kada se tranzistor zagreje ili kada se zameni drugim primerkom istog tipa.</p>
+<p lang="en">The operating point Q (I<sub>C</sub>, U<sub>CE</sub>) is chosen so that the transistor works in the active mode, ideally somewhere in the middle of the load line. Then the signal can swing both up and down without clipping. The problem is that Q <strong>does not stay in place by itself</strong>: the same circuit gives a different current when the transistor warms up or when it is swapped for another sample of the same type.</p>
+<p lang="sr">Glavni uzroci su:</p>
+<p lang="en">The main causes are:</p>
+<ul class="steps-inline" lang="sr"><li><span><b>Rasipanje β.</b> Tranzistori istog tipa imaju vrlo različito pojačanje: za BC547B β je između 200 i 450. Zamena tranzistora može da udvostruči I<sub>C</sub>.</span></li><li><span><b>Temperatura menja β.</b> β raste sa temperaturom, otprilike 0,5–1 % po °C.</span></li><li><span><b>Temperatura menja U<sub>BE</sub>.</b> Za istu struju napon U<sub>BE</sub> opada oko 2 mV po °C.</span></li><li><span><b>Inverzna struja I<sub>CBO</sub>.</b> Struja curenja kolektorskog spoja se udvostručuje na svakih oko 10 °C. Kod silicijuma je mala (nA), kod germanijuma velika (μA).</span></li><li><span><b>Napajanje i starenje.</b> Promena U<sub>CC</sub> i starenje otpornika takođe pomeraju Q.</span></li></ul>
+<ul class="steps-inline" lang="en"><li><span><b>Spread of β.</b> Transistors of the same type have very different gains: for the BC547B β is between 200 and 450. Swapping the transistor can double I<sub>C</sub>.</span></li><li><span><b>Temperature changes β.</b> β grows with temperature, roughly 0.5–1 % per °C.</span></li><li><span><b>Temperature changes U<sub>BE</sub>.</b> For the same current U<sub>BE</sub> falls by about 2 mV per °C.</span></li><li><span><b>The reverse current I<sub>CBO</sub>.</b> The leakage current of the collector junction doubles every 10 °C or so. In silicon it is small (nA), in germanium large (μA).</span></li><li><span><b>Supply and ageing.</b> A change of U<sub>CC</sub> and ageing resistors also move Q.</span></li></ul>
+<div class="formula"><div class="tex">\[ \frac{\Delta U_{BE}}{\Delta T} \approx -2\ \mathrm{\frac{mV}{^\circ C}} \qquad I_{CBO}(T) = I_{CBO}(T_0)\cdot 2^{\frac{T - T_0}{10\,^\circ\mathrm{C}}} \]</div></div>
+</div>
+<div class="rest">
+<div class="rule-box violet"><p class="eyebrow"><span lang="sr">Termički beg</span><span lang="en">Thermal runaway</span></p><p lang="sr">Sve tri temperaturne promene povećavaju I<sub>C</sub>. Veća struja znači veću snagu P = U<sub>CE</sub>·I<sub>C</sub> na tranzistoru, on se još više zagreje, struja još više poraste… Ako ništa ne zaustavi ovaj krug, tranzistor se pregreje i uništi. To je <strong>termički beg</strong>, i zato je stabilizacija naročito važna kod tranzistora snage.</p>
+<p lang="en">All three temperature effects increase I<sub>C</sub>. A larger current means more power P = U<sub>CE</sub>·I<sub>C</sub> in the transistor, it heats up even more, the current grows even more… If nothing stops this loop, the transistor overheats and is destroyed. This is <strong>thermal runaway</strong>, and it is why stabilization matters especially for power transistors.</p></div>
+<details class="think"><summary><span lang="sr">Pomisli prvo: ako se Q pomeri skroz gore uz radnu pravu, šta se dešava sa signalom?</span><span lang="en">Think first: if Q moves all the way up the load line, what happens to the signal?</span></summary><div class="ans"><p lang="sr">Tranzistor ulazi u zasićenje (U<sub>CE</sub> ≈ 0,2 V). Donji deo izlaznog signala se odseca, pa je izlaz izobličen, a pri velikom pomeranju pojačavač potpuno prestaje da radi.</p>
+<p lang="en">The transistor goes into saturation (U<sub>CE</sub> ≈ 0.2 V). The lower part of the output signal is clipped, so the output is distorted, and with a large shift the amplifier stops working altogether.</p></div></details>
+</div>
+  </div>
+</section>
+
+<section class="sec" id="fiksna" data-toc>
+  <div class="sec-head">
+    <p class="eyebrow"><b><span lang="sr">Deo 2</span><span lang="en">Part 2</span></b> · <span lang="sr">jedan otpornik u bazi</span><span lang="en">one resistor in the base</span></p>
+    <h2><span lang="sr">Fiksna polarizacija</span><span lang="en">Fixed bias</span></h2>
+  </div>
+  <div class="grid nolab">
+<div class="intro">
+<p lang="sr">Najjednostavnije kolo dovodi struju u bazu preko jednog otpornika R<sub>B</sub> sa napajanja. Bazna struja je tada <strong>stalna</strong>, a kolektorska je β puta veća, uz doprinos struje curenja:</p>
+<p lang="en">The simplest circuit feeds current into the base through a single resistor R<sub>B</sub> from the supply. The base current is then <strong>constant</strong>, and the collector current is β times larger, plus the leakage current:</p>
+<div class="formula"><div class="tex">\[ I_B = \frac{U_{CC} - U_{BE}}{R_B} \qquad I_C = \beta I_B + (\beta + 1) I_{CBO} \]</div><dl class="legend"><div><dt>R<sub>B</sub></dt><dd><span lang="sr">otpornik u bazi, obično stotine kΩ</span><span lang="en">base resistor, usually hundreds of kΩ</span></dd><span class="unit">Ω</span></div><div><dt>I<sub>CBO</sub></dt><dd><span lang="sr">inverzna struja kolektorskog spoja</span><span lang="en">reverse current of the collector junction</span></dd><span class="unit">A</span></div></dl></div>
+<p lang="sr">Ništa u kolu ne „primećuje” da je struja porasla. Ako se β udvostruči, udvostruči se i I<sub>C</sub>, a I<sub>CBO</sub> se pojačava čak (β + 1) puta. Zato je fiksna polarizacija dobra samo za učenje i za prekidače, a ne za pojačavače.</p>
+<p lang="en">Nothing in the circuit "notices" that the current has grown. If β doubles, I<sub>C</sub> doubles too, and I<sub>CBO</sub> is amplified a full (β + 1) times. That is why fixed bias is fine only for learning and for switches, not for amplifiers.</p>
+</div>
+  </div>
+</section>
+
+<section class="sec" id="stabilizacija" data-toc>
+  <div class="sec-head">
+    <p class="eyebrow"><b><span lang="sr">Deo 3</span><span lang="en">Part 3</span></b> · <span lang="sr">negativna povratna sprega</span><span lang="en">negative feedback</span></p>
+    <h2><span lang="sr">Načini stabilizacije</span><span lang="en">Ways to stabilize</span></h2>
+  </div>
+  <div class="grid">
+<div class="intro">
+<p lang="sr">Ideja svih stabilizacija je ista: <strong>negativna povratna sprega</strong>. Kolo meri kolektorsku struju i, kada ona poraste, samo smanji baznu struju. Tri uobičajena kola su:</p>
+<p lang="en">The idea behind all stabilization is the same: <strong>negative feedback</strong>. The circuit senses the collector current and, when it grows, reduces the base current by itself. The three usual circuits are:</p>
+<ol class="steps-inline" lang="sr"><li><span><b>Kolektorska povratna sprega.</b> R<sub>B</sub> se vezuje sa kolektora, a ne sa U<sub>CC</sub>. Kada I<sub>C</sub> poraste, U<sub>CE</sub> padne, pa i I<sub>B</sub> padne: \( I_B = \frac{U_{CC} - U_{BE}}{R_B + (\beta + 1)R_C} \).</span></li><li><span><b>Emitorski otpornik R<sub>E</sub>.</b> Kada I<sub>C</sub> poraste, poraste i napon U<sub>E</sub> = I<sub>E</sub>R<sub>E</sub>. Napon na bazi je isti, pa se U<sub>BE</sub> smanji i tranzistor se „pritvori”.</span></li><li><span><b>Razdelnik napona i R<sub>E</sub>.</b> Otpornici R<sub>1</sub> i R<sub>2</sub> drže napon baze skoro stalnim, a R<sub>E</sub> radi kao gore. Ovo je najčešće i najstabilnije kolo.</span></li></ol>
+<ol class="steps-inline" lang="en"><li><span><b>Collector feedback.</b> R<sub>B</sub> is connected from the collector, not from U<sub>CC</sub>. When I<sub>C</sub> grows, U<sub>CE</sub> falls, so I<sub>B</sub> falls: \( I_B = \frac{U_{CC} - U_{BE}}{R_B + (\beta + 1)R_C} \).</span></li><li><span><b>An emitter resistor R<sub>E</sub>.</b> When I<sub>C</sub> grows, the voltage U<sub>E</sub> = I<sub>E</sub>R<sub>E</sub> grows too. The base voltage is the same, so U<sub>BE</sub> gets smaller and the transistor "closes" a little.</span></li><li><span><b>A voltage divider and R<sub>E</sub>.</b> The resistors R<sub>1</sub> and R<sub>2</sub> hold the base voltage almost constant, and R<sub>E</sub> works as above. This is the most common and most stable circuit.</span></li></ol>
+<p lang="sr">Za proračun razdelnik zamenjujemo Tevenenovim izvorom U<sub>TH</sub> sa otpornošću R<sub>TH</sub>:</p>
+<p lang="en">For the calculation we replace the divider with a Thévenin source U<sub>TH</sub> with resistance R<sub>TH</sub>:</p>
+<div class="formula"><div class="tex">\[ U_{TH} = U_{CC}\frac{R_2}{R_1 + R_2} \qquad R_{TH} = \frac{R_1 R_2}{R_1 + R_2} \qquad I_B = \frac{U_{TH} - U_{BE}}{R_{TH} + (\beta + 1) R_E} \]</div><dl class="legend"><div><dt>U<sub>TH</sub></dt><dd><span lang="sr">napon razdelnika bez opterećenja</span><span lang="en">open-circuit divider voltage</span></dd><span class="unit">V</span></div><div><dt>R<sub>TH</sub></dt><dd><span lang="sr">paralelna veza R<sub>1</sub> i R<sub>2</sub></span><span lang="en">R<sub>1</sub> and R<sub>2</sub> in parallel</span></dd><span class="unit">Ω</span></div><div><dt>R<sub>E</sub></dt><dd><span lang="sr">emitorski otpornik</span><span lang="en">emitter resistor</span></dd><span class="unit">Ω</span></div></dl></div>
+<p lang="sr">Kada je (β + 1)R<sub>E</sub> mnogo veće od R<sub>TH</sub>, β se skrati i ostaje \( I_C \approx \frac{U_{TH} - U_{BE}}{R_E} \): struja skoro ne zavisi od tranzistora.</p>
+<p lang="en">When (β + 1)R<sub>E</sub> is much larger than R<sub>TH</sub>, β cancels and what is left is \( I_C \approx \frac{U_{TH} - U_{BE}}{R_E} \): the current hardly depends on the transistor.</p>
+</div><figure class="lab" id="lab-st">
+<div class="plot"><canvas aria-label="Izlazne karakteristike, radna prava i radna tačka / output characteristics, the load line and the operating point"></canvas></div>
+<div class="plot short" style="margin-top:10px"><canvas aria-label="Kolektorska struja u zavisnosti od temperature za oba kola / collector current against temperature for both circuits"></canvas></div>
+<div class="controls">
+<div class="ctl"><label for="lab-st-t"><span lang="sr">Temperatura T</span><span lang="en">Temperature T</span></label><output id="lab-st-t-out" for="lab-st-t"></output><input type="range" id="lab-st-t" min="-20" max="100" step="5" value="25"></div>
+<div class="ctl"><label for="lab-st-beta"><span lang="sr">β primerka (na 25 °C)</span><span lang="en">β of the sample (at 25 °C)</span></label><output id="lab-st-beta-out" for="lab-st-beta"></output><input type="range" id="lab-st-beta" min="50" max="400" step="10" value="150"></div>
+<div class="btns">
+<span class="lbl"><span lang="sr">Kolo</span><span lang="en">Circuit</span></span>
+<div class="seg" id="lab-st-circ" role="group" aria-label="Kolo / Circuit">
+<button type="button" data-v="fix" aria-pressed="true"><span lang="sr">Fiksna polarizacija</span><span lang="en">Fixed bias</span></button>
+<button type="button" data-v="div" aria-pressed="false"><span lang="sr">Razdelnik + R<sub>E</sub></span><span lang="en">Divider + R<sub>E</sub></span></button>
+</div>
+</div>
+</div>
+<div class="readout" aria-live="polite"><div class="calc" id="lab-st-calc"></div><div class="result" id="lab-st-result"></div><div class="calc" id="lab-st-note"></div></div>
+<figcaption><span lang="sr">Oba kola su podešena na I<sub>C</sub> ≈ 2 mA pri 25 °C i β = 150 (U<sub>CC</sub> = 12 V, R<sub>C</sub> = 2,2 kΩ; fiksna: R<sub>B</sub> = 820 kΩ; razdelnik: R<sub>1</sub> = 39 kΩ, R<sub>2</sub> = 12 kΩ, R<sub>E</sub> = 1 kΩ). Gore je radna tačka na izlaznim karakteristikama, a bleda tačka Q₂₅ je početni položaj. Dole je I<sub>C</sub> u zavisnosti od temperature: crveno fiksna polarizacija, zeleno razdelnik. Probaj: (1) sa fiksnom polarizacijom povećaj β na 300 i gledaj kako Q juri ka zasićenju, (2) isto uradi sa razdelnikom, (3) pomeri temperaturu na 100 °C.</span><span lang="en">Both circuits are set to I<sub>C</sub> ≈ 2 mA at 25 °C and β = 150 (U<sub>CC</sub> = 12 V, R<sub>C</sub> = 2.2 kΩ; fixed: R<sub>B</sub> = 820 kΩ; divider: R<sub>1</sub> = 39 kΩ, R<sub>2</sub> = 12 kΩ, R<sub>E</sub> = 1 kΩ). At the top is the operating point on the output characteristics, and the faint point Q₂₅ is the starting position. At the bottom is I<sub>C</sub> against temperature: red is fixed bias, green the divider. Try: (1) with fixed bias raise β to 300 and watch Q rush towards saturation, (2) do the same with the divider, (3) move the temperature to 100 °C.</span></figcaption>
+</figure><div class="rest">
+<figure class="fig" style="max-width:420px">
+<svg class="dg" viewBox="0 0 300 260" role="img" aria-label="Pojačavač sa razdelnikom napona i emitorskim otpornikom / an amplifier with a voltage divider and an emitter resistor">
+<path class="w" d="M40 20H250M80 20V45M80 95V160M80 210V240M40 240H250M80 130H149M186 20V40M186 80V104M186 156V170M186 210V240M186 165H236V190M236 200V240"/>
+<rect class="box" x="72" y="45" width="16" height="50" rx="2"/>
+<rect class="box" x="72" y="160" width="16" height="50" rx="2"/>
+<rect class="box" x="178" y="40" width="16" height="40" rx="2"/>
+<rect class="box" x="178" y="170" width="16" height="40" rx="2"/>
+<circle class="thin" cx="168" cy="130" r="27"/>
+<path class="w" d="M152 114V146M152 122L186 104M152 138L186 156"/>
+<path class="wc" d="M168 147L182 154"/>
+<path class="w" style="stroke-width:3" d="M224 190H248M224 200H248"/>
+<circle class="fillk" cx="80" cy="130" r="3.5"/><circle class="fillk" cx="186" cy="165" r="3.5"/>
+<text class="sm" x="96" y="74">R<tspan dy="3" font-size="8">1</tspan></text>
+<text class="sm" x="96" y="190">R<tspan dy="3" font-size="8">2</tspan></text>
+<text class="sm" x="200" y="64">R<tspan dy="3" font-size="8">C</tspan></text>
+<text class="sm" x="160" y="194">R<tspan dy="3" font-size="8">E</tspan></text>
+<text class="sm" x="254" y="199">C<tspan dy="3" font-size="8">E</tspan></text>
+<text class="sm" x="40" y="14">+U<tspan dy="3" font-size="8">CC</tspan></text>
+<text class="sm mu" x="100" y="124">U<tspan dy="3" font-size="8">B</tspan></text>
+<text class="sm mu" x="196" y="160">U<tspan dy="3" font-size="8">E</tspan></text>
+</svg>
+<figcaption><span lang="sr">Pojačavač sa razdelnikom R<sub>1</sub>, R<sub>2</sub> i emitorskim otpornikom R<sub>E</sub>. Kondenzator C<sub>E</sub> kratko spaja R<sub>E</sub> za naizmenični signal, pa povratna sprega deluje samo na jednosmernu radnu tačku, a pojačanje signala ostaje veliko.</span><span lang="en">An amplifier with the divider R<sub>1</sub>, R<sub>2</sub> and an emitter resistor R<sub>E</sub>. The capacitor C<sub>E</sub> shorts R<sub>E</sub> for the AC signal, so the feedback acts only on the DC operating point and the signal gain stays large.</span></figcaption>
+</figure>
+<div class="rule-box blue"><p class="eyebrow"><span lang="sr">Termička kompenzacija</span><span lang="en">Thermal compensation</span></p><p lang="sr">Umesto R<sub>2</sub> (ili uz njega) može se staviti dioda ili termistor sa negativnim temperaturnim koeficijentom. Kada se zagreju, napon na njima opada zajedno sa U<sub>BE</sub>, pa se promena poništava. Tako se stabilizuju izlazni stepeni pojačavača snage.</p>
+<p lang="en">Instead of R<sub>2</sub> (or next to it) a diode or a thermistor with a negative temperature coefficient can be used. When they warm up, the voltage across them falls together with U<sub>BE</sub>, so the change cancels out. This is how the output stages of power amplifiers are stabilized.</p></div>
+</div>
+  </div>
+</section>
+
+<section class="sec" id="faktor" data-toc>
+  <div class="sec-head">
+    <p class="eyebrow"><b><span lang="sr">Deo 4</span><span lang="en">Part 4</span></b> · <span lang="sr">koliko je kolo dobro</span><span lang="en">how good the circuit is</span></p>
+    <h2><span lang="sr">Faktor stabilnosti S</span><span lang="en">The stability factor S</span></h2>
+  </div>
+  <div class="grid nolab">
+<div class="intro">
+<p lang="sr">Kvalitet stabilizacije meri se <strong>faktorom stabilnosti</strong>: koliko se promeni kolektorska struja kada se promeni struja curenja. Što je S manji, kolo je stabilnije; najbolje moguće je S = 1.</p>
+<p lang="en">The quality of stabilization is measured by the <strong>stability factor</strong>: how much the collector current changes when the leakage current changes. The smaller S is, the more stable the circuit; the best possible is S = 1.</p>
+<div class="formula"><div class="tex">\[ S = \frac{\Delta I_C}{\Delta I_{CBO}} \qquad S_{fiks} = \beta + 1 \qquad S_{razd} = \frac{(\beta + 1)(R_{TH} + R_E)}{R_{TH} + (\beta + 1)R_E} \approx 1 + \frac{R_{TH}}{R_E} \]</div></div>
+<p lang="sr">Iz formule se vidi pravilo za projektovanje: R<sub>TH</sub> treba da bude malo u odnosu na R<sub>E</sub>. U praksi se uzima:</p>
+<p lang="en">The formula gives a design rule: R<sub>TH</sub> should be small compared with R<sub>E</sub>. In practice one takes:</p>
+<ul class="steps-inline" lang="sr"><li><span>napon na emitoru oko desetine napajanja, U<sub>E</sub> ≈ U<sub>CC</sub>/10;</span></li><li><span>R<sub>TH</sub> ≤ βR<sub>E</sub>/10, tj. struja kroz razdelnik bar desetak puta veća od I<sub>B</sub>;</span></li><li><span>S između 5 i 15 je dobar kompromis.</span></li></ul>
+<ul class="steps-inline" lang="en"><li><span>an emitter voltage of about a tenth of the supply, U<sub>E</sub> ≈ U<sub>CC</sub>/10;</span></li><li><span>R<sub>TH</sub> ≤ βR<sub>E</sub>/10, i.e. a divider current at least ten times larger than I<sub>B</sub>;</span></li><li><span>S between 5 and 15 is a good compromise.</span></li></ul>
+</div>
+<div class="rest">
+<div class="tbl-wrap"><table class="scale free"><caption><span lang="sr">Poređenje kola (β = 150, vrednosti iz laboratorije)</span><span lang="en">Comparing the circuits (β = 150, values from the lab)</span></caption><thead><tr><th><span lang="sr">Kolo</span><span lang="en">Circuit</span></th><th>S</th><th><span lang="sr">I<sub>C</sub> kad β 150 → 300</span><span lang="en">I<sub>C</sub> when β 150 → 300</span></th><th><span lang="sr">Mana</span><span lang="en">Drawback</span></th></tr></thead><tbody>
+<tr><td><span lang="sr">fiksna polarizacija</span><span lang="en">fixed bias</span></td><td>151</td><td>2,07 → 4,13 mA (+100 %)</td><td><span lang="sr">nema stabilizacije</span><span lang="en">no stabilization</span></td></tr>
+<tr><td><span lang="sr">kolektorska sprega</span><span lang="en">collector feedback</span></td><td><span lang="sr">srednji</span><span lang="en">medium</span></td><td><span lang="sr">raste upola manje</span><span lang="en">grows about half as much</span></td><td><span lang="sr">smanjuje i pojačanje signala</span><span lang="en">also reduces the signal gain</span></td></tr>
+<tr><td><span lang="sr">razdelnik + R<sub>E</sub></span><span lang="en">divider + R<sub>E</sub></span></td><td>≈ 10</td><td>1,99 → 2,05 mA (+3 %)</td><td><span lang="sr">više delova, treba C<sub>E</sub></span><span lang="en">more parts, needs C<sub>E</sub></span></td></tr>
+</tbody></table></div>
+</div>
+  </div>
+</section>
+
+<section class="sec" id="primeri" data-toc>
+  <div class="sec-head">
+    <p class="eyebrow"><b><span lang="sr">Deo 5</span><span lang="en">Part 5</span></b> · <span lang="sr">vežbaj</span><span lang="en">practice</span></p>
+    <h2><span lang="sr">Rešeni primeri</span><span lang="en">Worked examples</span></h2>
+  </div>
+  <div class="grid nolab">
+<div class="rest">
+<div class="ex"><h4><span lang="sr">Primer 1 · fiksna polarizacija i zamena tranzistora</span><span lang="en">Example 1 · fixed bias and swapping the transistor</span></h4><p class="given" lang="sr">Dato: U<sub>CC</sub> = 12 V, R<sub>B</sub> = 820 kΩ, R<sub>C</sub> = 2,2 kΩ. Tranzistor sa β = 150 zamenjen je tranzistorom sa β = 300.</p><p class="given" lang="en">Given: U<sub>CC</sub> = 12 V, R<sub>B</sub> = 820 kΩ, R<sub>C</sub> = 2.2 kΩ. A transistor with β = 150 is replaced by one with β = 300.</p><ol lang="sr"><li>\( I_B = (12 - 0{,}7)/820\ \mathrm{k\Omega} = 13{,}8\ \mu\mathrm{A} \), isto za oba tranzistora.</li><li>β = 150: \( I_C = 2{,}07\ \mathrm{mA} \), \( U_{CE} = 12 - 2{,}2\cdot 2{,}07 = 7{,}45\ \mathrm{V} \).</li><li>β = 300: \( I_C = 4{,}13\ \mathrm{mA} \), \( U_{CE} = 12 - 2{,}2\cdot 4{,}13 = 2{,}9\ \mathrm{V} \).</li></ol>
+<ol lang="en"><li>\( I_B = (12 - 0.7)/820\ \mathrm{k\Omega} = 13.8\ \mu\mathrm{A} \), the same for both transistors.</li><li>β = 150: \( I_C = 2.07\ \mathrm{mA} \), \( U_{CE} = 12 - 2.2\cdot 2.07 = 7.45\ \mathrm{V} \).</li><li>β = 300: \( I_C = 4.13\ \mathrm{mA} \), \( U_{CE} = 12 - 2.2\cdot 4.13 = 2.9\ \mathrm{V} \).</li></ol><p class="answer"><span lang="sr">Struja se udvostručila, a Q je otišla blizu zasićenja.</span><span lang="en">The current doubled and Q moved close to saturation.</span></p></div>
+<div class="ex"><h4><span lang="sr">Primer 2 · radna tačka sa razdelnikom</span><span lang="en">Example 2 · the operating point with a divider</span></h4><p class="given" lang="sr">Dato: U<sub>CC</sub> = 12 V, R<sub>1</sub> = 39 kΩ, R<sub>2</sub> = 12 kΩ, R<sub>C</sub> = 2,2 kΩ, R<sub>E</sub> = 1 kΩ, β = 150.</p><p class="given" lang="en">Given: U<sub>CC</sub> = 12 V, R<sub>1</sub> = 39 kΩ, R<sub>2</sub> = 12 kΩ, R<sub>C</sub> = 2.2 kΩ, R<sub>E</sub> = 1 kΩ, β = 150.</p><ol lang="sr"><li>\( U_{TH} = 12\cdot 12/51 = 2{,}82\ \mathrm{V} \), \( R_{TH} = 39\cdot 12/51 = 9{,}18\ \mathrm{k\Omega} \).</li><li>\( I_B = (2{,}82 - 0{,}7)/(9{,}18 + 151\cdot 1)\ \mathrm{k\Omega} = 13{,}2\ \mu\mathrm{A} \).</li><li>\( I_C = 150\cdot 13{,}2\ \mu\mathrm{A} \approx 2{,}0\ \mathrm{mA} \), \( U_{CE} = 12 - 2\cdot(2{,}2 + 1) = 5{,}6\ \mathrm{V} \).</li><li>Za β = 300: \( I_B = 2{,}12/310\ \mathrm{k\Omega} = 6{,}8\ \mu\mathrm{A} \), \( I_C = 2{,}05\ \mathrm{mA} \), samo 3 % više.</li></ol>
+<ol lang="en"><li>\( U_{TH} = 12\cdot 12/51 = 2.82\ \mathrm{V} \), \( R_{TH} = 39\cdot 12/51 = 9.18\ \mathrm{k\Omega} \).</li><li>\( I_B = (2.82 - 0.7)/(9.18 + 151\cdot 1)\ \mathrm{k\Omega} = 13.2\ \mu\mathrm{A} \).</li><li>\( I_C = 150\cdot 13.2\ \mu\mathrm{A} \approx 2.0\ \mathrm{mA} \), \( U_{CE} = 12 - 2\cdot(2.2 + 1) = 5.6\ \mathrm{V} \).</li><li>For β = 300: \( I_B = 2.12/310\ \mathrm{k\Omega} = 6.8\ \mu\mathrm{A} \), \( I_C = 2.05\ \mathrm{mA} \), only 3 % more.</li></ol><p class="answer"><span lang="sr">I<sub>C</sub> ≈ 2 mA, U<sub>CE</sub> ≈ 5,6 V; promena β skoro ne utiče.</span><span lang="en">I<sub>C</sub> ≈ 2 mA, U<sub>CE</sub> ≈ 5.6 V; a change of β has almost no effect.</span></p></div>
+<div class="ex"><h4><span lang="sr">Primer 3 · faktor stabilnosti</span><span lang="en">Example 3 · the stability factor</span></h4><p class="given" lang="sr">Dato: kolo iz primera 2. Struja I<sub>CBO</sub> poraste za 0,3 μA kada se tranzistor zagreje. Za koliko poraste I<sub>C</sub>?</p><p class="given" lang="en">Given: the circuit from example 2. The current I<sub>CBO</sub> grows by 0.3 μA when the transistor warms up. By how much does I<sub>C</sub> grow?</p><ol lang="sr"><li>\( S \approx 1 + R_{TH}/R_E = 1 + 9{,}18/1 = 10{,}2 \).</li><li>\( \Delta I_C = S\cdot\Delta I_{CBO} = 10{,}2\cdot 0{,}3\ \mu\mathrm{A} \approx 3\ \mu\mathrm{A} \).</li><li>Sa fiksnom polarizacijom: \( \Delta I_C = 151\cdot 0{,}3\ \mu\mathrm{A} \approx 45\ \mu\mathrm{A} \), 15 puta više.</li></ol>
+<ol lang="en"><li>\( S \approx 1 + R_{TH}/R_E = 1 + 9.18/1 = 10.2 \).</li><li>\( \Delta I_C = S\cdot\Delta I_{CBO} = 10.2\cdot 0.3\ \mu\mathrm{A} \approx 3\ \mu\mathrm{A} \).</li><li>With fixed bias: \( \Delta I_C = 151\cdot 0.3\ \mu\mathrm{A} \approx 45\ \mu\mathrm{A} \), 15 times more.</li></ol><p class="answer"><span lang="sr">S ≈ 10, ΔI<sub>C</sub> ≈ 3 μA</span><span lang="en">S ≈ 10, ΔI<sub>C</sub> ≈ 3 μA</span></p></div>
+</div>
+  </div>
+</section>
+
+<section class="sec" id="greske" data-toc>
+  <div class="sec-head">
+    <p class="eyebrow"><b><span lang="sr">Deo 6</span><span lang="en">Part 6</span></b> · <span lang="sr">pazi</span><span lang="en">watch out</span></p>
+    <h2><span lang="sr">Česte greške</span><span lang="en">Common mistakes</span></h2>
+  </div>
+  <div class="grid nolab">
+<div class="rest">
+<ul class="pitfalls" lang="sr"><li><div><b>Zaboravljen (β + 1) uz R<sub>E</sub>.</b> Iz baze se R<sub>E</sub> „vidi” kao (β + 1)R<sub>E</sub>, jer kroz njega teče emitorska struja.</div></li><li><div><b>Razdelnik bez Tevenena.</b> U<sub>B</sub> nije tačno U<sub>CC</sub>R<sub>2</sub>/(R<sub>1</sub>+R<sub>2</sub>) jer baza uzima struju; za tačan račun koristi U<sub>TH</sub> i R<sub>TH</sub>.</div></li><li><div><b>Veći S je bolji.</b> Obrnuto: S = 1 je idealno, a S = β + 1 najgore.</div></li><li><div><b>Bez C<sub>E</sub>.</b> R<sub>E</sub> bez kondenzatora stabilizuje i signal, pa pojačanje padne na oko R<sub>C</sub>/R<sub>E</sub>.</div></li><li><div><b>U<sub>BE</sub> raste sa temperaturom.</b> Ne, opada oko 2 mV/°C; zato topao tranzistor vodi više.</div></li></ul>
+<ul class="pitfalls" lang="en"><li><div><b>Forgetting (β + 1) with R<sub>E</sub>.</b> From the base R<sub>E</sub> "looks like" (β + 1)R<sub>E</sub>, because the emitter current flows through it.</div></li><li><div><b>A divider without Thévenin.</b> U<sub>B</sub> is not exactly U<sub>CC</sub>R<sub>2</sub>/(R<sub>1</sub>+R<sub>2</sub>) because the base draws current; for an exact result use U<sub>TH</sub> and R<sub>TH</sub>.</div></li><li><div><b>A larger S is better.</b> The opposite: S = 1 is ideal and S = β + 1 the worst.</div></li><li><div><b>No C<sub>E</sub>.</b> R<sub>E</sub> without a capacitor stabilizes the signal too, so the gain drops to about R<sub>C</sub>/R<sub>E</sub>.</div></li><li><div><b>U<sub>BE</sub> grows with temperature.</b> No, it falls by about 2 mV/°C; that is why a warm transistor conducts more.</div></li></ul>
+</div>
+  </div>
+</section>
+
+<section class="sec" id="sazetak" data-toc>
+  <div class="sec-head">
+    <p class="eyebrow"><b><span lang="sr">Deo 7</span><span lang="en">Part 7</span></b></p>
+    <h2><span lang="sr">Sažetak</span><span lang="en">Summary</span></h2>
+  </div>
+  <div class="grid nolab">
+<div class="rest">
+<div class="summary"><ul lang="sr"><li>Radnu tačku pomeraju rasipanje β, temperatura (β ↑, U<sub>BE</sub> ↓ 2 mV/°C, I<sub>CBO</sub> ×2 na 10 °C), napajanje i starenje.</li><li>Fiksna polarizacija drži stalnu I<sub>B</sub>, pa I<sub>C</sub> prati β; S = β + 1. Pozitivni krug zagrevanja je termički beg.</li><li>Stabilizacija koristi negativnu povratnu spregu: kolektorski R<sub>B</sub>, emitorski R<sub>E</sub> ili razdelnik sa R<sub>E</sub>.</li><li>Razdelnik: \( I_B = (U_{TH} - U_{BE})/(R_{TH} + (\beta+1)R_E) \), \( I_C \approx (U_{TH} - U_{BE})/R_E \), \( S \approx 1 + R_{TH}/R_E \).</li></ul><ul lang="en"><li>The operating point is moved by the spread of β, temperature (β ↑, U<sub>BE</sub> ↓ 2 mV/°C, I<sub>CBO</sub> ×2 per 10 °C), the supply and ageing.</li><li>Fixed bias holds I<sub>B</sub> constant, so I<sub>C</sub> follows β; S = β + 1. The positive heating loop is thermal runaway.</li><li>Stabilization uses negative feedback: a collector R<sub>B</sub>, an emitter R<sub>E</sub> or a divider with R<sub>E</sub>.</li><li>Divider: \( I_B = (U_{TH} - U_{BE})/(R_{TH} + (\beta+1)R_E) \), \( I_C \approx (U_{TH} - U_{BE})/R_E \), \( S \approx 1 + R_{TH}/R_E \).</li></ul></div>
+</div>
+  </div>
+</section>
+
+<section id="test" data-test="ELE06" data-toc data-toc-sr="Test" data-toc-en="Test"></section>
+<nav class="pager" data-slot="pager"></nav>
+</main>
+<div id="site-footer"></div>
+<script src="../config.js"></script>
+<script src="../assets/js/lessons.js"></script>
+<script src="../assets/vendor/katex/katex.min.js"></script>
+<script src="../assets/vendor/katex/auto-render.min.js"></script>
+<script src="../assets/js/core.js"></script>
+<script src="../assets/js/lab2d.js"></script>
+<script src="../assets/js/lessons/ele2-labs.js"></script>
+<script src="../assets/js/lessons/stabilizacija-radne-tacke.js"></script>
+</body>
+</html>

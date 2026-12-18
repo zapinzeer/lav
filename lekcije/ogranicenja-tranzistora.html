@@ -1,0 +1,190 @@
+<!doctype html>
+<html lang="sr-Latn">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<meta name="description" content="Ograničenja bipolarnog tranzistora: granične vrednosti napona i struje, najveća snaga i hiperbola snage, proboj, oblast sigurnog rada (SOA) i granična učestanost f_T.">
+<title>Ograničenja bipolarnog tranzistora · lav</title>
+<script>try{var h=JSON.parse(localStorage.getItem("lav-hs"));if(h&&h.secure&&h.until>Date.now())document.documentElement.className+=" lav-locked"}catch(e){}</script>
+<script src="../assets/js/fingerprint-lock.js" data-lock></script>
+<link rel="icon" href="../assets/img/favicon.svg" type="image/svg+xml">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Archivo:wdth,wght@62..125,400..900&family=Atkinson+Hyperlegible+Next:ital,wght@0,400;0,700;1,400&family=IBM+Plex+Mono:wght@400;500;600&family=STIX+Two+Text:ital,wght@1,500;1,600&display=swap">
+<link rel="stylesheet" href="../assets/vendor/katex/katex.min.css">
+<link rel="stylesheet" href="../assets/css/lav.css">
+</head>
+<body data-nav="library">
+<div id="site-header"></div>
+
+<div class="wrap" id="lesson-top" data-slug="ogranicenja-tranzistora">
+  <aside class="goals">
+    <p class="eyebrow"><span lang="sr">Posle ove lekcije umeš da</span><span lang="en">After this lesson you can</span></p>
+    <ul lang="sr"><li>pročitaš granične vrednosti iz kataloga tranzistora i objasniš svaku;</li><li>nacrtaš hiperbolu najveće snage i proveriš da li je radna tačka dozvoljena;</li><li>objasniš proboj i drugi proboj;</li><li>opišeš oblast sigurnog rada i graničnu učestanost f<sub>T</sub>.</li></ul>
+    <ul lang="en"><li>read the maximum ratings in a transistor datasheet and explain each one;</li><li>draw the maximum power hyperbola and check whether an operating point is allowed;</li><li>explain breakdown and second breakdown;</li><li>describe the safe operating area and the transition frequency f<sub>T</sub>.</li></ul>
+  </aside>
+</div>
+<nav class="lp-toc" data-slot="toc"></nav>
+
+<main class="wrap">
+
+<section class="sec" id="granicne" data-toc>
+  <div class="sec-head">
+    <p class="eyebrow"><b><span lang="sr">Deo 1</span><span lang="en">Part 1</span></b> · <span lang="sr">katalog</span><span lang="en">the datasheet</span></p>
+    <h2><span lang="sr">Granične vrednosti</span><span lang="en">Maximum ratings</span></h2>
+  </div>
+  <div class="grid nolab">
+<div class="intro">
+<p lang="sr">Svaki tranzistor ima <strong>granične vrednosti</strong> (engl. <i>absolute maximum ratings</i>): napone, struje, snagu i temperaturu koje ne sme da pređe ni na trenutak. Ako se pređu, tranzistor se može trajno oštetiti, čak i kada kolo posle toga „izgleda” ispravno. Granične vrednosti nisu radne vrednosti: dobro kolo radi sa rezervom, obično na 50–80 % granice.</p>
+<p lang="en">Every transistor has <strong>maximum ratings</strong> (<i>absolute maximum ratings</i>): voltages, currents, power and temperature that it must not exceed even for a moment. If they are exceeded, the transistor can be permanently damaged, even if the circuit "looks" fine afterwards. Maximum ratings are not working values: a good circuit works with a margin, usually at 50–80 % of the limit.</p>
+</div>
+<div class="rest">
+<div class="tbl-wrap"><table class="scale free"><caption><span lang="sr">Granične vrednosti tri poznata NPN tranzistora</span><span lang="en">Maximum ratings of three well-known NPN transistors</span></caption><thead><tr><th><span lang="sr">Oznaka</span><span lang="en">Symbol</span></th><th><span lang="sr">Značenje</span><span lang="en">Meaning</span></th><th>BC547</th><th>TIP31A</th><th>2N3055</th></tr></thead><tbody>
+<tr><td>U<sub>CEO</sub></td><td><span lang="sr">najveći napon C–E, baza otvorena</span><span lang="en">largest C–E voltage, base open</span></td><td>45 V</td><td>60 V</td><td>60 V</td></tr>
+<tr><td>U<sub>CBO</sub></td><td><span lang="sr">najveći napon C–B, emitor otvoren</span><span lang="en">largest C–B voltage, emitter open</span></td><td>50 V</td><td>60 V</td><td>100 V</td></tr>
+<tr><td>U<sub>EBO</sub></td><td><span lang="sr">najveći inverzni napon E–B</span><span lang="en">largest reverse E–B voltage</span></td><td>6 V</td><td>5 V</td><td>7 V</td></tr>
+<tr><td>I<sub>Cmax</sub></td><td><span lang="sr">najveća stalna struja kolektora</span><span lang="en">largest continuous collector current</span></td><td>100 mA</td><td>3 A</td><td>15 A</td></tr>
+<tr><td>P<sub>tot</sub></td><td><span lang="sr">najveća snaga (na 25 °C)</span><span lang="en">largest power (at 25 °C)</span></td><td>0,5 W</td><td>40 W</td><td>115 W</td></tr>
+<tr><td>T<sub>jmax</sub></td><td><span lang="sr">najveća temperatura spoja</span><span lang="en">largest junction temperature</span></td><td>150 °C</td><td>150 °C</td><td>200 °C</td></tr>
+</tbody></table></div>
+<div class="rule-box blue"><p class="eyebrow"><span lang="sr">Treće slovo „O”</span><span lang="en">The third letter "O"</span></p><p lang="sr">U oznaci U<sub>CEO</sub> slovo O znači da je treći izvod otvoren (engl. <i>open</i>). Kod U<sub>CEO</sub> je otvorena baza, kod U<sub>CBO</sub> emitor. U<sub>CEO</sub> je uvek manji od U<sub>CBO</sub>, jer tranzistor pojačava struju curenja i proboj počinje ranije.</p>
+<p lang="en">In the symbol U<sub>CEO</sub> the letter O means that the third lead is open. For U<sub>CEO</sub> the base is open, for U<sub>CBO</sub> the emitter. U<sub>CEO</sub> is always smaller than U<sub>CBO</sub>, because the transistor amplifies the leakage current and breakdown starts earlier.</p></div>
+</div>
+  </div>
+</section>
+
+<section class="sec" id="snaga" data-toc>
+  <div class="sec-head">
+    <p class="eyebrow"><b><span lang="sr">Deo 2</span><span lang="en">Part 2</span></b> · <span lang="sr">toplota</span><span lang="en">heat</span></p>
+    <h2><span lang="sr">Najveća snaga i hiperbola snage</span><span lang="en">Maximum power and the power hyperbola</span></h2>
+  </div>
+  <div class="grid nolab">
+<div class="intro">
+<p lang="sr">Snaga koja se na tranzistoru pretvara u toplotu skoro je sva na kolektorskom spoju. Ona ne sme da pređe P<sub>tot</sub>:</p>
+<p lang="en">The power that turns into heat in a transistor is almost all at the collector junction. It must not exceed P<sub>tot</sub>:</p>
+<div class="formula"><div class="tex">\[ P_C = U_{CE}\cdot I_C \le P_{tot} \qquad I_C \le \frac{P_{tot}}{U_{CE}} \]</div><dl class="legend"><div><dt>P<sub>C</sub></dt><dd><span lang="sr">snaga disipacije na kolektoru</span><span lang="en">collector dissipation</span></dd><span class="unit">W</span></div><div><dt>P<sub>tot</sub></dt><dd><span lang="sr">najveća dozvoljena snaga</span><span lang="en">largest allowed power</span></dd><span class="unit">W</span></div></dl></div>
+<p lang="sr">Na izlaznim karakteristikama granica I<sub>C</sub> = P<sub>tot</sub>/U<sub>CE</sub> je <strong>hiperbola</strong>. Radna tačka i cela radna prava (pri pojačavanju) moraju biti ispod nje.</p>
+<p lang="en">On the output characteristics the limit I<sub>C</sub> = P<sub>tot</sub>/U<sub>CE</sub> is a <strong>hyperbola</strong>. The operating point, and when amplifying the whole load line, must be below it.</p>
+<p lang="sr">P<sub>tot</sub> iz kataloga važi samo kada je kućište na 25 °C. Toplije kućište teže odaje toplotu, pa se dozvoljena snaga smanjuje linearno do nule na T<sub>jmax</sub> (engl. <i>derating</i>):</p>
+<p lang="en">The P<sub>tot</sub> from the datasheet holds only when the case is at 25 °C. A warmer case gets rid of heat less easily, so the allowed power falls linearly to zero at T<sub>jmax</sub> (<i>derating</i>):</p>
+<div class="formula"><div class="tex">\[ P_{tot}(T_C) = P_{tot}(25\,^\circ\mathrm{C})\cdot\frac{T_{jmax} - T_C}{T_{jmax} - 25\,^\circ\mathrm{C}} \]</div></div>
+</div>
+  </div>
+</section>
+
+<section class="sec" id="proboj" data-toc>
+  <div class="sec-head">
+    <p class="eyebrow"><b><span lang="sr">Deo 3</span><span lang="en">Part 3</span></b> · <span lang="sr">previsok napon</span><span lang="en">too high a voltage</span></p>
+    <h2><span lang="sr">Proboj</span><span lang="en">Breakdown</span></h2>
+  </div>
+  <div class="grid nolab">
+<div class="intro">
+<p lang="sr">Kolektorski spoj je inverzno polarisan. Kada napon postane prevelik, polje u spoju ubrzava elektrone toliko da oni izbijaju nove parove elektron–šupljina, a ovi opet nove. To je <strong>lavinski proboj</strong>: struja naglo raste i, ako je ništa ne ograniči, tranzistor pregori.</p>
+<p lang="en">The collector junction is reverse biased. When the voltage gets too high, the field in the junction speeds up electrons so much that they knock out new electron–hole pairs, which knock out more. This is <strong>avalanche breakdown</strong>: the current rises sharply and, if nothing limits it, the transistor burns out.</p>
+<ul class="steps-inline" lang="sr"><li><span><b>Proboj spoja E–B.</b> Emitorski spoj je jako dopiran, pa probija već na 5–7 V u inverznom smeru. Pazi na to kod prekidačkih kola i naizmeničnih signala na bazi.</span></li><li><span><b>Drugi proboj.</b> Kod tranzistora snage pri velikom naponu i struji istovremeno, struja se skupi u jednu tačku čipa, ona se pregreje i istopi, iako je ukupna snaga manja od P<sub>tot</sub>.</span></li><li><span><b>Proboj proširenjem.</b> Pri velikom U<sub>CB</sub> osiromašena oblast se toliko proširi da „dotakne” emitor kroz tanku bazu (engl. <i>punch-through</i>).</span></li></ul>
+<ul class="steps-inline" lang="en"><li><span><b>E–B junction breakdown.</b> The emitter junction is heavily doped, so it breaks down already at 5–7 V in reverse. Watch for this in switching circuits and with AC signals on the base.</span></li><li><span><b>Second breakdown.</b> In power transistors, at a high voltage and current at the same time, the current crowds into one spot of the chip, which overheats and melts, even though the total power is below P<sub>tot</sub>.</span></li><li><span><b>Punch-through.</b> At a large U<sub>CB</sub> the depletion region widens so much that it "touches" the emitter through the thin base.</span></li></ul>
+</div>
+  </div>
+</section>
+
+<section class="sec" id="sor" data-toc>
+  <div class="sec-head">
+    <p class="eyebrow"><b><span lang="sr">Deo 4</span><span lang="en">Part 4</span></b> · <span lang="sr">SOA</span><span lang="en">SOA</span></p>
+    <h2><span lang="sr">Oblast sigurnog rada</span><span lang="en">The safe operating area</span></h2>
+  </div>
+  <div class="grid">
+<div class="intro">
+<p lang="sr">Sva ograničenja zajedno zatvaraju na izlaznim karakteristikama <strong>oblast sigurnog rada</strong> (engl. <i>Safe Operating Area</i>, SOA). Granice su:</p>
+<p lang="en">All the limits together enclose the <strong>safe operating area</strong> (SOA) on the output characteristics. Its borders are:</p>
+<ol class="steps-inline" lang="sr"><li><span>gore horizontalna linija I<sub>Cmax</sub>;</span></li><li><span>desno gore hiperbola P<sub>tot</sub> (kod tranzistora snage još i linija drugog proboja);</span></li><li><span>desno vertikalna linija U<sub>CEO</sub>.</span></li></ol>
+<ol class="steps-inline" lang="en"><li><span>at the top the horizontal line I<sub>Cmax</sub>;</span></li><li><span>top right the P<sub>tot</sub> hyperbola (for power transistors also the second breakdown line);</span></li><li><span>on the right the vertical line U<sub>CEO</sub>.</span></li></ol>
+<p lang="sr">Radna tačka mora uvek biti unutra. U katalozima se SOA crta u logaritamskoj razmeri, a za kratke impulse (npr. 1 ms) oblast je veća, jer se čip ne stigne zagrejati.</p>
+<p lang="en">The operating point must always be inside. Datasheets draw the SOA on a logarithmic scale, and for short pulses (e.g. 1 ms) the area is larger, because the chip does not have time to heat up.</p>
+</div><figure class="lab" id="lab-soa">
+<div class="plot"><canvas aria-label="Oblast sigurnog rada tranzistora TIP31A sa radnom tačkom / the safe operating area of a TIP31A transistor with the operating point"></canvas></div>
+<div class="controls">
+<div class="ctl"><label for="lab-soa-u"><span lang="sr">Napon U<sub>CE</sub></span><span lang="en">Voltage U<sub>CE</sub></span></label><output id="lab-soa-u-out" for="lab-soa-u"></output><input type="range" id="lab-soa-u" min="0" max="70" step="1" value="20"></div>
+<div class="ctl"><label for="lab-soa-i"><span lang="sr">Struja I<sub>C</sub></span><span lang="en">Current I<sub>C</sub></span></label><output id="lab-soa-i-out" for="lab-soa-i"></output><input type="range" id="lab-soa-i" min="0" max="4" step="0.05" value="1"></div>
+<div class="ctl" style="grid-column:1/-1"><label for="lab-soa-tc"><span lang="sr">Temperatura kućišta T<sub>C</sub></span><span lang="en">Case temperature T<sub>C</sub></span></label><output id="lab-soa-tc-out" for="lab-soa-tc"></output><input type="range" id="lab-soa-tc" min="25" max="150" step="5" value="25"></div>
+</div>
+<div class="readout" aria-live="polite"><div class="calc" id="lab-soa-calc"></div><div class="result" id="lab-soa-result"></div><div class="calc" id="lab-soa-note"></div></div>
+<figcaption><span lang="sr">Zelena oblast je SOA tranzistora TIP31A (I<sub>Cmax</sub> = 3 A, U<sub>CEO</sub> = 60 V, P<sub>tot</sub> = 40 W pri 25 °C). Žuta tačkasta kriva prolazi kroz sve tačke sa istom snagom kao Q. Probaj: (1) stavi U<sub>CE</sub> = 20 V i povećavaj struju dok ne izađeš iz oblasti, (2) zagrej kućište na 100 °C i vidi kako se oblast smanjuje, (3) nađi tačku koja je ispod 3 A i ispod 60 V, a ipak nije dozvoljena.</span><span lang="en">The green area is the SOA of the TIP31A transistor (I<sub>Cmax</sub> = 3 A, U<sub>CEO</sub> = 60 V, P<sub>tot</sub> = 40 W at 25 °C). The yellow dotted curve goes through all the points with the same power as Q. Try: (1) set U<sub>CE</sub> = 20 V and raise the current until you leave the area, (2) warm the case to 100 °C and watch the area shrink, (3) find a point that is below 3 A and below 60 V, and still not allowed.</span></figcaption>
+</figure><div class="rest">
+<details class="think"><summary><span lang="sr">Pomisli prvo: tranzistor kao prekidač je ili zakočen ili u zasićenju. Zašto se on retko pregreje?</span><span lang="en">Think first: a transistor used as a switch is either cut off or saturated. Why does it rarely overheat?</span></summary><div class="ans"><p lang="sr">Kad je zakočen, struja je skoro nula; kad je u zasićenju, napon U<sub>CE</sub> je oko 0,2 V. U oba slučaja je proizvod U<sub>CE</sub>·I<sub>C</sub> mali. Opasan je samo kratak prelaz između stanja, kada su i napon i struja veliki.</p>
+<p lang="en">When it is cut off, the current is almost zero; when it is saturated, U<sub>CE</sub> is about 0.2 V. In both cases the product U<sub>CE</sub>·I<sub>C</sub> is small. Only the short transition between the states is dangerous, when both the voltage and the current are large.</p></div></details>
+</div>
+  </div>
+</section>
+
+<section class="sec" id="frekvencija" data-toc>
+  <div class="sec-head">
+    <p class="eyebrow"><b><span lang="sr">Deo 5</span><span lang="en">Part 5</span></b> · <span lang="sr">brzina</span><span lang="en">speed</span></p>
+    <h2><span lang="sr">Granična učestanost</span><span lang="en">The frequency limit</span></h2>
+  </div>
+  <div class="grid nolab">
+<div class="intro">
+<p lang="sr">Nosiocima treba vreme da prođu kroz bazu, a spojevi imaju kapacitivnosti. Zato na visokim učestanostima β opada. Do učestanosti f<sub>β</sub> pojačanje je skoro stalno (β<sub>0</sub>), a iznad nje opada obrnuto srazmerno učestanosti. Učestanost na kojoj β padne na 1 zove se <strong>granična učestanost f<sub>T</sub></strong>:</p>
+<p lang="en">Carriers need time to cross the base, and the junctions have capacitances. That is why β falls at high frequencies. Up to the frequency f<sub>β</sub> the gain is almost constant (β<sub>0</sub>), and above it it falls inversely with frequency. The frequency at which β drops to 1 is called the <strong>transition frequency f<sub>T</sub></strong>:</p>
+<div class="formula"><div class="tex">\[ f_T = \beta_0\cdot f_\beta \qquad \beta(f) \approx \frac{f_T}{f} \quad (f \gg f_\beta) \]</div><dl class="legend"><div><dt>f<sub>T</sub></dt><dd><span lang="sr">granična učestanost, β = 1</span><span lang="en">transition frequency, β = 1</span></dd><span class="unit">Hz</span></div><div><dt>f<sub>β</sub></dt><dd><span lang="sr">učestanost na kojoj β padne na 0,707β<sub>0</sub></span><span lang="en">frequency at which β drops to 0.707β<sub>0</sub></span></dd><span class="unit">Hz</span></div></dl></div>
+<p lang="sr">Za BC547 je f<sub>T</sub> ≈ 300 MHz, a za tranzistore snage samo nekoliko MHz. Tranzistor biramo tako da f<sub>T</sub> bude bar desetak puta veća od najveće učestanosti signala.</p>
+<p lang="en">For the BC547 f<sub>T</sub> ≈ 300 MHz, and for power transistors only a few MHz. We choose a transistor so that f<sub>T</sub> is at least ten times the highest signal frequency.</p>
+</div>
+  </div>
+</section>
+
+<section class="sec" id="primeri" data-toc>
+  <div class="sec-head">
+    <p class="eyebrow"><b><span lang="sr">Deo 6</span><span lang="en">Part 6</span></b> · <span lang="sr">vežbaj</span><span lang="en">practice</span></p>
+    <h2><span lang="sr">Rešeni primeri</span><span lang="en">Worked examples</span></h2>
+  </div>
+  <div class="grid nolab">
+<div class="rest">
+<div class="ex"><h4><span lang="sr">Primer 1 · najveća struja pri datom naponu</span><span lang="en">Example 1 · the largest current at a given voltage</span></h4><p class="given" lang="sr">Dato: BC547, P<sub>tot</sub> = 0,5 W, I<sub>Cmax</sub> = 100 mA. Na tranzistoru je U<sub>CE</sub> = 10 V. Kolika najveća struja sme da teče?</p><p class="given" lang="en">Given: BC547, P<sub>tot</sub> = 0.5 W, I<sub>Cmax</sub> = 100 mA. The transistor has U<sub>CE</sub> = 10 V. What is the largest current allowed?</p><ol lang="sr"><li>Po snazi: \( I_C \le 0{,}5\ \mathrm{W}/10\ \mathrm{V} = 50\ \mathrm{mA} \).</li><li>Po struji: \( I_C \le 100\ \mathrm{mA} \).</li><li>Važi stroža granica.</li></ol>
+<ol lang="en"><li>By power: \( I_C \le 0.5\ \mathrm{W}/10\ \mathrm{V} = 50\ \mathrm{mA} \).</li><li>By current: \( I_C \le 100\ \mathrm{mA} \).</li><li>The stricter limit holds.</li></ol><p class="answer"><span lang="sr">I<sub>C</sub> ≤ 50 mA</span><span lang="en">I<sub>C</sub> ≤ 50 mA</span></p></div>
+<div class="ex"><h4><span lang="sr">Primer 2 · smanjenje snage sa temperaturom</span><span lang="en">Example 2 · derating with temperature</span></h4><p class="given" lang="sr">Dato: TIP31A, P<sub>tot</sub> = 40 W na 25 °C, T<sub>jmax</sub> = 150 °C. Kućište je na 75 °C, a U<sub>CE</sub> = 12 V.</p><p class="given" lang="en">Given: TIP31A, P<sub>tot</sub> = 40 W at 25 °C, T<sub>jmax</sub> = 150 °C. The case is at 75 °C and U<sub>CE</sub> = 12 V.</p><ol lang="sr"><li>\( P_{tot}(75\,^\circ\mathrm{C}) = 40\cdot(150 - 75)/125 = 24\ \mathrm{W} \).</li><li>\( I_C \le 24/12 = 2\ \mathrm{A} \), a to je manje od I<sub>Cmax</sub> = 3 A.</li></ol>
+<ol lang="en"><li>\( P_{tot}(75\,^\circ\mathrm{C}) = 40\cdot(150 - 75)/125 = 24\ \mathrm{W} \).</li><li>\( I_C \le 24/12 = 2\ \mathrm{A} \), which is less than I<sub>Cmax</sub> = 3 A.</li></ol><p class="answer"><span lang="sr">P<sub>tot</sub> = 24 W, I<sub>C</sub> ≤ 2 A</span><span lang="en">P<sub>tot</sub> = 24 W, I<sub>C</sub> ≤ 2 A</span></p></div>
+<div class="ex"><h4><span lang="sr">Primer 3 · pojačanje na visokoj učestanosti</span><span lang="en">Example 3 · the gain at a high frequency</span></h4><p class="given" lang="sr">Dato: f<sub>T</sub> = 300 MHz, β<sub>0</sub> = 200. Kolika je f<sub>β</sub> i koliko je β na 30 MHz?</p><p class="given" lang="en">Given: f<sub>T</sub> = 300 MHz, β<sub>0</sub> = 200. What is f<sub>β</sub> and what is β at 30 MHz?</p><ol lang="sr"><li>\( f_\beta = f_T/\beta_0 = 300/200 = 1{,}5\ \mathrm{MHz} \).</li><li>30 MHz je mnogo iznad f<sub>β</sub>: \( \beta \approx 300/30 = 10 \).</li></ol>
+<ol lang="en"><li>\( f_\beta = f_T/\beta_0 = 300/200 = 1.5\ \mathrm{MHz} \).</li><li>30 MHz is far above f<sub>β</sub>: \( \beta \approx 300/30 = 10 \).</li></ol><p class="answer"><span lang="sr">f<sub>β</sub> = 1,5 MHz, β ≈ 10</span><span lang="en">f<sub>β</sub> = 1.5 MHz, β ≈ 10</span></p></div>
+</div>
+  </div>
+</section>
+
+<section class="sec" id="greske" data-toc>
+  <div class="sec-head">
+    <p class="eyebrow"><b><span lang="sr">Deo 7</span><span lang="en">Part 7</span></b> · <span lang="sr">pazi</span><span lang="en">watch out</span></p>
+    <h2><span lang="sr">Česte greške</span><span lang="en">Common mistakes</span></h2>
+  </div>
+  <div class="grid nolab">
+<div class="rest">
+<ul class="pitfalls" lang="sr"><li><div><b>Gleda se samo I<sub>Cmax</sub>.</b> Tačka ispod I<sub>Cmax</sub> i U<sub>CEO</sub> može i dalje biti iznad hiperbole snage.</div></li><li><div><b>P<sub>tot</sub> važi uvek.</b> Kataloška vrednost važi na 25 °C kućišta; topao tranzistor sme manje.</div></li><li><div><b>U<sub>CEO</sub> = U<sub>CBO</sub>.</b> U<sub>CEO</sub> je manji; za kolo C–E uzimaj U<sub>CEO</sub>.</div></li><li><div><b>Inverzni napon na bazi.</b> Već 6–7 V obrnuto na spoju E–B može da ga probije.</div></li><li><div><b>Granične vrednosti kao radne.</b> Radi se sa rezervom, ne na samoj granici.</div></li></ul>
+<ul class="pitfalls" lang="en"><li><div><b>Looking only at I<sub>Cmax</sub>.</b> A point below I<sub>Cmax</sub> and U<sub>CEO</sub> can still be above the power hyperbola.</div></li><li><div><b>P<sub>tot</sub> always holds.</b> The datasheet value holds at a 25 °C case; a warm transistor is allowed less.</div></li><li><div><b>U<sub>CEO</sub> = U<sub>CBO</sub>.</b> U<sub>CEO</sub> is smaller; for a C–E circuit use U<sub>CEO</sub>.</div></li><li><div><b>Reverse voltage on the base.</b> Just 6–7 V in reverse across the E–B junction can break it down.</div></li><li><div><b>Maximum ratings as working values.</b> Work with a margin, not right at the limit.</div></li></ul>
+</div>
+  </div>
+</section>
+
+<section class="sec" id="sazetak" data-toc>
+  <div class="sec-head">
+    <p class="eyebrow"><b><span lang="sr">Deo 8</span><span lang="en">Part 8</span></b></p>
+    <h2><span lang="sr">Sažetak</span><span lang="en">Summary</span></h2>
+  </div>
+  <div class="grid nolab">
+<div class="rest">
+<div class="summary"><ul lang="sr"><li>Granične vrednosti: U<sub>CEO</sub>, U<sub>CBO</sub>, U<sub>EBO</sub>, I<sub>Cmax</sub>, P<sub>tot</sub>, T<sub>jmax</sub>; ne smeju se preći ni na trenutak.</li><li>Snaga \( P_C = U_{CE}I_C \le P_{tot} \) daje hiperbolu; P<sub>tot</sub> opada linearno sa temperaturom kućišta do nule na T<sub>jmax</sub>.</li><li>Proboj: lavinski (C–B), E–B već na 5–7 V, drugi proboj kod tranzistora snage.</li><li>SOA je oblast ograničena sa I<sub>Cmax</sub>, P<sub>tot</sub> (i drugim probojem) i U<sub>CEO</sub>; \( f_T = \beta_0 f_\beta \).</li></ul><ul lang="en"><li>Maximum ratings: U<sub>CEO</sub>, U<sub>CBO</sub>, U<sub>EBO</sub>, I<sub>Cmax</sub>, P<sub>tot</sub>, T<sub>jmax</sub>; they must not be exceeded even for a moment.</li><li>Power \( P_C = U_{CE}I_C \le P_{tot} \) gives a hyperbola; P<sub>tot</sub> falls linearly with case temperature to zero at T<sub>jmax</sub>.</li><li>Breakdown: avalanche (C–B), E–B already at 5–7 V, second breakdown in power transistors.</li><li>The SOA is the area bounded by I<sub>Cmax</sub>, P<sub>tot</sub> (and second breakdown) and U<sub>CEO</sub>; \( f_T = \beta_0 f_\beta \).</li></ul></div>
+</div>
+  </div>
+</section>
+
+<section id="test" data-test="ELE07" data-toc data-toc-sr="Test" data-toc-en="Test"></section>
+<nav class="pager" data-slot="pager"></nav>
+</main>
+<div id="site-footer"></div>
+<script src="../config.js"></script>
+<script src="../assets/js/lessons.js"></script>
+<script src="../assets/vendor/katex/katex.min.js"></script>
+<script src="../assets/vendor/katex/auto-render.min.js"></script>
+<script src="../assets/js/core.js"></script>
+<script src="../assets/js/lab2d.js"></script>
+<script src="../assets/js/lessons/ele2-labs.js"></script>
+<script src="../assets/js/lessons/ogranicenja-tranzistora.js"></script>
+</body>
+</html>

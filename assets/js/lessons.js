@@ -22,8 +22,8 @@ window.LAV_CLASSES = {
     en: 'Electronics',
     color: 'violet',
     blurb: {
-      sr: 'Diode i usmerivači, bipolarni tranzistori i njihove ekvivalentne šeme.',
-      en: 'Diodes and rectifiers, bipolar transistors and their equivalent circuits.'
+      sr: 'Diode i usmerivači, bipolarni tranzistori i njihove ekvivalentne šeme, stabilizacija radne tačke, ograničenja, hlađenje, označavanje i pojačavači.',
+      en: 'Diodes and rectifiers, bipolar transistors and their equivalent circuits, operating point stability, limits, cooling, designations and amplifiers.'
     }
   },
   naizmenicna: {
@@ -298,6 +298,71 @@ window.LAV_LESSONS = [
     summary: {
       sr: 'Uslov zasićenja βI_B > I_C, model sa dva naponska izvora U_BEsat i U_CEsat, faktor prezasićenja i tranzistor kao prekidač.',
       en: 'The saturation condition βI_B > I_C, the model with two voltage sources U_BEsat and U_CEsat, the overdrive factor and the transistor as a switch.'
+    },
+    tags: ['animation', 'formulas']
+  },
+  {
+    slug: 'stabilizacija-radne-tacke',
+    cls: 'elektronika',
+    date: '2026-12-18',
+    minutes: 22,
+    quiz: 'ELE06',
+    title: { sr: 'Uzroci nestabilnosti i stabilizacija radne tačke', en: 'Causes of instability and stabilizing the operating point' },
+    summary: {
+      sr: 'Rasipanje β, temperatura i I_CBO, termički beg, fiksna polarizacija, kolektorska sprega, razdelnik sa R_E i faktor stabilnosti S.',
+      en: 'The spread of β, temperature and I_CBO, thermal runaway, fixed bias, collector feedback, the divider with R_E and the stability factor S.'
+    },
+    tags: ['lab', 'formulas']
+  },
+  {
+    slug: 'ogranicenja-tranzistora',
+    cls: 'elektronika',
+    date: '2026-12-18',
+    minutes: 20,
+    quiz: 'ELE07',
+    title: { sr: 'Ograničenja bipolarnog tranzistora', en: 'Limits of the bipolar transistor' },
+    summary: {
+      sr: 'Granične vrednosti iz kataloga, hiperbola snage i smanjenje snage sa temperaturom, proboj, oblast sigurnog rada i granična učestanost f_T.',
+      en: 'Datasheet maximum ratings, the power hyperbola and derating with temperature, breakdown, the safe operating area and the transition frequency f_T.'
+    },
+    tags: ['lab', 'formulas']
+  },
+  {
+    slug: 'hladjenje-poluprovodnika',
+    cls: 'elektronika',
+    date: '2026-12-18',
+    minutes: 18,
+    quiz: 'ELE08',
+    title: { sr: 'Hlađenje poluprovodničkih komponenata', en: 'Cooling semiconductor components' },
+    summary: {
+      sr: 'Toplotna otpornost i toplotni Omov zakon, hladnjak, termalna pasta, izolaciona podloška, ventilator i izbor hladnjaka.',
+      en: 'Thermal resistance and the thermal Ohm\'s law, the heatsink, thermal paste, the insulating pad, the fan and choosing a heatsink.'
+    },
+    tags: ['animation', 'formulas']
+  },
+  {
+    slug: 'oznacavanje-poluprovodnika',
+    cls: 'elektronika',
+    date: '2026-12-18',
+    minutes: 20,
+    quiz: 'ELE09',
+    title: { sr: 'Označavanje poluprovodnika: oznake dioda i tranzistora', en: 'Semiconductor designations: marking diodes and transistors' },
+    summary: {
+      sr: 'Pro Electron, JEDEC i JIS, dekoder oznaka, simboli dioda i tranzistora, katoda i raspored izvoda i provera instrumentom.',
+      en: 'Pro Electron, JEDEC and JIS, a designation decoder, diode and transistor symbols, the cathode and lead order, and checking with a meter.'
+    },
+    tags: ['lab']
+  },
+  {
+    slug: 'pojacavaci-sa-bipolarnim-tranzistorima',
+    cls: 'elektronika',
+    date: '2026-12-18',
+    minutes: 26,
+    quiz: 'ELE10',
+    title: { sr: 'Pojačavači sa bipolarnim tranzistorima', en: 'Bipolar transistor amplifiers' },
+    summary: {
+      sr: 'Pojačanje i decibeli, spojevi ZE, ZC i ZB, proračun stepena sa zajedničkim emitorom, propusni opseg, višestepeni pojačavači i klase A, B, AB i C.',
+      en: 'Gain and decibels, the CE, CC and CB connections, calculating a common-emitter stage, bandwidth, multistage amplifiers and classes A, B, AB and C.'
     },
     tags: ['animation', 'formulas']
   },

@@ -1,0 +1,237 @@
+<!doctype html>
+<html lang="sr-Latn">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<meta name="description" content="Pojačavači sa bipolarnim tranzistorima: pojačanje i decibeli, spoj sa zajedničkim emitorom, kolektorom i bazom, proračun stepena sa zajedničkim emitorom, propusni opseg, višestepeni pojačavači i klase A, B, AB i C.">
+<title>Pojačavači sa bipolarnim tranzistorima · lav</title>
+<script>try{var h=JSON.parse(localStorage.getItem("lav-hs"));if(h&&h.secure&&h.until>Date.now())document.documentElement.className+=" lav-locked"}catch(e){}</script>
+<script src="../assets/js/fingerprint-lock.js" data-lock></script>
+<link rel="icon" href="../assets/img/favicon.svg" type="image/svg+xml">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Archivo:wdth,wght@62..125,400..900&family=Atkinson+Hyperlegible+Next:ital,wght@0,400;0,700;1,400&family=IBM+Plex+Mono:wght@400;500;600&family=STIX+Two+Text:ital,wght@1,500;1,600&display=swap">
+<link rel="stylesheet" href="../assets/vendor/katex/katex.min.css">
+<link rel="stylesheet" href="../assets/css/lav.css">
+</head>
+<body data-nav="library">
+<div id="site-header"></div>
+
+<div class="wrap" id="lesson-top" data-slug="pojacavaci-sa-bipolarnim-tranzistorima">
+  <aside class="goals">
+    <p class="eyebrow"><span lang="sr">Posle ove lekcije umeš da</span><span lang="en">After this lesson you can</span></p>
+    <ul lang="sr"><li>izračunaš naponsko, strujno i pojačanje snage i izraziš ih u decibelima;</li><li>uporediš spojeve sa zajedničkim emitorom, kolektorom i bazom;</li><li>izračunaš pojačanje i ulaznu otpornost stepena sa zajedničkim emitorom;</li><li>objasniš propusni opseg i klase pojačavača A, B, AB i C.</li></ul>
+    <ul lang="en"><li>calculate the voltage, current and power gain and express them in decibels;</li><li>compare the common-emitter, common-collector and common-base connections;</li><li>calculate the gain and input resistance of a common-emitter stage;</li><li>explain the bandwidth and the amplifier classes A, B, AB and C.</li></ul>
+  </aside>
+</div>
+<nav class="lp-toc" data-slot="toc"></nav>
+
+<main class="wrap">
+
+<section class="sec" id="osnove" data-toc>
+  <div class="sec-head">
+    <p class="eyebrow"><b><span lang="sr">Deo 1</span><span lang="en">Part 1</span></b> · <span lang="sr">mali signal, veliki signal</span><span lang="en">small signal, large signal</span></p>
+    <h2><span lang="sr">Pojačanje i decibeli</span><span lang="en">Gain and decibels</span></h2>
+  </div>
+  <div class="grid nolab">
+<div class="intro">
+<p lang="sr"><strong>Pojačavač</strong> od slabog signala (mikrofon, antena, senzor) pravi jači signal istog oblika. Energiju za to ne daje signal, već <strong>izvor napajanja</strong>: tranzistor samo upravlja koliko struje iz napajanja prolazi kroz opterećenje. Koliko je signal pojačan, kaže <strong>pojačanje</strong>:</p>
+<p lang="en">An <strong>amplifier</strong> turns a weak signal (a microphone, an antenna, a sensor) into a stronger signal of the same shape. The energy for this does not come from the signal but from the <strong>power supply</strong>: the transistor only controls how much current from the supply flows through the load. How much the signal is amplified is given by the <strong>gain</strong>:</p>
+<div class="formula"><div class="tex">\[ A_u = \frac{u_{iz}}{u_{ul}} \qquad A_i = \frac{i_{iz}}{i_{ul}} \qquad A_p = \frac{P_{iz}}{P_{ul}} = |A_u\cdot A_i| \]</div><dl class="legend"><div><dt>A<sub>u</sub></dt><dd><span lang="sr">naponsko pojačanje</span><span lang="en">voltage gain</span></dd><span class="unit">—</span></div><div><dt>A<sub>i</sub></dt><dd><span lang="sr">strujno pojačanje</span><span lang="en">current gain</span></dd><span class="unit">—</span></div><div><dt>A<sub>p</sub></dt><dd><span lang="sr">pojačanje snage</span><span lang="en">power gain</span></dd><span class="unit">—</span></div></dl></div>
+<p lang="sr">Pojačanja se često daju u <strong>decibelima</strong>. Decibeli su zgodni jer se kod pojačavača vezanih jedan za drugim pojačanja <strong>množe</strong>, a decibeli samo <strong>sabiraju</strong>:</p>
+<p lang="en">Gains are often given in <strong>decibels</strong>. Decibels are handy because for amplifiers connected one after another the gains <strong>multiply</strong>, while the decibels simply <strong>add</strong>:</p>
+<div class="formula"><div class="tex">\[ A_u[\mathrm{dB}] = 20\log|A_u| \qquad A_p[\mathrm{dB}] = 10\log A_p \qquad A = A_1\cdot A_2 \;\Leftrightarrow\; A[\mathrm{dB}] = A_1[\mathrm{dB}] + A_2[\mathrm{dB}] \]</div></div>
+</div>
+<div class="rest">
+<div class="tbl-wrap"><table class="scale free"><caption><span lang="sr">Naponsko pojačanje u decibelima</span><span lang="en">Voltage gain in decibels</span></caption><thead><tr><th>|A<sub>u</sub>|</th><th>0,707</th><th>1</th><th>2</th><th>10</th><th>100</th><th>1000</th></tr></thead><tbody>
+<tr><td>dB</td><td>−3</td><td>0</td><td>6</td><td>20</td><td>40</td><td>60</td></tr>
+</tbody></table></div>
+<div class="rule-box blue"><p class="eyebrow"><span lang="sr">Ulazna i izlazna otpornost</span><span lang="en">Input and output resistance</span></p><p lang="sr">Pojačavač za izvor signala izgleda kao otpornik <strong>R<sub>ul</sub></strong>, a za opterećenje kao izvor sa unutrašnjom otpornošću <strong>R<sub>iz</sub></strong>. Dobar naponski pojačavač ima veliku R<sub>ul</sub> (ne „vuče” izvor) i malu R<sub>iz</sub> (napon ne pada kada se priključi opterećenje).</p>
+<p lang="en">To the signal source an amplifier looks like a resistor <strong>R<sub>in</sub></strong>, and to the load like a source with an internal resistance <strong>R<sub>out</sub></strong>. A good voltage amplifier has a large R<sub>in</sub> (it does not "load" the source) and a small R<sub>out</sub> (the voltage does not drop when a load is connected).</p></div>
+</div>
+  </div>
+</section>
+
+<section class="sec" id="spojevi" data-toc>
+  <div class="sec-head">
+    <p class="eyebrow"><b><span lang="sr">Deo 2</span><span lang="en">Part 2</span></b> · <span lang="sr">ZE, ZC, ZB</span><span lang="en">CE, CC, CB</span></p>
+    <h2><span lang="sr">Tri osnovna spoja</span><span lang="en">The three basic connections</span></h2>
+  </div>
+  <div class="grid nolab">
+<div class="intro">
+<p lang="sr">Tranzistor ima tri izvoda, a pojačavač ulaz i izlaz sa po dva kraja. Zato je jedan izvod tranzistora <strong>zajednički</strong> za ulaz i izlaz (za signal je na masi). Po njemu se spoj i zove:</p>
+<p lang="en">A transistor has three leads, and an amplifier an input and an output with two ends each. So one lead of the transistor is <strong>common</strong> to the input and the output (for the signal it is at ground). The connection is named after it:</p>
+</div>
+<div class="rest">
+<div class="tbl-wrap"><table class="scale free"><caption><span lang="sr">Poređenje spojeva</span><span lang="en">Comparing the connections</span></caption><thead><tr><th></th><th><span lang="sr">zajednički emitor</span><span lang="en">common emitter</span></th><th><span lang="sr">zajednički kolektor</span><span lang="en">common collector</span></th><th><span lang="sr">zajednička baza</span><span lang="en">common base</span></th></tr></thead><tbody>
+<tr><td><span lang="sr">ulaz → izlaz</span><span lang="en">input → output</span></td><td>B → C</td><td>B → E</td><td>E → C</td></tr>
+<tr><td>A<sub>u</sub></td><td><span lang="sr">veliko (desetine–stotine)</span><span lang="en">large (tens–hundreds)</span></td><td><span lang="sr">≈ 1 (malo manje)</span><span lang="en">≈ 1 (a little less)</span></td><td><span lang="sr">veliko</span><span lang="en">large</span></td></tr>
+<tr><td>A<sub>i</sub></td><td><span lang="sr">veliko, ≈ β</span><span lang="en">large, ≈ β</span></td><td><span lang="sr">veliko, ≈ β + 1</span><span lang="en">large, ≈ β + 1</span></td><td><span lang="sr">≈ α, malo manje od 1</span><span lang="en">≈ α, a little less than 1</span></td></tr>
+<tr><td><span lang="sr">faza izlaza</span><span lang="en">output phase</span></td><td><span lang="sr">obrnuta (180°)</span><span lang="en">inverted (180°)</span></td><td><span lang="sr">ista</span><span lang="en">the same</span></td><td><span lang="sr">ista</span><span lang="en">the same</span></td></tr>
+<tr><td>R<sub>ul</sub></td><td><span lang="sr">srednja (kΩ)</span><span lang="en">medium (kΩ)</span></td><td><span lang="sr">velika (stotine kΩ)</span><span lang="en">large (hundreds of kΩ)</span></td><td><span lang="sr">vrlo mala (desetine Ω)</span><span lang="en">very small (tens of Ω)</span></td></tr>
+<tr><td>R<sub>iz</sub></td><td><span lang="sr">srednja, ≈ R<sub>C</sub></span><span lang="en">medium, ≈ R<sub>C</sub></span></td><td><span lang="sr">mala (desetine Ω)</span><span lang="en">small (tens of Ω)</span></td><td><span lang="sr">velika</span><span lang="en">large</span></td></tr>
+<tr><td><span lang="sr">upotreba</span><span lang="en">use</span></td><td><span lang="sr">opšte pojačanje, najveće A<sub>p</sub></span><span lang="en">general amplification, the largest A<sub>p</sub></span></td><td><span lang="sr">bafer, emitorski sledilac, izlazni stepen</span><span lang="en">buffer, emitter follower, output stage</span></td><td><span lang="sr">visoke učestanosti (VF)</span><span lang="en">high frequencies (RF)</span></td></tr>
+</tbody></table></div>
+<details class="think"><summary><span lang="sr">Pomisli prvo: zašto se spoj sa zajedničkim kolektorom zove „emitorski sledilac”?</span><span lang="en">Think first: why is the common-collector connection called an "emitter follower"?</span></summary><div class="ans"><p lang="sr">Napon emitora je uvek oko 0,7 V niži od napona baze. Kada se napon baze pomeri, emitor ga „prati”, pa je izlaz skoro isti kao ulaz (A<sub>u</sub> ≈ 1). Korist je u tome što daje mnogo veću struju nego što uzima, pa može da napaja malo opterećenje.</p>
+<p lang="en">The emitter voltage is always about 0.7 V below the base voltage. When the base voltage moves, the emitter "follows" it, so the output is almost the same as the input (A<sub>u</sub> ≈ 1). The benefit is that it delivers much more current than it takes, so it can drive a low-resistance load.</p></div></details>
+</div>
+  </div>
+</section>
+
+<section class="sec" id="ze" data-toc>
+  <div class="sec-head">
+    <p class="eyebrow"><b><span lang="sr">Deo 3</span><span lang="en">Part 3</span></b> · <span lang="sr">najvažniji stepen</span><span lang="en">the most important stage</span></p>
+    <h2><span lang="sr">Pojačavač sa zajedničkim emitorom</span><span lang="en">The common-emitter amplifier</span></h2>
+  </div>
+  <div class="grid">
+<div class="intro">
+<p lang="sr">Radnu tačku drže razdelnik R<sub>1</sub>, R<sub>2</sub> i R<sub>E</sub> (lekcija o stabilizaciji). Signal ulazi preko <strong>sprežnog kondenzatora</strong> C<sub>1</sub> i izlazi preko C<sub>2</sub>: oni propuštaju naizmenični signal, a ne puštaju jednosmerni napon da poremeti radnu tačku ili opterećenje. C<sub>E</sub> za signal kratko spaja R<sub>E</sub>.</p>
+<p lang="en">The operating point is held by the divider R<sub>1</sub>, R<sub>2</sub> and R<sub>E</sub> (the stabilization lesson). The signal enters through the <strong>coupling capacitor</strong> C<sub>1</sub> and leaves through C<sub>2</sub>: they pass the AC signal but do not let DC voltage upset the operating point or the load. C<sub>E</sub> shorts R<sub>E</sub> for the signal.</p>
+<div class="formula"><div class="tex">\[ r_e = \frac{U_T}{I_E} \qquad A_u = -\frac{R_C \parallel R_L}{r_e} \qquad A_u' = -\frac{R_C \parallel R_L}{r_e + R_E} \approx -\frac{R_C \parallel R_L}{R_E} \]</div><dl class="legend"><div><dt>r<sub>e</sub></dt><dd><span lang="sr">dinamička otpornost emitora (U<sub>T</sub> ≈ 25 mV)</span><span lang="en">dynamic emitter resistance (U<sub>T</sub> ≈ 25 mV)</span></dd><span class="unit">Ω</span></div><div><dt>A<sub>u</sub></dt><dd><span lang="sr">sa C<sub>E</sub></span><span lang="en">with C<sub>E</sub></span></dd><span class="unit">—</span></div><div><dt>A<sub>u</sub>'</dt><dd><span lang="sr">bez C<sub>E</sub></span><span lang="en">without C<sub>E</sub></span></dd><span class="unit">—</span></div></dl></div>
+<div class="formula"><div class="tex">\[ R_{ul} = R_1 \parallel R_2 \parallel (\beta + 1)\,r_e \qquad R_{iz} \approx R_C \]</div></div>
+<p lang="sr">Bez C<sub>E</sub> pojačanje je mnogo manje, ali skoro ne zavisi od tranzistora i manje izobličava: to je negativna povratna sprega za signal. Često se deo R<sub>E</sub> ostavi nepremošćen kao kompromis.</p>
+<p lang="en">Without C<sub>E</sub> the gain is much smaller, but it hardly depends on the transistor and distorts less: this is negative feedback for the signal. Often part of R<sub>E</sub> is left unbypassed as a compromise.</p>
+</div><figure class="lab" id="lab-amp">
+<div class="plot short"><canvas aria-label="Ulazni napon u milivoltima / the input voltage in millivolts"></canvas></div>
+<div class="plot" style="margin-top:10px"><canvas aria-label="Izlazni napon u voltima sa granicama odsecanja / the output voltage in volts with the clipping limits"></canvas></div>
+<div class="controls">
+<div class="ctl"><label for="lab-amp-uin"><span lang="sr">Amplituda ulaza u<sub>ul</sub></span><span lang="en">Input amplitude u<sub>in</sub></span></label><output id="lab-amp-uin-out" for="lab-amp-uin"></output><input type="range" id="lab-amp-uin" min="1" max="60" step="1" value="10"></div>
+<div class="ctl"><label for="lab-amp-rl"><span lang="sr">Opterećenje R<sub>L</sub></span><span lang="en">Load R<sub>L</sub></span></label><output id="lab-amp-rl-out" for="lab-amp-rl"></output><input type="range" id="lab-amp-rl" min="1" max="50" step="1" value="10"></div>
+<div class="btns"><label class="switch" for="lab-amp-ce"><input type="checkbox" id="lab-amp-ce" checked><span lang="sr">Kondenzator C<sub>E</sub> priključen</span><span lang="en">Capacitor C<sub>E</sub> connected</span></label></div>
+</div>
+<div class="readout" aria-live="polite"><div class="calc" id="lab-amp-calc"></div><div class="result" id="lab-amp-result"></div><div class="calc" id="lab-amp-note"></div></div>
+<figcaption><span lang="sr">Stepen iz lekcije o stabilizaciji: U<sub>CC</sub> = 12 V, I<sub>C</sub> = 2 mA, R<sub>C</sub> = 2,2 kΩ, R<sub>E</sub> = 1 kΩ, U<sub>CE</sub> = 5,6 V. Gore je ulaz (plavo, 1 kHz), dole izlaz (narandžasto). Isprekidane linije su granice zakočenja i zasićenja. Probaj: (1) primeti da je izlaz obrnut u odnosu na ulaz, (2) povećavaj ulaz dok izlaz ne počne da se odseca, (3) isključi C<sub>E</sub> i gledaj kako pojačanje padne na oko 2, (4) smanji R<sub>L</sub>.</span><span lang="en">The stage from the stabilization lesson: U<sub>CC</sub> = 12 V, I<sub>C</sub> = 2 mA, R<sub>C</sub> = 2.2 kΩ, R<sub>E</sub> = 1 kΩ, U<sub>CE</sub> = 5.6 V. At the top is the input (blue, 1 kHz), at the bottom the output (orange). The dashed lines are the cut-off and saturation limits. Try: (1) notice that the output is inverted compared with the input, (2) raise the input until the output starts to clip, (3) disconnect C<sub>E</sub> and watch the gain drop to about 2, (4) lower R<sub>L</sub>.</span></figcaption>
+</figure><div class="rest">
+<figure class="fig" style="max-width:480px">
+<svg class="dg" viewBox="0 0 380 260" role="img" aria-label="Pojačavač sa zajedničkim emitorom sa sprežnim kondenzatorima i opterećenjem / a common-emitter amplifier with coupling capacitors and a load">
+<path class="w" d="M60 20H330M100 20V45M100 95V160M100 210V240M20 240H340M30 130H50M58 130H171M206 20V40M206 80V104M206 156V170M206 210V240M206 165H256V190M256 200V240M206 100H270M278 100H340M320 100V140M320 190V240M30 130V240"/>
+<path class="w" style="stroke-width:3" d="M50 118V142M58 118V142M270 88V112M278 88V112M244 190H268M244 200H268"/>
+<rect class="box" x="92" y="45" width="16" height="50" rx="2"/>
+<rect class="box" x="92" y="160" width="16" height="50" rx="2"/>
+<rect class="box" x="198" y="40" width="16" height="40" rx="2"/>
+<rect class="box" x="198" y="170" width="16" height="40" rx="2"/>
+<rect class="box" x="312" y="140" width="16" height="50" rx="2"/>
+<circle class="thin" cx="188" cy="130" r="27"/>
+<path class="w" d="M172 114V146M172 122L206 104M172 138L206 156"/>
+<path class="wc" d="M188 147L202 154"/>
+<circle class="fillk" cx="100" cy="130" r="3.5"/><circle class="fillk" cx="206" cy="165" r="3.5"/><circle class="fillk" cx="206" cy="100" r="3.5"/><circle class="fillk" cx="320" cy="100" r="3.5"/>
+<circle class="fills" cx="30" cy="130" r="4" style="stroke:var(--ink);stroke-width:1.5"/><circle class="fills" cx="340" cy="100" r="4" style="stroke:var(--ink);stroke-width:1.5"/>
+<text class="sm" x="116" y="74">R<tspan dy="3" font-size="8">1</tspan></text>
+<text class="sm" x="116" y="190">R<tspan dy="3" font-size="8">2</tspan></text>
+<text class="sm" x="220" y="64">R<tspan dy="3" font-size="8">C</tspan></text>
+<text class="sm" x="180" y="194">R<tspan dy="3" font-size="8">E</tspan></text>
+<text class="sm" x="272" y="199">C<tspan dy="3" font-size="8">E</tspan></text>
+<text class="sm" x="334" y="168">R<tspan dy="3" font-size="8">L</tspan></text>
+<text class="sm" x="46" y="112">C<tspan dy="3" font-size="8">1</tspan></text>
+<text class="sm" x="266" y="82">C<tspan dy="3" font-size="8">2</tspan></text>
+<text class="sm" x="60" y="14">+U<tspan dy="3" font-size="8">CC</tspan></text>
+<text class="sm mu" x="8" y="160" lang="sr">u<tspan dy="3" font-size="8">ul</tspan></text><text class="sm mu" x="8" y="160" lang="en">u<tspan dy="3" font-size="8">in</tspan></text>
+<text class="sm mu" x="344" y="88" lang="sr">u<tspan dy="3" font-size="8">iz</tspan></text><text class="sm mu" x="344" y="88" lang="en">u<tspan dy="3" font-size="8">out</tspan></text>
+</svg>
+<figcaption><span lang="sr">Kompletan stepen sa zajedničkim emitorom: razdelnik R<sub>1</sub>, R<sub>2</sub>, kolektorski R<sub>C</sub>, emitorski R<sub>E</sub> sa C<sub>E</sub>, sprežni C<sub>1</sub> i C<sub>2</sub> i opterećenje R<sub>L</sub>.</span><span lang="en">A complete common-emitter stage: the divider R<sub>1</sub>, R<sub>2</sub>, the collector R<sub>C</sub>, the emitter R<sub>E</sub> with C<sub>E</sub>, the coupling C<sub>1</sub> and C<sub>2</sub> and the load R<sub>L</sub>.</span></figcaption>
+</figure>
+<div class="rule-box violet"><p class="eyebrow"><span lang="sr">Zašto se izlaz obrće</span><span lang="en">Why the output is inverted</span></p><p lang="sr">Kada ulaz poraste, raste i I<sub>C</sub>, pa je pad napona na R<sub>C</sub> veći. Napon kolektora je U<sub>CC</sub> − I<sub>C</sub>R<sub>C</sub>, pa on <strong>opada</strong>. Ulaz gore, izlaz dole: pomeraj faze je 180°, a znak pojačanja je minus.</p>
+<p lang="en">When the input rises, I<sub>C</sub> rises too, so the voltage drop across R<sub>C</sub> is larger. The collector voltage is U<sub>CC</sub> − I<sub>C</sub>R<sub>C</sub>, so it <strong>falls</strong>. Input up, output down: the phase shift is 180° and the sign of the gain is minus.</p></div>
+</div>
+  </div>
+</section>
+
+<section class="sec" id="opseg" data-toc>
+  <div class="sec-head">
+    <p class="eyebrow"><b><span lang="sr">Deo 4</span><span lang="en">Part 4</span></b> · <span lang="sr">od f<sub>d</sub> do f<sub>g</sub></span><span lang="en">from f<sub>L</sub> to f<sub>H</sub></span></p>
+    <h2><span lang="sr">Propusni opseg</span><span lang="en">Bandwidth</span></h2>
+  </div>
+  <div class="grid nolab">
+<div class="intro">
+<p lang="sr">Pojačanje nije isto za sve učestanosti. Na <strong>niskim</strong> učestanostima sprežni kondenzatori i C<sub>E</sub> imaju veliku reaktansu i slabe signal. Na <strong>visokim</strong> smetaju kapacitivnosti tranzistora i β opada (lekcija o ograničenjima). Između je ravan deo, a granice su tamo gde pojačanje padne na 0,707 najveće vrednosti, to jest za 3 dB:</p>
+<p lang="en">The gain is not the same for all frequencies. At <strong>low</strong> frequencies the coupling capacitors and C<sub>E</sub> have a large reactance and weaken the signal. At <strong>high</strong> frequencies the transistor capacitances get in the way and β falls (the lesson on limits). In between there is a flat part, and the limits are where the gain drops to 0.707 of its largest value, that is by 3 dB:</p>
+<div class="formula"><div class="tex">\[ B = f_g - f_d \qquad f_d \approx \frac{1}{2\pi R\,C} \]</div><dl class="legend"><div><dt>f<sub>d</sub>, f<sub>g</sub></dt><dd><span lang="sr">donja i gornja granična učestanost (−3 dB)</span><span lang="en">lower and upper cut-off frequency (−3 dB)</span></dd><span class="unit">Hz</span></div><div><dt>R</dt><dd><span lang="sr">otpornost koju kondenzator „vidi”, npr. R<sub>ul</sub> za C<sub>1</sub></span><span lang="en">the resistance the capacitor "sees", e.g. R<sub>in</sub> for C<sub>1</sub></span></dd><span class="unit">Ω</span></div></dl></div>
+<p lang="sr">Audio pojačavač treba da propusti bar 20 Hz – 20 kHz. Za njega se sprežni kondenzatori biraju dovoljno veliki (μF) da f<sub>d</sub> bude ispod 20 Hz.</p>
+<p lang="en">An audio amplifier must pass at least 20 Hz – 20 kHz. For it the coupling capacitors are chosen large enough (μF) to put f<sub>L</sub> below 20 Hz.</p>
+</div>
+<div class="rest">
+<div class="rule-box green"><p class="eyebrow"><span lang="sr">Višestepeni pojačavač</span><span lang="en">A multistage amplifier</span></p><p lang="sr">Kada jedan stepen nije dovoljan, vezuje se više stepeni jedan za drugim: RC spregom (kondenzatorom), direktno ili transformatorom. Ukupno pojačanje je proizvod pojačanja stepeni, a u decibelima zbir. Pri tome R<sub>ul</sub> sledećeg stepena opterećuje prethodni, pa se pojačanje svakog stepena računa sa njom umesto R<sub>L</sub>.</p>
+<p lang="en">When one stage is not enough, several stages are connected one after another: by RC coupling (a capacitor), directly or by a transformer. The total gain is the product of the stage gains, and in decibels the sum. The R<sub>in</sub> of the next stage loads the previous one, so each stage gain is calculated with it in place of R<sub>L</sub>.</p></div>
+</div>
+  </div>
+</section>
+
+<section class="sec" id="klase" data-toc>
+  <div class="sec-head">
+    <p class="eyebrow"><b><span lang="sr">Deo 5</span><span lang="en">Part 5</span></b> · <span lang="sr">pojačavači snage</span><span lang="en">power amplifiers</span></p>
+    <h2><span lang="sr">Klase rada A, B, AB i C</span><span lang="en">Classes A, B, AB and C</span></h2>
+  </div>
+  <div class="grid nolab">
+<div class="intro">
+<p lang="sr">Kod pojačavača snage (npr. za zvučnik) važno je koliki deo snage iz napajanja stiže u opterećenje, to jest <strong>stepen korisnog dejstva</strong> η = P<sub>iz</sub>/P<sub>napajanja</sub>. On zavisi od toga gde je radna tačka, odnosno koliki deo periode tranzistor vodi:</p>
+<p lang="en">In power amplifiers (e.g. for a loudspeaker) it matters how much of the supply power reaches the load, that is the <strong>efficiency</strong> η = P<sub>out</sub>/P<sub>supply</sub>. It depends on where the operating point is, that is for what part of the period the transistor conducts:</p>
+</div>
+<div class="rest">
+<div class="tbl-wrap"><table class="scale free"><caption><span lang="sr">Klase pojačavača</span><span lang="en">Amplifier classes</span></caption><thead><tr><th><span lang="sr">Klasa</span><span lang="en">Class</span></th><th><span lang="sr">Tranzistor vodi</span><span lang="en">Transistor conducts</span></th><th><span lang="sr">Najveće η</span><span lang="en">Largest η</span></th><th><span lang="sr">Osobine</span><span lang="en">Features</span></th></tr></thead><tbody>
+<tr><td>A</td><td><span lang="sr">celu periodu (360°)</span><span lang="en">the whole period (360°)</span></td><td><span lang="sr">25 % (50 % sa transformatorom)</span><span lang="en">25 % (50 % with a transformer)</span></td><td><span lang="sr">Q na sredini, najmanje izobličenje, jako se greje i kad nema signala</span><span lang="en">Q in the middle, least distortion, runs hot even without a signal</span></td></tr>
+<tr><td>B</td><td><span lang="sr">pola periode (180°)</span><span lang="en">half a period (180°)</span></td><td>78,5 %</td><td><span lang="sr">dva tranzistora NPN i PNP u protivtaktu; izobličenje prelaza oko nule</span><span lang="en">two transistors NPN and PNP in push-pull; crossover distortion around zero</span></td></tr>
+<tr><td>AB</td><td><span lang="sr">malo više od pola periode</span><span lang="en">a little more than half a period</span></td><td><span lang="sr">malo manje od B</span><span lang="en">a little less than B</span></td><td><span lang="sr">mala prednapregnutost (diode) uklanja izobličenje prelaza; najčešća u audio uređajima</span><span lang="en">a small bias (diodes) removes the crossover distortion; the most common in audio</span></td></tr>
+<tr><td>C</td><td><span lang="sr">manje od pola periode</span><span lang="en">less than half a period</span></td><td><span lang="sr">do oko 90 %</span><span lang="en">up to about 90 %</span></td><td><span lang="sr">jako izobličava, pa se koristi samo sa rezonantnim kolom u VF predajnicima</span><span lang="en">distorts heavily, so it is used only with a resonant circuit in RF transmitters</span></td></tr>
+</tbody></table></div>
+</div>
+  </div>
+</section>
+
+<section class="sec" id="primeri" data-toc>
+  <div class="sec-head">
+    <p class="eyebrow"><b><span lang="sr">Deo 6</span><span lang="en">Part 6</span></b> · <span lang="sr">vežbaj</span><span lang="en">practice</span></p>
+    <h2><span lang="sr">Rešeni primeri</span><span lang="en">Worked examples</span></h2>
+  </div>
+  <div class="grid nolab">
+<div class="rest">
+<div class="ex"><h4><span lang="sr">Primer 1 · pojačanje stepena</span><span lang="en">Example 1 · the gain of the stage</span></h4><p class="given" lang="sr">Dato: I<sub>E</sub> ≈ 2 mA, R<sub>C</sub> = 2,2 kΩ, R<sub>L</sub> = 10 kΩ, C<sub>E</sub> priključen.</p><p class="given" lang="en">Given: I<sub>E</sub> ≈ 2 mA, R<sub>C</sub> = 2.2 kΩ, R<sub>L</sub> = 10 kΩ, C<sub>E</sub> connected.</p><ol lang="sr"><li>\( r_e = 25\ \mathrm{mV}/2\ \mathrm{mA} = 12{,}5\ \Omega \).</li><li>\( R_C \parallel R_L = 2{,}2\cdot 10/12{,}2 = 1{,}80\ \mathrm{k\Omega} \).</li><li>\( A_u = -1800/12{,}5 = -144 \), \( 20\log 144 = 43\ \mathrm{dB} \).</li></ol>
+<ol lang="en"><li>\( r_e = 25\ \mathrm{mV}/2\ \mathrm{mA} = 12.5\ \Omega \).</li><li>\( R_C \parallel R_L = 2.2\cdot 10/12.2 = 1.80\ \mathrm{k\Omega} \).</li><li>\( A_u = -1800/12.5 = -144 \), \( 20\log 144 = 43\ \mathrm{dB} \).</li></ol><p class="answer"><span lang="sr">A<sub>u</sub> = −144 (43 dB)</span><span lang="en">A<sub>u</sub> = −144 (43 dB)</span></p></div>
+<div class="ex"><h4><span lang="sr">Primer 2 · bez C<sub>E</sub> i ulazna otpornost</span><span lang="en">Example 2 · without C<sub>E</sub> and the input resistance</span></h4><p class="given" lang="sr">Dato: isto kolo, R<sub>E</sub> = 1 kΩ, R<sub>1</sub> ∥ R<sub>2</sub> = 9,18 kΩ, β = 150.</p><p class="given" lang="en">Given: the same circuit, R<sub>E</sub> = 1 kΩ, R<sub>1</sub> ∥ R<sub>2</sub> = 9.18 kΩ, β = 150.</p><ol lang="sr"><li>Bez C<sub>E</sub>: \( A_u' = -1800/(12{,}5 + 1000) = -1{,}78 \).</li><li>Sa C<sub>E</sub>: \( (\beta + 1)r_e = 151\cdot 12{,}5 = 1{,}89\ \mathrm{k\Omega} \).</li><li>\( R_{ul} = 9{,}18 \parallel 1{,}89 = 1{,}57\ \mathrm{k\Omega} \).</li></ol>
+<ol lang="en"><li>Without C<sub>E</sub>: \( A_u' = -1800/(12.5 + 1000) = -1.78 \).</li><li>With C<sub>E</sub>: \( (\beta + 1)r_e = 151\cdot 12.5 = 1.89\ \mathrm{k\Omega} \).</li><li>\( R_{in} = 9.18 \parallel 1.89 = 1.57\ \mathrm{k\Omega} \).</li></ol><p class="answer"><span lang="sr">A<sub>u</sub>' ≈ −1,8; R<sub>ul</sub> ≈ 1,57 kΩ</span><span lang="en">A<sub>u</sub>' ≈ −1.8; R<sub>in</sub> ≈ 1.57 kΩ</span></p></div>
+<div class="ex"><h4><span lang="sr">Primer 3 · sprežni kondenzator</span><span lang="en">Example 3 · a coupling capacitor</span></h4><p class="given" lang="sr">Dato: R<sub>ul</sub> = 1,57 kΩ. Koliki C<sub>1</sub> daje f<sub>d</sub> = 20 Hz?</p><p class="given" lang="en">Given: R<sub>in</sub> = 1.57 kΩ. What C<sub>1</sub> gives f<sub>L</sub> = 20 Hz?</p><ol lang="sr"><li>\( C_1 = \frac{1}{2\pi f_d R_{ul}} = \frac{1}{2\pi\cdot 20\cdot 1570} = 5{,}1\ \mu\mathrm{F} \).</li><li>Uzima se prva veća standardna vrednost, 10 μF.</li></ol>
+<ol lang="en"><li>\( C_1 = \frac{1}{2\pi f_L R_{in}} = \frac{1}{2\pi\cdot 20\cdot 1570} = 5.1\ \mu\mathrm{F} \).</li><li>Take the next larger standard value, 10 μF.</li></ol><p class="answer"><span lang="sr">C<sub>1</sub> ≥ 5,1 μF, npr. 10 μF</span><span lang="en">C<sub>1</sub> ≥ 5.1 μF, e.g. 10 μF</span></p></div>
+<div class="ex"><h4><span lang="sr">Primer 4 · dva stepena</span><span lang="en">Example 4 · two stages</span></h4><p class="given" lang="sr">Dato: prvi stepen ima |A<sub>u1</sub>| = 20, drugi |A<sub>u2</sub>| = 50 (već sa opterećenjem).</p><p class="given" lang="en">Given: the first stage has |A<sub>u1</sub>| = 20, the second |A<sub>u2</sub>| = 50 (already with the load).</p><ol lang="sr"><li>\( |A_u| = 20\cdot 50 = 1000 \).</li><li>U decibelima: \( 26\ \mathrm{dB} + 34\ \mathrm{dB} = 60\ \mathrm{dB} \).</li><li>Dva stepena ZE obrnu fazu dva puta, pa je izlaz u fazi sa ulazom.</li></ol>
+<ol lang="en"><li>\( |A_u| = 20\cdot 50 = 1000 \).</li><li>In decibels: \( 26\ \mathrm{dB} + 34\ \mathrm{dB} = 60\ \mathrm{dB} \).</li><li>Two CE stages invert the phase twice, so the output is in phase with the input.</li></ol><p class="answer"><span lang="sr">A<sub>u</sub> = 1000 (60 dB)</span><span lang="en">A<sub>u</sub> = 1000 (60 dB)</span></p></div>
+</div>
+  </div>
+</section>
+
+<section class="sec" id="greske" data-toc>
+  <div class="sec-head">
+    <p class="eyebrow"><b><span lang="sr">Deo 7</span><span lang="en">Part 7</span></b> · <span lang="sr">pazi</span><span lang="en">watch out</span></p>
+    <h2><span lang="sr">Česte greške</span><span lang="en">Common mistakes</span></h2>
+  </div>
+  <div class="grid nolab">
+<div class="rest">
+<ul class="pitfalls" lang="sr"><li><div><b>10 log za napon.</b> Za napon i struju je 20 log, a 10 log samo za snagu.</div></li><li><div><b>Zaboravljeno R<sub>L</sub>.</b> Opterećenje je paralelno sa R<sub>C</sub> i smanjuje pojačanje.</div></li><li><div><b>Emitorski sledilac pojačava napon.</b> Ne: A<sub>u</sub> ≈ 1; on pojačava struju i snagu.</div></li><li><div><b>Prevelik ulaz.</b> Kada izlaz dođe do zakočenja ili zasićenja, signal se odseca i izobličava.</div></li><li><div><b>Pojačavač pravi energiju.</b> Snagu daje napajanje; tranzistor njome samo upravlja.</div></li></ul>
+<ul class="pitfalls" lang="en"><li><div><b>10 log for voltage.</b> For voltage and current it is 20 log, and 10 log only for power.</div></li><li><div><b>Forgetting R<sub>L</sub>.</b> The load is in parallel with R<sub>C</sub> and reduces the gain.</div></li><li><div><b>An emitter follower amplifies voltage.</b> No: A<sub>u</sub> ≈ 1; it amplifies current and power.</div></li><li><div><b>Too large an input.</b> When the output reaches cut-off or saturation, the signal is clipped and distorted.</div></li><li><div><b>An amplifier makes energy.</b> The power comes from the supply; the transistor only controls it.</div></li></ul>
+</div>
+  </div>
+</section>
+
+<section class="sec" id="sazetak" data-toc>
+  <div class="sec-head">
+    <p class="eyebrow"><b><span lang="sr">Deo 8</span><span lang="en">Part 8</span></b></p>
+    <h2><span lang="sr">Sažetak</span><span lang="en">Summary</span></h2>
+  </div>
+  <div class="grid nolab">
+<div class="rest">
+<div class="summary"><ul lang="sr"><li>\( A_u = u_{iz}/u_{ul} \), \( A_p = |A_uA_i| \); \( 20\log|A_u| \) dB; pojačanja stepena se množe, decibeli sabiraju.</li><li>ZE: veliko A<sub>u</sub> i A<sub>i</sub>, obrnuta faza; ZC (sledilac): A<sub>u</sub> ≈ 1, velika R<sub>ul</sub>, mala R<sub>iz</sub>; ZB: mala R<sub>ul</sub>, za VF.</li><li>ZE stepen: \( r_e = U_T/I_E \), \( A_u = -(R_C\parallel R_L)/r_e \) sa C<sub>E</sub>, ≈ −(R<sub>C</sub>∥R<sub>L</sub>)/R<sub>E</sub> bez njega.</li><li>Propusni opseg između f<sub>d</sub> i f<sub>g</sub> (−3 dB); klase A (360°, η ≤ 25–50 %), B (180°, 78,5 %), AB, C (&lt; 180°, VF).</li></ul><ul lang="en"><li>\( A_u = u_{out}/u_{in} \), \( A_p = |A_uA_i| \); \( 20\log|A_u| \) dB; stage gains multiply, decibels add.</li><li>CE: large A<sub>u</sub> and A<sub>i</sub>, inverted phase; CC (follower): A<sub>u</sub> ≈ 1, large R<sub>in</sub>, small R<sub>out</sub>; CB: small R<sub>in</sub>, for RF.</li><li>CE stage: \( r_e = U_T/I_E \), \( A_u = -(R_C\parallel R_L)/r_e \) with C<sub>E</sub>, ≈ −(R<sub>C</sub>∥R<sub>L</sub>)/R<sub>E</sub> without it.</li><li>Bandwidth between f<sub>L</sub> and f<sub>H</sub> (−3 dB); classes A (360°, η ≤ 25–50 %), B (180°, 78.5 %), AB, C (&lt; 180°, RF).</li></ul></div>
+</div>
+  </div>
+</section>
+
+<section id="test" data-test="ELE10" data-toc data-toc-sr="Test" data-toc-en="Test"></section>
+<nav class="pager" data-slot="pager"></nav>
+</main>
+<div id="site-footer"></div>
+<script src="../config.js"></script>
+<script src="../assets/js/lessons.js"></script>
+<script src="../assets/vendor/katex/katex.min.js"></script>
+<script src="../assets/vendor/katex/auto-render.min.js"></script>
+<script src="../assets/js/core.js"></script>
+<script src="../assets/js/lab2d.js"></script>
+<script src="../assets/js/lessons/ele2-labs.js"></script>
+<script src="../assets/js/lessons/pojacavaci-sa-bipolarnim-tranzistorima.js"></script>
+</body>
+</html>

@@ -174,4 +174,165 @@ Q.FIZ08 = H.quiz(t('Nikola Tesla · mali test', 'Nikola Tesla · short test'), [
     [['malo sporije (klizanje)', 'a little slower (slip)'], ['tačno istom brzinom', 'at exactly the same speed'], ['dvostruko brže', 'twice as fast'], ['ne okreće se', 'it does not turn']], 0, 'obrtno-polje', 'Kada bi ga stigao, ne bi se indukovala struja i ne bi bilo sile.', 'If it caught up, no current would be induced and there would be no force.')
 ]);
 
+Q.ELE06 = H.quiz(t('Stabilizacija radne tačke · mali test', 'Stabilizing the operating point · short test'), [
+  C('Kako se menja U_BE silicijumskog tranzistora kada temperatura raste (ista struja)?', 'How does U_BE of a silicon transistor change as the temperature rises (same current)?',
+    [['opada oko 2 mV po °C', 'it falls by about 2 mV per °C'], ['raste oko 2 mV po °C', 'it rises by about 2 mV per °C'], ['ne menja se', 'it does not change'], ['pada na nulu', 'it drops to zero']], 0, 'uzroci', 'Zato topao tranzistor pri istom naponu vodi više struje.', 'That is why a warm transistor conducts more current at the same voltage.'),
+  B('Struja I_CBO se otprilike udvostručuje na svakih 10 °C.', 'The current I_CBO roughly doubles every 10 °C.', true, 'uzroci', 'To je struja curenja inverzno polarisanog kolektorskog spoja.', 'It is the leakage current of the reverse-biased collector junction.'),
+  C('Koje kolo daje najstabilniju radnu tačku?', 'Which circuit gives the most stable operating point?',
+    [['razdelnik napona sa emitorskim otpornikom', 'a voltage divider with an emitter resistor'], ['fiksna polarizacija sa R_B', 'fixed bias with R_B'], ['baza spojena direktno na U_CC', 'the base tied straight to U_CC'], ['bez otpornika u bazi', 'no base resistor']], 0, 'stabilizacija', 'R_E daje negativnu povratnu spregu, a razdelnik drži napon baze stalnim.', 'R_E gives negative feedback, and the divider keeps the base voltage constant.'),
+  N('Kod fiksne polarizacije β = 150 zamenjen je sa β = 300, a bila je I_C = 2 mA. Kolika je nova I_C u mA?', 'In fixed bias β = 150 is replaced by β = 300, and I_C was 2 mA. What is the new I_C in mA?', '4', 'mA|miliamper|milliampere', 'fiksna', 'I_B je stalna, pa se I_C udvostruči.', 'I_B is constant, so I_C doubles.'),
+  C('Koliki je faktor stabilnosti S idealnog kola?', 'What is the stability factor S of an ideal circuit?',
+    [['1', '1'], ['0', '0'], ['β + 1', 'β + 1'], ['beskonačan', 'infinite']], 0, 'faktor', 'S = ΔI_C/ΔI_CBO ne može biti manji od 1.', 'S = ΔI_C/ΔI_CBO cannot be smaller than 1.')
+], [
+  N('U_CC = 12 V, R_1 = 39 kΩ, R_2 = 12 kΩ. Koliki je napon U_TH u V? (dve decimale)', 'U_CC = 12 V, R_1 = 39 kΩ, R_2 = 12 kΩ. What is the voltage U_TH in V? (two decimals)', '2,82|2.82', 'V|volt', 'stabilizacija', 'U_TH = 12 · 12/51 = 2,82 V.', 'U_TH = 12 · 12/51 = 2.82 V.'),
+  N('R_1 = 39 kΩ, R_2 = 12 kΩ. Kolika je R_TH u kΩ? (dve decimale)', 'R_1 = 39 kΩ, R_2 = 12 kΩ. What is R_TH in kΩ? (two decimals)', '9,18|9.18', 'kΩ|kohm|kiloom', 'stabilizacija', 'R_TH = 39 · 12/51 = 9,18 kΩ.', 'R_TH = 39 · 12/51 = 9.18 kΩ.'),
+  N('U_TH = 2,7 V, U_BE = 0,7 V, R_E = 1 kΩ, β veliko. Kolika je približno I_C u mA?', 'U_TH = 2.7 V, U_BE = 0.7 V, R_E = 1 kΩ, β large. What is I_C approximately in mA?', '2', 'mA|miliamper|milliampere', 'stabilizacija', 'I_C ≈ (U_TH − U_BE)/R_E = 2 V/1 kΩ = 2 mA.', 'I_C ≈ (U_TH − U_BE)/R_E = 2 V/1 kΩ = 2 mA.'),
+  N('U_CC = 12 V, R_B = 820 kΩ. Kolika je I_B u μA? (jedna decimala)', 'U_CC = 12 V, R_B = 820 kΩ. What is I_B in μA? (one decimal)', '13,8|13.8', 'μA|µA|uA|mikroamper|microampere', 'fiksna', 'I_B = (12 − 0,7)/820 kΩ = 13,8 μA.', 'I_B = (12 − 0.7)/820 kΩ = 13.8 μA.'),
+  N('Fiksna polarizacija, β = 100. Koliki je faktor stabilnosti S?', 'Fixed bias, β = 100. What is the stability factor S?', '101', '', 'faktor', 'S = β + 1 = 101.', 'S = β + 1 = 101.'),
+  N('R_TH = 10 kΩ, R_E = 1 kΩ. Koliki je približno S kola sa razdelnikom?', 'R_TH = 10 kΩ, R_E = 1 kΩ. What is the approximate S of the divider circuit?', '11', '', 'faktor', 'S ≈ 1 + R_TH/R_E = 1 + 10 = 11.', 'S ≈ 1 + R_TH/R_E = 1 + 10 = 11.'),
+  N('S = 10, a I_CBO poraste za 0,5 μA. Za koliko μA poraste I_C?', 'S = 10, and I_CBO grows by 0.5 μA. By how many μA does I_C grow?', '5', 'μA|µA|uA|mikroamper|microampere', 'faktor', 'ΔI_C = S · ΔI_CBO = 10 · 0,5 = 5 μA.', 'ΔI_C = S · ΔI_CBO = 10 · 0.5 = 5 μA.'),
+  N('I_CBO = 10 nA na 25 °C. Kolika je u nA na 55 °C?', 'I_CBO = 10 nA at 25 °C. What is it in nA at 55 °C?', '80', 'nA|nanoamper|nanoampere', 'uzroci', '30 °C više je tri udvostručenja: 10 · 2³ = 80 nA.', '30 °C more is three doublings: 10 · 2³ = 80 nA.'),
+  N('U_BE = 0,70 V na 25 °C. Koliki je U_BE u V na 75 °C? (dve decimale)', 'U_BE = 0.70 V at 25 °C. What is U_BE in V at 75 °C? (two decimals)', '0,6|0.6|0,60|0.60', 'V|volt', 'uzroci', '50 °C · 2 mV/°C = 100 mV manje: 0,60 V.', '50 °C · 2 mV/°C = 100 mV less: 0.60 V.'),
+  C('Šta je termički beg?', 'What is thermal runaway?',
+    [['zagrevanje povećava struju, a veća struja još više zagreva tranzistor', 'heating increases the current, and a larger current heats the transistor even more'], ['naglo hlađenje tranzistora', 'sudden cooling of the transistor'], ['pad struje na nulu', 'the current dropping to zero'], ['beg elektrona iz baze', 'electrons escaping the base']], 0, 'uzroci', 'Pozitivna povratna sprega preko temperature može da uništi tranzistor.', 'Positive feedback through temperature can destroy the transistor.'),
+  C('Čemu služi kondenzator C_E paralelno sa R_E?', 'What is the capacitor C_E in parallel with R_E for?',
+    [['da R_E stabilizuje samo radnu tačku, a pojačanje signala ostane veliko', 'so that R_E stabilizes only the operating point and the signal gain stays large'], ['da poveća U_CC', 'to raise U_CC'], ['da smanji β', 'to reduce β'], ['da filtrira napajanje', 'to filter the supply']], 0, 'stabilizacija', 'Za signal C_E kratko spaja R_E.', 'For the signal C_E shorts R_E.'),
+  C('Kako radi kolektorska povratna sprega?', 'How does collector feedback work?',
+    [['R_B ide sa kolektora, pa veća I_C smanji U_CE i time I_B', 'R_B goes from the collector, so a larger I_C lowers U_CE and with it I_B'], ['R_B ide sa U_CC', 'R_B goes from U_CC'], ['kolektor je spojen na masu', 'the collector is grounded'], ['koristi drugi tranzistor', 'it uses a second transistor']], 0, 'stabilizacija', 'Pad napona kolektora vraća se na bazu.', 'The drop of the collector voltage is fed back to the base.'),
+  M('Šta pomera radnu tačku tranzistora?', 'What moves the operating point of a transistor?',
+    [['promena temperature', 'a change of temperature'], ['zamena tranzistora drugim primerkom', 'replacing the transistor with another sample'], ['promena napona napajanja', 'a change of the supply voltage'], ['boja kućišta', 'the colour of the case']], [0, 1, 2], 'uzroci', 'β se razlikuje od primerka do primerka i menja se sa temperaturom.', 'β differs from sample to sample and changes with temperature.'),
+  B('Veći faktor stabilnosti S znači stabilnije kolo.', 'A larger stability factor S means a more stable circuit.', false, 'faktor', 'Obrnuto: što je S manji, to je kolo stabilnije.', 'The opposite: the smaller S is, the more stable the circuit.')
+]);
+
+Q.ELE07 = H.quiz(t('Ograničenja tranzistora · mali test', 'Transistor limits · short test'), [
+  N('P_tot = 0,5 W, U_CE = 10 V. Kolika je najveća dozvoljena I_C u mA (po snazi)?', 'P_tot = 0.5 W, U_CE = 10 V. What is the largest allowed I_C in mA (by power)?', '50', 'mA|miliamper|milliampere', 'snaga', 'I_C ≤ P_tot/U_CE = 0,5/10 = 50 mA.', 'I_C ≤ P_tot/U_CE = 0.5/10 = 50 mA.'),
+  C('Šta znači slovo O u oznaci U_CEO?', 'What does the letter O in the symbol U_CEO mean?',
+    [['treći izvod (baza) je otvoren', 'the third lead (the base) is open'], ['nulti napon', 'zero voltage'], ['izlaz', 'output'], ['oksid', 'oxide']], 0, 'granicne', 'Open: baza nije priključena.', 'Open: the base is not connected.'),
+  C('Kakvog je oblika granica najveće snage na izlaznim karakteristikama?', 'What shape is the maximum power limit on the output characteristics?',
+    [['hiperbola', 'a hyperbola'], ['prava linija', 'a straight line'], ['krug', 'a circle'], ['parabola', 'a parabola']], 0, 'snaga', 'I_C = P_tot/U_CE je hiperbola.', 'I_C = P_tot/U_CE is a hyperbola.'),
+  B('Kataloška P_tot važi i kada je kućište zagrejano na 100 °C.', 'The datasheet P_tot also holds when the case is heated to 100 °C.', false, 'snaga', 'P_tot važi pri 25 °C i opada sa temperaturom.', 'P_tot holds at 25 °C and falls with temperature.'),
+  C('Na kom naponu obično probija inverzno polarisan spoj E–B?', 'At what voltage does a reverse-biased E–B junction usually break down?',
+    [['5–7 V', '5–7 V'], ['0,2 V', '0.2 V'], ['oko 100 V', 'about 100 V'], ['nikada ne probija', 'it never breaks down']], 0, 'proboj', 'Emitor je jako dopiran, pa je probojni napon mali.', 'The emitter is heavily doped, so the breakdown voltage is low.')
+], [
+  N('P_tot = 40 W na 25 °C, T_jmax = 150 °C. Kolika je P_tot u W kada je kućište na 100 °C?', 'P_tot = 40 W at 25 °C, T_jmax = 150 °C. What is P_tot in W when the case is at 100 °C?', '16', 'W|vat|watt', 'snaga', 'P_tot = 40 · (150 − 100)/125 = 16 W.', 'P_tot = 40 · (150 − 100)/125 = 16 W.'),
+  N('Tranzistor ima U_CE = 20 V i I_C = 1,5 A. Kolika je snaga u W?', 'A transistor has U_CE = 20 V and I_C = 1.5 A. What is the power in W?', '30', 'W|vat|watt', 'snaga', 'P = U_CE · I_C = 20 · 1,5 = 30 W.', 'P = U_CE · I_C = 20 · 1.5 = 30 W.'),
+  C('Tačka U_CE = 30 V, I_C = 2 A za tranzistor sa I_Cmax = 3 A, U_CEO = 60 V, P_tot = 40 W. Da li je dozvoljena?', 'The point U_CE = 30 V, I_C = 2 A for a transistor with I_Cmax = 3 A, U_CEO = 60 V, P_tot = 40 W. Is it allowed?',
+    [['ne, snaga je 60 W', 'no, the power is 60 W'], ['da, struja je ispod 3 A', 'yes, the current is below 3 A'], ['da, napon je ispod 60 V', 'yes, the voltage is below 60 V'], ['ne, napon je prevelik', 'no, the voltage is too high']], 0, 'sor', 'Obe granice su poštovane, ali 30 · 2 = 60 W > 40 W.', 'Both limits are respected, but 30 · 2 = 60 W > 40 W.'),
+  M('Šta ograničava oblast sigurnog rada?', 'What bounds the safe operating area?',
+    [['I_Cmax', 'I_Cmax'], ['hiperbola P_tot', 'the P_tot hyperbola'], ['U_CEO', 'U_CEO'], ['vrednost otpornika R_B', 'the value of the resistor R_B']], [0, 1, 2], 'sor', 'Kod tranzistora snage još i granica drugog proboja.', 'For power transistors also the second breakdown limit.'),
+  C('Šta je drugi proboj?', 'What is second breakdown?',
+    [['skupljanje struje u jednu tačku čipa koja se pregreje', 'current crowding into one spot of the chip, which overheats'], ['proboj spoja E–B', 'breakdown of the E–B junction'], ['drugi put kada se tranzistor uključi', 'the second time the transistor is switched on'], ['pad β na visokoj učestanosti', 'β falling at high frequency']], 0, 'proboj', 'Javlja se pri velikom naponu i struji istovremeno.', 'It happens at a high voltage and current at the same time.'),
+  C('Koji je napon veći za isti tranzistor?', 'Which voltage is larger for the same transistor?',
+    [['U_CBO', 'U_CBO'], ['U_CEO', 'U_CEO'], ['jednaki su', 'they are equal'], ['U_EBO', 'U_EBO']], 0, 'granicne', 'Kod U_CEO tranzistor pojačava struju curenja, pa proboj nastaje ranije.', 'With U_CEO the transistor amplifies the leakage current, so breakdown happens earlier.'),
+  N('f_T = 300 MHz, β₀ = 200. Kolika je f_β u MHz? (jedna decimala)', 'f_T = 300 MHz, β₀ = 200. What is f_β in MHz? (one decimal)', '1,5|1.5', 'MHz|megaherc|megahertz', 'frekvencija', 'f_β = f_T/β₀ = 1,5 MHz.', 'f_β = f_T/β₀ = 1.5 MHz.'),
+  N('f_T = 250 MHz. Koliko je približno β na 25 MHz?', 'f_T = 250 MHz. What is β approximately at 25 MHz?', '10', '', 'frekvencija', 'β ≈ f_T/f = 250/25 = 10.', 'β ≈ f_T/f = 250/25 = 10.'),
+  C('Šta je granična učestanost f_T?', 'What is the transition frequency f_T?',
+    [['učestanost na kojoj β padne na 1', 'the frequency at which β drops to 1'], ['najniža učestanost rada', 'the lowest working frequency'], ['učestanost mreže', 'the mains frequency'], ['rezonantna učestanost', 'the resonant frequency']], 0, 'frekvencija', 'Iznad nje tranzistor više ne pojačava struju.', 'Above it the transistor no longer amplifies current.'),
+  N('BC547: P_tot = 0,5 W, I_Cmax = 100 mA. Kolika je najveća I_C u mA pri U_CE = 2 V?', 'BC547: P_tot = 0.5 W, I_Cmax = 100 mA. What is the largest I_C in mA at U_CE = 2 V?', '100', 'mA|miliamper|milliampere', 'sor', 'Po snazi bi bilo 250 mA, ali važi stroža granica I_Cmax = 100 mA.', 'By power it would be 250 mA, but the stricter limit I_Cmax = 100 mA holds.'),
+  B('Tranzistor kao prekidač se retko pregreje jer je U_CE ili I_C uvek mali.', 'A transistor used as a switch rarely overheats because either U_CE or I_C is always small.', true, 'sor', 'Opasan je samo kratak prelaz između stanja.', 'Only the short transition between the states is dangerous.'),
+  N('T_jmax = 150 °C, P_tot = 40 W na 25 °C. Za koliko W opada P_tot po svakom °C iznad 25 °C? (dve decimale)', 'T_jmax = 150 °C, P_tot = 40 W at 25 °C. By how many W does P_tot fall per °C above 25 °C? (two decimals)', '0,32|0.32', 'W/°C|W/K|W', 'snaga', '40 W/125 °C = 0,32 W/°C.', '40 W/125 °C = 0.32 W/°C.'),
+  C('Sa kolikom rezervom treba raditi u odnosu na granične vrednosti?', 'With what margin should one work relative to the maximum ratings?',
+    [['obično na 50–80 % granice', 'usually at 50–80 % of the limit'], ['tačno na granici', 'exactly at the limit'], ['10 % iznad granice', '10 % above the limit'], ['rezerva nije potrebna', 'no margin is needed']], 0, 'granicne', 'Rezerva pokriva rasipanje, temperaturu i udarne vrednosti.', 'The margin covers spread, temperature and spikes.')
+]);
+
+Q.ELE08 = H.quiz(t('Hlađenje poluprovodnika · mali test', 'Cooling semiconductors · short test'), [
+  C('U kojoj jedinici se meri toplotna otpornost?', 'In which unit is thermal resistance measured?',
+    [['K/W', 'K/W'], ['W/K', 'W/K'], ['Ω', 'Ω'], ['°C', '°C']], 0, 'otpornost', 'Stepeni porasta temperature po vatu.', 'Degrees of temperature rise per watt.'),
+  N('P = 10 W, R_th = 5 K/W. Za koliko stepeni se zagreje?', 'P = 10 W, R_th = 5 K/W. By how many degrees does it heat up?', '50', '°C|K|stepeni|degrees', 'otpornost', 'ΔT = P · R_th = 10 · 5 = 50 °C.', 'ΔT = P · R_th = 10 · 5 = 50 °C.'),
+  C('Koji je hladnjak bolji?', 'Which heatsink is better?',
+    [['onaj sa 2 K/W', 'the one with 2 K/W'], ['onaj sa 10 K/W', 'the one with 10 K/W'], ['isti su', 'they are the same'], ['zavisi od boje', 'it depends on the colour']], 0, 'hladnjak', 'Manja toplotna otpornost znači lakši prolaz toplote.', 'A smaller thermal resistance means heat passes more easily.'),
+  B('Termalna pasta se nanosi u debelom sloju da bolje hladi.', 'Thermal paste is applied in a thick layer to cool better.', false, 'hladnjak', 'Nanosi se tanko, samo da popuni neravnine.', 'It is applied thinly, only to fill the unevenness.'),
+  C('Čemu služi liskunska podloška između tranzistora i hladnjaka?', 'What is a mica pad between a transistor and a heatsink for?',
+    [['električno izoluje kolektor od hladnjaka', 'it electrically insulates the collector from the heatsink'], ['bolje provodi toplotu od paste', 'it conducts heat better than paste'], ['hladi vazduh', 'it cools the air'], ['povećava snagu', 'it increases the power']], 0, 'hladnjak', 'Pločica tranzistora je obično spojena sa kolektorom.', 'The transistor tab is usually connected to the collector.')
+], [
+  N('T_a = 25 °C, P = 2 W, R_thja = 62,5 K/W. Kolika je T_j u °C?', 'T_a = 25 °C, P = 2 W, R_thja = 62.5 K/W. What is T_j in °C?', '150', '°C|stepeni|degrees', 'otpornost', 'T_j = 25 + 2 · 62,5 = 150 °C.', 'T_j = 25 + 2 · 62.5 = 150 °C.'),
+  N('T_jmax = 150 °C, T_a = 50 °C, R_thja = 62,5 K/W. Kolika je najveća snaga u W bez hladnjaka? (jedna decimala)', 'T_jmax = 150 °C, T_a = 50 °C, R_thja = 62.5 K/W. What is the largest power in W without a heatsink? (one decimal)', '1,6|1.6', 'W|vat|watt', 'otpornost', 'P = (150 − 50)/62,5 = 1,6 W.', 'P = (150 − 50)/62.5 = 1.6 W.'),
+  N('R_thjc = 2 K/W, R_thcs = 0,5 K/W, R_thsa = 5 K/W. Kolika je ukupna toplotna otpornost u K/W? (jedna decimala)', 'R_thjc = 2 K/W, R_thcs = 0.5 K/W, R_thsa = 5 K/W. What is the total thermal resistance in K/W? (one decimal)', '7,5|7.5', 'K/W|°C/W', 'otpornost', 'Otpornosti na putu toplote se sabiraju.', 'Resistances along the heat path add up.'),
+  N('P = 12 W, T_a = 30 °C, ukupno R_th = 7,5 K/W. Kolika je T_j u °C?', 'P = 12 W, T_a = 30 °C, total R_th = 7.5 K/W. What is T_j in °C?', '120', '°C|stepeni|degrees', 'otpornost', 'T_j = 30 + 12 · 7,5 = 120 °C.', 'T_j = 30 + 12 · 7.5 = 120 °C.'),
+  N('P = 10 W, T_a = 40 °C, T_jmax = 150 °C, R_thjc = 3 K/W, R_thcs = 0,5 K/W. Kolika najveća R_thsa u K/W sme? (jedna decimala)', 'P = 10 W, T_a = 40 °C, T_jmax = 150 °C, R_thjc = 3 K/W, R_thcs = 0.5 K/W. What is the largest R_thsa in K/W allowed? (one decimal)', '7,5|7.5', 'K/W|°C/W', 'izbor', 'R_thsa ≤ 110/10 − 3 − 0,5 = 7,5 K/W.', 'R_thsa ≤ 110/10 − 3 − 0.5 = 7.5 K/W.'),
+  N('Hladnjak ima R_thsa = 4 K/W i kroz njega prolazi 15 W. Koliko je topliji od vazduha (°C)?', 'A heatsink has R_thsa = 4 K/W and 15 W passes through it. How much warmer than the air is it (°C)?', '60', '°C|K|stepeni|degrees', 'otpornost', 'ΔT = 15 · 4 = 60 °C.', 'ΔT = 15 · 4 = 60 °C.'),
+  C('Koja električna veličina odgovara snazi u toplotnom kolu?', 'Which electrical quantity corresponds to power in a thermal circuit?',
+    [['struja', 'current'], ['napon', 'voltage'], ['otpornost', 'resistance'], ['kapacitivnost', 'capacitance']], 0, 'otpornost', 'Snaga „teče” kroz toplotne otpornosti kao struja.', 'Power "flows" through thermal resistances like current.'),
+  C('Kako treba da stoje rebra hladnjaka?', 'How should the fins of a heatsink stand?',
+    [['uspravno, da topao vazduh lako odlazi naviše', 'vertically, so warm air rises away easily'], ['vodoravno', 'horizontally'], ['nije važno', 'it does not matter'], ['okrenuta ka podu', 'facing the floor']], 0, 'hladnjak', 'Prirodna konvekcija nosi vazduh naviše.', 'Natural convection carries air upwards.'),
+  M('Šta smanjuje temperaturu spoja pri istoj snazi?', 'What lowers the junction temperature at the same power?',
+    [['veći hladnjak', 'a larger heatsink'], ['ventilator', 'a fan'], ['tanak sloj termalne paste', 'a thin layer of thermal paste'], ['izolaciona podloška umesto paste', 'an insulating pad instead of paste']], [0, 1, 2], 'hladnjak', 'Podloška povećava R_thcs i povećava T_j.', 'A pad increases R_thcs and raises T_j.'),
+  N('Do koje temperature spoja (°C) obično sme silicijumska komponenta?', 'Up to what junction temperature (°C) may a silicon component usually go?', '150', '°C|stepeni|degrees', 'zasto', 'Neke i do 175–200 °C, germanijum samo do oko 90 °C.', 'Some up to 175–200 °C, germanium only about 90 °C.'),
+  B('Vek trajanja komponente se otprilike prepolovi na svakih 10 °C više.', 'The lifetime of a component roughly halves for every 10 °C more.', true, 'zasto', 'Zato je dobro da spoj bude što hladniji, i ispod granice.', 'That is why it is good to keep the junction as cool as possible, even below the limit.'),
+  N('Podloška povećava R_thcs sa 0,5 na 1,5 K/W, a P = 20 W. Za koliko °C poraste T_j?', 'A pad raises R_thcs from 0.5 to 1.5 K/W, and P = 20 W. By how many °C does T_j rise?', '20', '°C|K|stepeni|degrees', 'hladnjak', 'ΔT = 20 W · 1 K/W = 20 °C.', 'ΔT = 20 W · 1 K/W = 20 °C.'),
+  C('Sa hladnjakom, koje se otpornosti sabiraju za T_j?', 'With a heatsink, which resistances add up for T_j?',
+    [['R_thjc + R_thcs + R_thsa', 'R_thjc + R_thcs + R_thsa'], ['R_thja + R_thsa', 'R_thja + R_thsa'], ['samo R_thsa', 'only R_thsa'], ['samo R_thja', 'only R_thja']], 0, 'izbor', 'R_thja važi samo za komponentu bez hladnjaka.', 'R_thja holds only for a component without a heatsink.')
+]);
+
+Q.ELE09 = H.quiz(t('Označavanje poluprovodnika · mali test', 'Semiconductor designations · short test'), [
+  C('Šta znači prvo slovo B u oznaci BC547?', 'What does the first letter B in BC547 mean?',
+    [['silicijum', 'silicon'], ['germanijum', 'germanium'], ['bipolarni', 'bipolar'], ['varikap', 'varicap']], 0, 'pro-electron', 'Prvo slovo je materijal: A germanijum, B silicijum.', 'The first letter is the material: A germanium, B silicon.'),
+  C('Šta je 1N4007?', 'What is the 1N4007?',
+    [['dioda', 'a diode'], ['tranzistor', 'a transistor'], ['tiristor', 'a thyristor'], ['LED', 'an LED']], 0, 'jedec-jis', '1N znači jedan p-n spoj.', '1N means one p-n junction.'),
+  C('Koliki je Zenerov napon diode BZX79C5V1?', 'What is the Zener voltage of the BZX79C5V1 diode?',
+    [['5,1 V', '5.1 V'], ['79 V', '79 V'], ['5 V ± 1 %', '5 V ± 1 %'], ['51 V', '51 V']], 0, 'pro-electron', 'V stoji umesto decimalnog zareza, a C je tolerancija ±5 %.', 'V stands for the decimal point, and C is the ±5 % tolerance.'),
+  C('Šta označava prsten (traka) na kućištu diode?', 'What does the ring (band) on a diode case mark?',
+    [['katodu', 'the cathode'], ['anodu', 'the anode'], ['proizvođača', 'the manufacturer'], ['snagu', 'the power']], 0, 'izvodi', 'Katoda je kraj ka kome pokazuje trougao u simbolu.', 'The cathode is the end the triangle in the symbol points to.'),
+  C('Na kom izvodu je strelica u simbolu tranzistora i kuda pokazuje kod NPN?', 'On which lead is the arrow in a transistor symbol and where does it point in an NPN?',
+    [['na emitoru, napolje', 'on the emitter, outwards'], ['na emitoru, unutra', 'on the emitter, inwards'], ['na bazi, napolje', 'on the base, outwards'], ['na kolektoru, unutra', 'on the collector, inwards']], 0, 'simboli', 'Kod PNP strelica na emitoru pokazuje unutra.', 'In a PNP the arrow on the emitter points inwards.')
+], [
+  C('Šta je BD139 po oznaci?', 'What is the BD139 by its designation?',
+    [['silicijumski NF tranzistor snage', 'a silicon AF power transistor'], ['germanijumska dioda', 'a germanium diode'], ['silicijumska Zener dioda', 'a silicon Zener diode'], ['VF tranzistor male snage', 'an HF low-power transistor']], 0, 'pro-electron', 'B silicijum, D NF tranzistor snage.', 'B silicon, D AF power transistor.'),
+  C('Koje drugo slovo po Pro Electron označava ispravljačku diodu?', 'Which second letter in Pro Electron marks a rectifier diode?',
+    [['Y', 'Y'], ['Z', 'Z'], ['A', 'A'], ['C', 'C']], 0, 'pro-electron', 'Na primer BY255.', 'For example BY255.'),
+  C('Šta znači oznaka AC187?', 'What does the designation AC187 mean?',
+    [['germanijumski NF tranzistor male snage', 'a germanium AF low-power transistor'], ['silicijumska dioda', 'a silicon diode'], ['naizmenična struja', 'alternating current'], ['tranzistor snage', 'a power transistor']], 0, 'pro-electron', 'A germanijum, C NF tranzistor male snage.', 'A germanium, C AF low-power transistor.'),
+  C('Šta znači dodatno slovo B u BC547B?', 'What does the extra letter B in BC547B mean?',
+    [['grupu strujnog pojačanja h_FE', 'the h_FE current gain group'], ['silicijum', 'silicon'], ['varikap', 'varicap'], ['bipolarni tranzistor', 'a bipolar transistor']], 0, 'pro-electron', 'Za BC547: A 110–220, B 200–450, C 420–800.', 'For the BC547: A 110–220, B 200–450, C 420–800.'),
+  N('BZX55C12: kolika je najveća vrednost Zenerovog napona u V po toleranciji? (jedna decimala)', 'BZX55C12: what is the largest value of the Zener voltage in V by tolerance? (one decimal)', '12,6|12.6', 'V|volt', 'pro-electron', 'C = ±5 %: 12 V · 1,05 = 12,6 V.', 'C = ±5 %: 12 V · 1.05 = 12.6 V.'),
+  C('Šta znači oznaka C945 na tranzistoru?', 'What does the marking C945 on a transistor mean?',
+    [['japanski 2SC945, NPN tranzistor', 'Japanese 2SC945, an NPN transistor'], ['kondenzator od 945 pF', 'a 945 pF capacitor'], ['PNP tranzistor', 'a PNP transistor'], ['germanijumski tranzistor', 'a germanium transistor']], 0, 'jedec-jis', 'Po JIS-u „2S” se izostavlja; C je NPN.', 'In JIS the "2S" is left off; C is NPN.'),
+  M('Koje JIS oznake su PNP tranzistori?', 'Which JIS designations are PNP transistors?',
+    [['2SA…', '2SA…'], ['2SB…', '2SB…'], ['2SC…', '2SC…'], ['2SK…', '2SK…']], [0, 1], 'jedec-jis', 'A i B su PNP, C i D NPN, J i K su FET-ovi.', 'A and B are PNP, C and D NPN, J and K are FETs.'),
+  C('Šta je 2N3055?', 'What is the 2N3055?',
+    [['tranzistor (dva p-n spoja)', 'a transistor (two p-n junctions)'], ['dioda', 'a diode'], ['integrisano kolo', 'an integrated circuit'], ['Zener dioda od 3,055 V', 'a 3.055 V Zener diode']], 0, 'jedec-jis', '2N znači dva spoja.', '2N means two junctions.'),
+  B('Iz oznake BC547 može se zaključiti da je tranzistor NPN.', 'From the designation BC547 one can tell that the transistor is NPN.', false, 'pro-electron', 'Pro Electron ne kaže NPN/PNP; BC557 je PNP par istog oblika oznake.', 'Pro Electron does not tell NPN/PNP; the BC557 is a PNP partner with the same form of designation.'),
+  C('Kakav je raspored izvoda BC547 (natpis ka tebi, nožice dole)?', 'What is the lead order of the BC547 (marking facing you, legs down)?',
+    [['C – B – E', 'C – B – E'], ['E – B – C', 'E – B – C'], ['B – C – E', 'B – C – E'], ['E – C – B', 'E – C – B']], 0, 'izvodi', '2N2222 u istom kućištu ima E – B – C.', 'The 2N2222 in the same package has E – B – C.'),
+  N('Ispravna silicijumska dioda na instrumentu u položaju za diode pokazuje u smeru provođenja oko koliko V? (jedna decimala)', 'A good silicon diode on a meter in diode mode shows about how many V in the forward direction? (one decimal)', '0,6|0.6|0,7|0.7', 'V|volt', 'izvodi', 'Obično 0,5–0,7 V; u suprotnom smeru OL.', 'Usually 0.5–0.7 V; in the reverse direction OL.', 20),
+  C('Crvena sonda na bazi daje provođenje ka oba druga izvoda. Kakav je tranzistor?', 'The red probe on the base gives conduction to both other leads. What kind of transistor is it?',
+    [['NPN', 'NPN'], ['PNP', 'PNP'], ['neispravan', 'faulty'], ['FET', 'a FET']], 0, 'izvodi', 'Plus na bazi provodi kroz oba P-N spoja samo kod NPN.', 'Plus on the base conducts through both junctions only in an NPN.'),
+  C('Kako izgleda simbol Zener diode?', 'What does the Zener diode symbol look like?',
+    [['kao dioda, ali sa savijenim krajevima crtice', 'like a diode, but with bent ends on the bar'], ['kao dioda sa strelicama napolje', 'like a diode with arrows going out'], ['kao dioda sa pločom kondenzatora', 'like a diode with a capacitor plate'], ['kao otpornik', 'like a resistor']], 0, 'simboli', 'Strelice napolje su LED, a ploča kondenzatora varikap.', 'Arrows going out are an LED, and a capacitor plate a varicap.'),
+  C('Koja nožica LED diode je anoda?', 'Which leg of an LED is the anode?',
+    [['duža', 'the longer one'], ['kraća', 'the shorter one'], ['ona kod ravne ivice', 'the one by the flat edge'], ['svejedno je', 'it does not matter']], 0, 'izvodi', 'Ravna ivica kućišta je na strani katode.', 'The flat edge of the case is on the cathode side.')
+]);
+
+Q.ELE10 = H.quiz(t('Pojačavači sa bipolarnim tranzistorima · mali test', 'Bipolar transistor amplifiers · short test'), [
+  N('Naponsko pojačanje je 100. Koliko je to dB?', 'The voltage gain is 100. How many dB is that?', '40', 'dB|decibel', 'osnove', '20 log 100 = 40 dB.', '20 log 100 = 40 dB.'),
+  C('Koji spoj obrće fazu signala za 180°?', 'Which connection inverts the signal phase by 180°?',
+    [['zajednički emitor', 'common emitter'], ['zajednički kolektor', 'common collector'], ['zajednička baza', 'common base'], ['nijedan', 'none']], 0, 'spojevi', 'Veća I_C znači veći pad na R_C i manji napon kolektora.', 'A larger I_C means a larger drop across R_C and a lower collector voltage.'),
+  C('Koliko je približno naponsko pojačanje emitorskog sledioca?', 'What is the approximate voltage gain of an emitter follower?',
+    [['1', '1'], ['β', 'β'], ['100', '100'], ['0', '0']], 0, 'spojevi', 'Emitor prati bazu, oko 0,7 V niže.', 'The emitter follows the base, about 0.7 V lower.'),
+  N('I_E = 1 mA, U_T = 25 mV. Kolika je r_e u Ω?', 'I_E = 1 mA, U_T = 25 mV. What is r_e in Ω?', '25', 'Ω|ohm|om', 'ze', 'r_e = U_T/I_E = 25 Ω.', 'r_e = U_T/I_E = 25 Ω.'),
+  C('Koja klasa pojačavača ima tranzistor koji vodi celu periodu?', 'In which amplifier class does the transistor conduct for the whole period?',
+    [['A', 'A'], ['B', 'B'], ['AB', 'AB'], ['C', 'C']], 0, 'klase', 'Klasa A ima najmanje izobličenje, ali i najmanji stepen korisnog dejstva.', 'Class A has the least distortion but also the lowest efficiency.')
+], [
+  N('r_e = 12,5 Ω, R_C ∥ R_L = 1,8 kΩ, C_E priključen. Kolika je veličina |A_u|?', 'r_e = 12.5 Ω, R_C ∥ R_L = 1.8 kΩ, C_E connected. What is the size |A_u|?', '144', '', 'ze', '|A_u| = 1800/12,5 = 144.', '|A_u| = 1800/12.5 = 144.'),
+  N('R_C = 2,2 kΩ, R_L = 10 kΩ. Kolika je R_C ∥ R_L u kΩ? (dve decimale)', 'R_C = 2.2 kΩ, R_L = 10 kΩ. What is R_C ∥ R_L in kΩ? (two decimals)', '1,8|1.8|1,80|1.80', 'kΩ|kohm|kiloom', 'ze', '2,2 · 10/12,2 = 1,80 kΩ.', '2.2 · 10/12.2 = 1.80 kΩ.'),
+  N('Bez C_E: R_C = 2 kΩ, R_E = 500 Ω (r_e zanemari, bez R_L). Kolika je |A_u|?', 'Without C_E: R_C = 2 kΩ, R_E = 500 Ω (neglect r_e, no R_L). What is |A_u|?', '4', '', 'ze', '|A_u| ≈ R_C/R_E = 2000/500 = 4.', '|A_u| ≈ R_C/R_E = 2000/500 = 4.'),
+  N('Dva stepena imaju pojačanja 26 dB i 34 dB. Koliko je ukupno u dB?', 'Two stages have gains of 26 dB and 34 dB. What is the total in dB?', '60', 'dB|decibel', 'opseg', 'Decibeli se sabiraju.', 'Decibels add up.'),
+  N('Dva stepena imaju |A_u1| = 20 i |A_u2| = 50. Koliko je ukupno pojačanje?', 'Two stages have |A_u1| = 20 and |A_u2| = 50. What is the total gain?', '1000', '', 'opseg', 'Pojačanja se množe: 20 · 50 = 1000.', 'Gains multiply: 20 · 50 = 1000.'),
+  N('Pojačanje snage je 1000. Koliko je to dB?', 'The power gain is 1000. How many dB is that?', '30', 'dB|decibel', 'osnove', 'Za snagu: 10 log 1000 = 30 dB.', 'For power: 10 log 1000 = 30 dB.'),
+  N('A_u = −50, A_i = 40. Koliko je pojačanje snage A_p?', 'A_u = −50, A_i = 40. What is the power gain A_p?', '2000', '', 'osnove', 'A_p = |A_u · A_i| = 2000.', 'A_p = |A_u · A_i| = 2000.'),
+  N('R_ul = 1,6 kΩ, f_d = 20 Hz. Koliki najmanji C_1 treba u μF? (ceo broj)', 'R_in = 1.6 kΩ, f_L = 20 Hz. What is the smallest C_1 needed in μF? (whole number)', '5', 'μF|µF|uF|mikrofarad|microfarad', 'opseg', 'C = 1/(2π · 20 · 1600) ≈ 4,97 μF ≈ 5 μF.', 'C = 1/(2π · 20 · 1600) ≈ 4.97 μF ≈ 5 μF.', 3),
+  C('Na kojoj promeni pojačanja se određuju granične učestanosti f_d i f_g?', 'At what change of gain are the cut-off frequencies f_L and f_H set?',
+    [['pad na 0,707 najvećeg, tj. −3 dB', 'a drop to 0.707 of the largest, i.e. −3 dB'], ['pad na nulu', 'a drop to zero'], ['pad na polovinu, −6 dB', 'a drop to half, −6 dB'], ['porast za 3 dB', 'a rise of 3 dB']], 0, 'opseg', 'Tada je snaga na izlazu upola manja.', 'Then the output power is halved.'),
+  C('Šta ograničava pojačanje na niskim učestanostima?', 'What limits the gain at low frequencies?',
+    [['sprežni kondenzatori i C_E', 'the coupling capacitors and C_E'], ['kapacitivnosti tranzistora', 'the transistor capacitances'], ['napajanje', 'the supply'], ['R_C', 'R_C']], 0, 'opseg', 'Na niskim učestanostima njihova reaktansa je velika.', 'At low frequencies their reactance is large.'),
+  N('Koliki je najveći stepen korisnog dejstva klase B u %? (jedna decimala)', 'What is the largest efficiency of class B in %? (one decimal)', '78,5|78.5', '%|posto|percent', 'klase', 'η = π/4 ≈ 78,5 %.', 'η = π/4 ≈ 78.5 %.'),
+  C('Zašto se umesto klase B češće koristi klasa AB?', 'Why is class AB used more often than class B?',
+    [['mala prednapregnutost uklanja izobličenje prelaza', 'a small bias removes the crossover distortion'], ['ima veći stepen korisnog dejstva', 'it has a higher efficiency'], ['ne treba joj napajanje', 'it needs no supply'], ['radi samo na VF', 'it works only at RF']], 0, 'klase', 'Kod B oba tranzistora kratko ne vode oko nule.', 'In class B both transistors briefly do not conduct around zero.'),
+  C('Koji spoj ima najmanju ulaznu otpornost?', 'Which connection has the smallest input resistance?',
+    [['zajednička baza', 'common base'], ['zajednički emitor', 'common emitter'], ['zajednički kolektor', 'common collector'], ['svi isto', 'all the same']], 0, 'spojevi', 'Ulaz je na emitoru, pa je R_ul ≈ r_e.', 'The input is at the emitter, so R_in ≈ r_e.'),
+  M('Šta se dešava kada se isključi C_E?', 'What happens when C_E is disconnected?',
+    [['pojačanje jako opada', 'the gain drops a lot'], ['pojačanje manje zavisi od tranzistora', 'the gain depends less on the transistor'], ['izobličenje se smanjuje', 'distortion decreases'], ['radna tačka se menja', 'the operating point changes']], [0, 1, 2], 'ze', 'C_E ne utiče na jednosmernu radnu tačku.', 'C_E does not affect the DC operating point.'),
+  B('Pojačavač dobija energiju za veći izlazni signal iz izvora napajanja.', 'An amplifier gets the energy for the larger output signal from the power supply.', true, 'osnove', 'Tranzistor samo upravlja strujom iz napajanja.', 'The transistor only controls the current from the supply.')
+]);
+
 })();

@@ -1,0 +1,180 @@
+<!doctype html>
+<html lang="sr-Latn">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<meta name="description" content="Hlađenje poluprovodničkih komponenata: toplotna otpornost, toplotni Omov zakon, hladnjaci, termalna pasta i izolatori, ventilatori i izbor hladnjaka.">
+<title>Hlađenje poluprovodničkih komponenata · lav</title>
+<script>try{var h=JSON.parse(localStorage.getItem("lav-hs"));if(h&&h.secure&&h.until>Date.now())document.documentElement.className+=" lav-locked"}catch(e){}</script>
+<script src="../assets/js/fingerprint-lock.js" data-lock></script>
+<link rel="icon" href="../assets/img/favicon.svg" type="image/svg+xml">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Archivo:wdth,wght@62..125,400..900&family=Atkinson+Hyperlegible+Next:ital,wght@0,400;0,700;1,400&family=IBM+Plex+Mono:wght@400;500;600&family=STIX+Two+Text:ital,wght@1,500;1,600&display=swap">
+<link rel="stylesheet" href="../assets/vendor/katex/katex.min.css">
+<link rel="stylesheet" href="../assets/css/lav.css">
+</head>
+<body data-nav="library">
+<div id="site-header"></div>
+
+<div class="wrap" id="lesson-top" data-slug="hladjenje-poluprovodnika">
+  <aside class="goals">
+    <p class="eyebrow"><span lang="sr">Posle ove lekcije umeš da</span><span lang="en">After this lesson you can</span></p>
+    <ul lang="sr"><li>objasniš zašto se poluprovodničke komponente moraju hladiti;</li><li>koristiš toplotnu otpornost i toplotni Omov zakon;</li><li>opišeš hladnjak, termalnu pastu, izolacionu podlošku i ventilator;</li><li>izračunaš temperaturu spoja i izabereš potreban hladnjak.</li></ul>
+    <ul lang="en"><li>explain why semiconductor components have to be cooled;</li><li>use thermal resistance and the thermal Ohm's law;</li><li>describe a heatsink, thermal paste, an insulating pad and a fan;</li><li>calculate the junction temperature and choose the heatsink needed.</li></ul>
+  </aside>
+</div>
+<nav class="lp-toc" data-slot="toc"></nav>
+
+<main class="wrap">
+
+<section class="sec" id="zasto" data-toc>
+  <div class="sec-head">
+    <p class="eyebrow"><b><span lang="sr">Deo 1</span><span lang="en">Part 1</span></b> · <span lang="sr">snaga postaje toplota</span><span lang="en">power becomes heat</span></p>
+    <h2><span lang="sr">Zašto hladimo</span><span lang="en">Why we cool</span></h2>
+  </div>
+  <div class="grid nolab">
+<div class="intro">
+<p lang="sr">Snaga koja se troši na diodi ili tranzistoru (P = U·I) pretvara se u toplotu u malom komadu silicijuma, u <strong>spoju</strong>. Ako se toplota ne odvede, temperatura spoja T<sub>j</sub> raste. Silicijumske komponente obično smeju do 150 °C (neke do 175–200 °C), a germanijumske samo do oko 90 °C. Preko toga spoj se trajno uništava.</p>
+<p lang="en">The power used in a diode or a transistor (P = U·I) turns into heat in a small piece of silicon, at the <strong>junction</strong>. If the heat is not carried away, the junction temperature T<sub>j</sub> rises. Silicon components usually allow up to 150 °C (some up to 175–200 °C), and germanium ones only about 90 °C. Above that the junction is permanently destroyed.</p>
+<p lang="sr">I ispod granice toplota škodi: sa temperaturom raste struja curenja, menjaju se β i U<sub>BE</sub> (prethodna lekcija), a vek trajanja komponente se otprilike prepolovi na svakih 10 °C više. Zato hladimo tako da spoj bude što hladniji.</p>
+<p lang="en">Heat does harm even below the limit: the leakage current grows with temperature, β and U<sub>BE</sub> change (previous lesson), and the lifetime of a component roughly halves for every 10 °C more. So we cool to keep the junction as cool as we can.</p>
+<p lang="sr">Toplota putuje redom: <strong>spoj → kućište → hladnjak → okolni vazduh</strong>. Na svakom koraku nailazi na otpor, pa je svaka sledeća tačka hladnija.</p>
+<p lang="en">Heat travels in order: <strong>junction → case → heatsink → ambient air</strong>. At every step it meets a resistance, so each next point is cooler.</p>
+</div>
+  </div>
+</section>
+
+<section class="sec" id="otpornost" data-toc>
+  <div class="sec-head">
+    <p class="eyebrow"><b><span lang="sr">Deo 2</span><span lang="en">Part 2</span></b> · <span lang="sr">K/W</span><span lang="en">K/W</span></p>
+    <h2><span lang="sr">Toplotna otpornost</span><span lang="en">Thermal resistance</span></h2>
+  </div>
+  <div class="grid nolab">
+<div class="intro">
+<p lang="sr"><strong>Toplotna otpornost</strong> R<sub>th</sub> kaže za koliko stepeni se nešto zagreje po vatu snage koja kroz njega prolazi. Meri se u K/W (isto što i °C/W). Toplota se ponaša kao struja u kolu, pa važi <strong>toplotni Omov zakon</strong>:</p>
+<p lang="en"><strong>Thermal resistance</strong> R<sub>th</sub> tells how many degrees something heats up per watt of power passing through it. It is measured in K/W (the same as °C/W). Heat behaves like a current in a circuit, so the <strong>thermal Ohm's law</strong> holds:</p>
+<div class="formula"><div class="tex">\[ \Delta T = P\cdot R_{th} \qquad T_j = T_a + P\,(R_{thjc} + R_{thcs} + R_{thsa}) \]</div><dl class="legend"><div><dt>T<sub>j</sub>, T<sub>a</sub></dt><dd><span lang="sr">temperatura spoja i okoline</span><span lang="en">junction and ambient temperature</span></dd><span class="unit">°C</span></div><div><dt>R<sub>thjc</sub></dt><dd><span lang="sr">spoj → kućište (iz kataloga)</span><span lang="en">junction → case (from the datasheet)</span></dd><span class="unit">K/W</span></div><div><dt>R<sub>thcs</sub></dt><dd><span lang="sr">kućište → hladnjak (pasta, podloška)</span><span lang="en">case → heatsink (paste, pad)</span></dd><span class="unit">K/W</span></div><div><dt>R<sub>thsa</sub></dt><dd><span lang="sr">hladnjak → vazduh</span><span lang="en">heatsink → air</span></dd><span class="unit">K/W</span></div></dl></div>
+</div>
+<div class="rest">
+<div class="tbl-wrap"><table class="scale free"><caption><span lang="sr">Analogija sa električnim kolom</span><span lang="en">The analogy with an electric circuit</span></caption><thead><tr><th><span lang="sr">Toplota</span><span lang="en">Heat</span></th><th><span lang="sr">Elektricitet</span><span lang="en">Electricity</span></th></tr></thead><tbody>
+<tr><td><span lang="sr">snaga P (W)</span><span lang="en">power P (W)</span></td><td><span lang="sr">struja I (A)</span><span lang="en">current I (A)</span></td></tr>
+<tr><td><span lang="sr">razlika temperatura ΔT (K)</span><span lang="en">temperature difference ΔT (K)</span></td><td><span lang="sr">napon U (V)</span><span lang="en">voltage U (V)</span></td></tr>
+<tr><td><span lang="sr">toplotna otpornost R<sub>th</sub> (K/W)</span><span lang="en">thermal resistance R<sub>th</sub> (K/W)</span></td><td><span lang="sr">otpornost R (Ω)</span><span lang="en">resistance R (Ω)</span></td></tr>
+<tr><td><span lang="sr">okolina T<sub>a</sub></span><span lang="en">ambient T<sub>a</sub></span></td><td><span lang="sr">masa (referentna tačka)</span><span lang="en">ground (reference point)</span></td></tr>
+</tbody></table></div>
+<div class="rule-box blue"><p class="eyebrow"><span lang="sr">Bez hladnjaka</span><span lang="en">Without a heatsink</span></p><p lang="sr">Za komponentu bez hladnjaka katalog daje jednu otpornost R<sub>thja</sub> (spoj → vazduh). Za kućište TO-220 ona je oko 60 K/W, za mali TO-92 oko 200 K/W. Već nekoliko vati bez hladnjaka je previše za TO-220.</p>
+<p lang="en">For a component without a heatsink the datasheet gives a single resistance R<sub>thja</sub> (junction → air). For a TO-220 package it is about 60 K/W, for a small TO-92 about 200 K/W. Just a few watts without a heatsink is too much for a TO-220.</p></div>
+</div>
+  </div>
+</section>
+
+<section class="sec" id="hladnjak" data-toc>
+  <div class="sec-head">
+    <p class="eyebrow"><b><span lang="sr">Deo 3</span><span lang="en">Part 3</span></b> · <span lang="sr">aluminijum, pasta, vazduh</span><span lang="en">aluminium, paste, air</span></p>
+    <h2><span lang="sr">Hladnjak i montaža</span><span lang="en">The heatsink and mounting</span></h2>
+  </div>
+  <div class="grid">
+<div class="intro">
+<p lang="sr"><strong>Hladnjak</strong> je komad metala (najčešće aluminijuma, ponekad bakra) sa rebrima, koji povećava površinu sa koje toplota prelazi u vazduh. Što je hladnjak veći i rebra gušća, R<sub>thsa</sub> je manja. Crno eloksiran hladnjak bolje zrači, a rebra treba da stoje uspravno da topao vazduh lako odlazi naviše.</p>
+<p lang="en">A <strong>heatsink</strong> is a piece of metal (usually aluminium, sometimes copper) with fins, which enlarges the area from which heat passes into the air. The bigger the heatsink and the denser the fins, the smaller R<sub>thsa</sub>. A black anodized heatsink radiates better, and the fins should stand vertically so the warm air can rise away easily.</p>
+<ul class="steps-inline" lang="sr"><li><span><b>Termalna pasta.</b> Površine kućišta i hladnjaka nisu savršeno ravne; vazduh u sitnim šupljinama loše provodi toplotu. Tanak sloj paste ih popuni i R<sub>thcs</sub> padne na oko 0,2–0,5 K/W.</span></li><li><span><b>Izolaciona podloška.</b> Metalna pločica tranzistora je obično spojena sa kolektorom. Ako hladnjak ne sme biti pod naponom, stavlja se podloška od liskuna ili silikona i izolaciona čaura za zavrtanj. Ona povećava R<sub>thcs</sub> na oko 1–2 K/W.</span></li><li><span><b>Ventilator.</b> Prinudno strujanje vazduha smanjuje R<sub>thsa</sub> i nekoliko puta. Za još veće snage koristi se vodeno hlađenje.</span></li></ul>
+<ul class="steps-inline" lang="en"><li><span><b>Thermal paste.</b> The surfaces of the case and heatsink are not perfectly flat; the air in tiny gaps conducts heat poorly. A thin layer of paste fills them and R<sub>thcs</sub> drops to about 0.2–0.5 K/W.</span></li><li><span><b>Insulating pad.</b> The metal tab of a transistor is usually connected to the collector. If the heatsink must not be live, a mica or silicone pad and an insulating bushing for the screw are used. This raises R<sub>thcs</sub> to about 1–2 K/W.</span></li><li><span><b>Fan.</b> Forced air flow reduces R<sub>thsa</sub> several times. For even larger powers water cooling is used.</span></li></ul>
+</div><figure class="lab" id="lab-th">
+<div class="viewport" style="aspect-ratio:440/250"><canvas tabindex="0" aria-label="Toplotno kolo od spoja do vazduha sa temperaturama / the thermal circuit from junction to air with the temperatures"></canvas></div>
+<div class="controls">
+<div class="ctl"><label for="lab-th-p"><span lang="sr">Snaga P</span><span lang="en">Power P</span></label><output id="lab-th-p-out" for="lab-th-p"></output><input type="range" id="lab-th-p" min="0" max="40" step="1" value="5"></div>
+<div class="ctl"><label for="lab-th-ta"><span lang="sr">Temperatura okoline T<sub>a</sub></span><span lang="en">Ambient temperature T<sub>a</sub></span></label><output id="lab-th-ta-out" for="lab-th-ta"></output><input type="range" id="lab-th-ta" min="10" max="60" step="1" value="25"></div>
+<div class="btns">
+<span class="lbl"><span lang="sr">Hladnjak</span><span lang="en">Heatsink</span></span>
+<div class="seg" id="lab-th-sink" role="group" aria-label="Hladnjak / Heatsink">
+<button type="button" data-v="none" aria-pressed="false"><span lang="sr">bez</span><span lang="en">none</span></button>
+<button type="button" data-v="s" aria-pressed="false">20 K/W</button>
+<button type="button" data-v="m" aria-pressed="true">8 K/W</button>
+<button type="button" data-v="l" aria-pressed="false">3 K/W</button>
+<button type="button" data-v="fan" aria-pressed="false"><span lang="sr">3 K/W + ventilator</span><span lang="en">3 K/W + fan</span></button>
+</div>
+<label class="switch" for="lab-th-mica"><input type="checkbox" id="lab-th-mica"><span lang="sr">Izolaciona podloška</span><span lang="en">Insulating pad</span></label>
+</div>
+</div>
+<div class="readout" aria-live="polite"><div class="calc" id="lab-th-calc"></div><div class="result" id="lab-th-result"></div><div class="calc" id="lab-th-note"></div></div>
+<figcaption><span lang="sr">Tranzistor TIP31A (R<sub>thjc</sub> = 3,1 K/W, bez hladnjaka R<sub>thja</sub> = 62,5 K/W, T<sub>jmax</sub> = 150 °C). Stubići pokazuju temperature spoja J, kućišta C, hladnjaka S i vazduha A, a crvena crtica kod J je granica 150 °C. Probaj: (1) skini hladnjak i nađi koliko vati tranzistor podnosi, (2) stavi 20 W i nađi najmanji hladnjak koji je dovoljan, (3) uključi podlošku i vidi koliko stepeni dodaje.</span><span lang="en">The TIP31A transistor (R<sub>thjc</sub> = 3.1 K/W, without a heatsink R<sub>thja</sub> = 62.5 K/W, T<sub>jmax</sub> = 150 °C). The bars show the temperatures of the junction J, case C, heatsink S and air A, and the red mark at J is the 150 °C limit. Try: (1) remove the heatsink and find how many watts the transistor can take, (2) set 20 W and find the smallest heatsink that is enough, (3) switch on the pad and see how many degrees it adds.</span></figcaption>
+</figure><div class="rest">
+<details class="think"><summary><span lang="sr">Pomisli prvo: dva tranzistora na istom hladnjaku, oba sa kolektorom na pločici. Šta se desi bez podloški?</span><span lang="en">Think first: two transistors on the same heatsink, both with the collector on the tab. What happens without pads?</span></summary><div class="ans"><p lang="sr">Hladnjak spoji kolektore oba tranzistora. Ako oni treba da budu na različitim naponima, nastaje kratak spoj. Zato se bar jedan (ili oba) izoluje podloškom i čaurom.</p>
+<p lang="en">The heatsink connects the collectors of both transistors. If they are supposed to be at different voltages, there is a short circuit. That is why at least one (or both) is insulated with a pad and a bushing.</p></div></details>
+</div>
+  </div>
+</section>
+
+<section class="sec" id="izbor" data-toc>
+  <div class="sec-head">
+    <p class="eyebrow"><b><span lang="sr">Deo 4</span><span lang="en">Part 4</span></b> · <span lang="sr">proračun</span><span lang="en">calculation</span></p>
+    <h2><span lang="sr">Izbor hladnjaka</span><span lang="en">Choosing a heatsink</span></h2>
+  </div>
+  <div class="grid nolab">
+<div class="intro">
+<p lang="sr">Hladnjak biramo tako da spoj pri najvećoj snazi i najtoplijoj okolini ostane ispod T<sub>jmax</sub>. Iz toplotnog Omovog zakona:</p>
+<p lang="en">We choose a heatsink so that the junction stays below T<sub>jmax</sub> at the largest power and the hottest ambient. From the thermal Ohm's law:</p>
+<div class="formula"><div class="tex">\[ R_{thsa} \le \frac{T_{jmax} - T_a}{P} - R_{thjc} - R_{thcs} \]</div></div>
+<ol class="steps-inline" lang="sr"><li><span>Odredi najveću snagu P na komponenti i najveću temperaturu okoline T<sub>a</sub> (u kutiji je toplije nego u sobi, uzmi 40–50 °C).</span></li><li><span>Iz kataloga uzmi T<sub>jmax</sub> i R<sub>thjc</sub>; za sigurnost računaj sa T<sub>j</sub> 20–30 °C ispod granice.</span></li><li><span>Izračunaj R<sub>thsa</sub> i izaberi hladnjak sa <strong>manjom ili jednakom</strong> vrednošću.</span></li></ol>
+<ol class="steps-inline" lang="en"><li><span>Find the largest power P in the component and the highest ambient temperature T<sub>a</sub> (inside a box it is warmer than in the room, take 40–50 °C).</span></li><li><span>Take T<sub>jmax</sub> and R<sub>thjc</sub> from the datasheet; for safety calculate with T<sub>j</sub> 20–30 °C below the limit.</span></li><li><span>Calculate R<sub>thsa</sub> and choose a heatsink with a value <strong>smaller than or equal to</strong> it.</span></li></ol>
+</div>
+  </div>
+</section>
+
+<section class="sec" id="primeri" data-toc>
+  <div class="sec-head">
+    <p class="eyebrow"><b><span lang="sr">Deo 5</span><span lang="en">Part 5</span></b> · <span lang="sr">vežbaj</span><span lang="en">practice</span></p>
+    <h2><span lang="sr">Rešeni primeri</span><span lang="en">Worked examples</span></h2>
+  </div>
+  <div class="grid nolab">
+<div class="rest">
+<div class="ex"><h4><span lang="sr">Primer 1 · bez hladnjaka</span><span lang="en">Example 1 · without a heatsink</span></h4><p class="given" lang="sr">Dato: TIP31A, R<sub>thja</sub> = 62,5 K/W, T<sub>jmax</sub> = 150 °C, T<sub>a</sub> = 25 °C. Kolika je najveća snaga bez hladnjaka?</p><p class="given" lang="en">Given: TIP31A, R<sub>thja</sub> = 62.5 K/W, T<sub>jmax</sub> = 150 °C, T<sub>a</sub> = 25 °C. What is the largest power without a heatsink?</p><ol lang="sr"><li>\( P_{max} = (T_{jmax} - T_a)/R_{thja} = (150 - 25)/62{,}5 = 2\ \mathrm{W} \).</li></ol>
+<ol lang="en"><li>\( P_{max} = (T_{jmax} - T_a)/R_{thja} = (150 - 25)/62.5 = 2\ \mathrm{W} \).</li></ol><p class="answer"><span lang="sr">P<sub>max</sub> = 2 W (a sa hladnjakom do 40 W)</span><span lang="en">P<sub>max</sub> = 2 W (and up to 40 W with a heatsink)</span></p></div>
+<div class="ex"><h4><span lang="sr">Primer 2 · izbor hladnjaka</span><span lang="en">Example 2 · choosing a heatsink</span></h4><p class="given" lang="sr">Dato: P = 10 W, T<sub>a</sub> = 40 °C, T<sub>jmax</sub> = 150 °C, R<sub>thjc</sub> = 3,1 K/W, termalna pasta R<sub>thcs</sub> = 0,5 K/W.</p><p class="given" lang="en">Given: P = 10 W, T<sub>a</sub> = 40 °C, T<sub>jmax</sub> = 150 °C, R<sub>thjc</sub> = 3.1 K/W, thermal paste R<sub>thcs</sub> = 0.5 K/W.</p><ol lang="sr"><li>Ukupno dozvoljeno: \( (150 - 40)/10 = 11\ \mathrm{K/W} \).</li><li>\( R_{thsa} \le 11 - 3{,}1 - 0{,}5 = 7{,}4\ \mathrm{K/W} \).</li><li>Biramo hladnjak od 7 K/W ili manje, npr. 5 K/W radi rezerve.</li></ol>
+<ol lang="en"><li>Total allowed: \( (150 - 40)/10 = 11\ \mathrm{K/W} \).</li><li>\( R_{thsa} \le 11 - 3.1 - 0.5 = 7.4\ \mathrm{K/W} \).</li><li>We choose a heatsink of 7 K/W or less, e.g. 5 K/W for a margin.</li></ol><p class="answer"><span lang="sr">R<sub>thsa</sub> ≤ 7,4 K/W</span><span lang="en">R<sub>thsa</sub> ≤ 7.4 K/W</span></p></div>
+<div class="ex"><h4><span lang="sr">Primer 3 · cena izolacije</span><span lang="en">Example 3 · the cost of insulation</span></h4><p class="given" lang="sr">Dato: P = 15 W, T<sub>a</sub> = 30 °C, R<sub>thjc</sub> = 3,1 K/W, R<sub>thsa</sub> = 3 K/W. Kolika je T<sub>j</sub> sa pastom (0,5 K/W), a kolika sa podloškom od liskuna (1,5 K/W)?</p><p class="given" lang="en">Given: P = 15 W, T<sub>a</sub> = 30 °C, R<sub>thjc</sub> = 3.1 K/W, R<sub>thsa</sub> = 3 K/W. What is T<sub>j</sub> with paste (0.5 K/W), and with a mica pad (1.5 K/W)?</p><ol lang="sr"><li>Pasta: \( T_j = 30 + 15\cdot(3{,}1 + 0{,}5 + 3) = 30 + 99 = 129\ ^\circ\mathrm{C} \).</li><li>Podloška: \( T_j = 30 + 15\cdot(3{,}1 + 1{,}5 + 3) = 30 + 114 = 144\ ^\circ\mathrm{C} \).</li></ol>
+<ol lang="en"><li>Paste: \( T_j = 30 + 15\cdot(3.1 + 0.5 + 3) = 30 + 99 = 129\ ^\circ\mathrm{C} \).</li><li>Pad: \( T_j = 30 + 15\cdot(3.1 + 1.5 + 3) = 30 + 114 = 144\ ^\circ\mathrm{C} \).</li></ol><p class="answer"><span lang="sr">129 °C i 144 °C; podloška dodaje 15 °C i ostavlja malo rezerve.</span><span lang="en">129 °C and 144 °C; the pad adds 15 °C and leaves little margin.</span></p></div>
+</div>
+  </div>
+</section>
+
+<section class="sec" id="greske" data-toc>
+  <div class="sec-head">
+    <p class="eyebrow"><b><span lang="sr">Deo 6</span><span lang="en">Part 6</span></b> · <span lang="sr">pazi</span><span lang="en">watch out</span></p>
+    <h2><span lang="sr">Česte greške</span><span lang="en">Common mistakes</span></h2>
+  </div>
+  <div class="grid nolab">
+<div class="rest">
+<ul class="pitfalls" lang="sr"><li><div><b>Veći K/W je bolji hladnjak.</b> Obrnuto: dobar hladnjak ima <i>malu</i> toplotnu otpornost.</div></li><li><div><b>Previše paste.</b> Debeo sloj paste lošije provodi od metala; nanosi se tanko, samo da popuni neravnine.</div></li><li><div><b>Zaboravljena podloška.</b> Pločica tranzistora je obično kolektor; hladnjak spojen na kućište uređaja onda pravi kratak spoj.</div></li><li><div><b>Okolina 25 °C.</b> U zatvorenoj kutiji vazduh je mnogo topliji; računaj sa najgorim slučajem.</div></li><li><div><b>Sabiranje R<sub>thja</sub> sa hladnjakom.</b> Sa hladnjakom se ne koristi R<sub>thja</sub>, već zbir R<sub>thjc</sub> + R<sub>thcs</sub> + R<sub>thsa</sub>.</div></li></ul>
+<ul class="pitfalls" lang="en"><li><div><b>A larger K/W is a better heatsink.</b> The opposite: a good heatsink has a <i>small</i> thermal resistance.</div></li><li><div><b>Too much paste.</b> A thick layer of paste conducts worse than metal; apply it thinly, only to fill the unevenness.</div></li><li><div><b>Forgetting the pad.</b> The transistor tab is usually the collector; a heatsink connected to the device chassis then makes a short circuit.</div></li><li><div><b>Ambient of 25 °C.</b> In a closed box the air is much warmer; calculate with the worst case.</div></li><li><div><b>Adding R<sub>thja</sub> to the heatsink.</b> With a heatsink R<sub>thja</sub> is not used; use the sum R<sub>thjc</sub> + R<sub>thcs</sub> + R<sub>thsa</sub>.</div></li></ul>
+</div>
+  </div>
+</section>
+
+<section class="sec" id="sazetak" data-toc>
+  <div class="sec-head">
+    <p class="eyebrow"><b><span lang="sr">Deo 7</span><span lang="en">Part 7</span></b></p>
+    <h2><span lang="sr">Sažetak</span><span lang="en">Summary</span></h2>
+  </div>
+  <div class="grid nolab">
+<div class="rest">
+<div class="summary"><ul lang="sr"><li>Snaga na komponenti postaje toplota u spoju; Si sme do oko 150 °C, Ge do oko 90 °C.</li><li>Toplotna otpornost u K/W; toplotni Omov zakon \( \Delta T = P\cdot R_{th} \), otpornosti na putu se sabiraju.</li><li>\( T_j = T_a + P(R_{thjc} + R_{thcs} + R_{thsa}) \); bez hladnjaka \( T_j = T_a + P\,R_{thja} \).</li><li>Hladnjak, tanak sloj paste, izolaciona podloška kad treba, ventilator; \( R_{thsa} \le (T_{jmax} - T_a)/P - R_{thjc} - R_{thcs} \).</li></ul><ul lang="en"><li>The power in a component becomes heat at the junction; Si may reach about 150 °C, Ge about 90 °C.</li><li>Thermal resistance in K/W; the thermal Ohm's law \( \Delta T = P\cdot R_{th} \), resistances along the path add up.</li><li>\( T_j = T_a + P(R_{thjc} + R_{thcs} + R_{thsa}) \); without a heatsink \( T_j = T_a + P\,R_{thja} \).</li><li>A heatsink, a thin layer of paste, an insulating pad when needed, a fan; \( R_{thsa} \le (T_{jmax} - T_a)/P - R_{thjc} - R_{thcs} \).</li></ul></div>
+</div>
+  </div>
+</section>
+
+<section id="test" data-test="ELE08" data-toc data-toc-sr="Test" data-toc-en="Test"></section>
+<nav class="pager" data-slot="pager"></nav>
+</main>
+<div id="site-footer"></div>
+<script src="../config.js"></script>
+<script src="../assets/js/lessons.js"></script>
+<script src="../assets/vendor/katex/katex.min.js"></script>
+<script src="../assets/vendor/katex/auto-render.min.js"></script>
+<script src="../assets/js/core.js"></script>
+<script src="../assets/js/lab2d.js"></script>
+<script src="../assets/js/lessons/ele2-labs.js"></script>
+<script src="../assets/js/lessons/hladjenje-poluprovodnika.js"></script>
+</body>
+</html>

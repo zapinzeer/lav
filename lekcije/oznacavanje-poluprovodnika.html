@@ -1,0 +1,249 @@
+<!doctype html>
+<html lang="sr-Latn">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<meta name="description" content="Označavanje poluprovodnika i oznake dioda i tranzistora: evropski sistem Pro Electron, američki JEDEC i japanski JIS, simboli u šemama, oznake na kućištu, raspored izvoda i provera instrumentom.">
+<title>Označavanje poluprovodnika: oznake dioda i tranzistora · lav</title>
+<script>try{var h=JSON.parse(localStorage.getItem("lav-hs"));if(h&&h.secure&&h.until>Date.now())document.documentElement.className+=" lav-locked"}catch(e){}</script>
+<script src="../assets/js/fingerprint-lock.js" data-lock></script>
+<link rel="icon" href="../assets/img/favicon.svg" type="image/svg+xml">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Archivo:wdth,wght@62..125,400..900&family=Atkinson+Hyperlegible+Next:ital,wght@0,400;0,700;1,400&family=IBM+Plex+Mono:wght@400;500;600&family=STIX+Two+Text:ital,wght@1,500;1,600&display=swap">
+<link rel="stylesheet" href="../assets/vendor/katex/katex.min.css">
+<link rel="stylesheet" href="../assets/css/lav.css">
+</head>
+<body data-nav="library">
+<div id="site-header"></div>
+
+<div class="wrap" id="lesson-top" data-slug="oznacavanje-poluprovodnika">
+  <aside class="goals">
+    <p class="eyebrow"><span lang="sr">Posle ove lekcije umeš da</span><span lang="en">After this lesson you can</span></p>
+    <ul lang="sr"><li>pročitaš evropsku oznaku Pro Electron, kao što su BC547B ili BZX79C5V1;</li><li>prepoznaš američke (1N, 2N) i japanske (2SA, 2SC…) oznake;</li><li>nacrtaš i prepoznaš simbole dioda i tranzistora;</li><li>nađeš katodu diode i izvode tranzistora i proveriš ih instrumentom.</li></ul>
+    <ul lang="en"><li>read a European Pro Electron designation, such as BC547B or BZX79C5V1;</li><li>recognize American (1N, 2N) and Japanese (2SA, 2SC…) designations;</li><li>draw and recognize the symbols of diodes and transistors;</li><li>find the cathode of a diode and the leads of a transistor and check them with a meter.</li></ul>
+  </aside>
+</div>
+<nav class="lp-toc" data-slot="toc"></nav>
+
+<main class="wrap">
+
+<section class="sec" id="zasto" data-toc>
+  <div class="sec-head">
+    <p class="eyebrow"><b><span lang="sr">Deo 1</span><span lang="en">Part 1</span></b> · <span lang="sr">hiljade tipova</span><span lang="en">thousands of types</span></p>
+    <h2><span lang="sr">Zašto postoje oznake</span><span lang="en">Why designations exist</span></h2>
+  </div>
+  <div class="grid nolab">
+<div class="intro">
+<p lang="sr">Postoje desetine hiljada tipova dioda i tranzistora. Da bi se znalo šta je šta, svaki tip ima <strong>oznaku</strong> odštampanu na kućištu. U svetu se koriste tri glavna sistema označavanja:</p>
+<p lang="en">There are tens of thousands of types of diodes and transistors. To know which is which, each type has a <strong>designation</strong> printed on its case. Three main designation systems are used in the world:</p>
+<ul class="steps-inline" lang="sr"><li><span><b>Pro Electron</b> (Evropa): slova kazuju materijal i namenu, npr. BC547, BY255.</span></li><li><span><b>JEDEC</b> (SAD): broj spojeva i redni broj, npr. 1N4007, 2N2222.</span></li><li><span><b>JIS</b> (Japan): broj elektroda, „S” i slovo vrste, npr. 2SC945.</span></li></ul>
+<ul class="steps-inline" lang="en"><li><span><b>Pro Electron</b> (Europe): letters give the material and purpose, e.g. BC547, BY255.</span></li><li><span><b>JEDEC</b> (USA): the number of junctions and a serial number, e.g. 1N4007, 2N2222.</span></li><li><span><b>JIS</b> (Japan): the number of electrodes, "S" and a type letter, e.g. 2SC945.</span></li></ul>
+<p lang="sr">Pored toga, mnogi proizvođači imaju svoje oznake (npr. TIP31 od Texas Instruments, MJE13005 od Motorole). Oznaka nikad ne kaže sve: tačne podatke uvek daje <strong>katalog</strong> (engl. <i>datasheet</i>).</p>
+<p lang="en">Besides these, many manufacturers have their own part numbers (e.g. TIP31 from Texas Instruments, MJE13005 from Motorola). A designation never tells everything: the exact data always comes from the <strong>datasheet</strong>.</p>
+</div>
+  </div>
+</section>
+
+<section class="sec" id="pro-electron" data-toc>
+  <div class="sec-head">
+    <p class="eyebrow"><b><span lang="sr">Deo 2</span><span lang="en">Part 2</span></b> · <span lang="sr">evropski sistem</span><span lang="en">the European system</span></p>
+    <h2>Pro Electron</h2>
+  </div>
+  <div class="grid nolab">
+<div class="intro">
+<p lang="sr">Oznaka ima <strong>dva slova i redni broj</strong>, a ponekad i dodatak. Prvo slovo je materijal, drugo vrsta komponente:</p>
+<p lang="en">A designation has <strong>two letters and a serial number</strong>, and sometimes a suffix. The first letter is the material, the second the kind of component:</p>
+<div class="formula"><div class="tex">\[ \underbrace{\mathrm{B}}_{\text{materijal / material}}\ \underbrace{\mathrm{C}}_{\text{vrsta / type}}\ \underbrace{547}_{\text{broj / number}}\ \underbrace{\mathrm{B}}_{\text{grupa / group}} \]</div></div>
+<ul class="steps-inline" lang="sr"><li><span><b>Redni broj</b> od tri cifre (BC547) znači komponentu za opštu upotrebu, a slovo i dve cifre (BFY90, BZX79) profesionalnu ili industrijsku.</span></li><li><span><b>Dodatak A, B, C</b> kod tranzistora je grupa pojačanja h<sub>FE</sub>: za BC547 je A 110–220, B 200–450, C 420–800.</span></li><li><span><b>Kod Zener dioda</b> dodatak je tolerancija i napon: BZX79<b>C5V1</b> je ±5 % i 5,1 V. Slovo V stoji umesto zareza. Tolerancije: A ±1 %, B ±2 %, C ±5 %, D ±10 %.</span></li></ul>
+<ul class="steps-inline" lang="en"><li><span><b>A serial number</b> of three digits (BC547) means a general-purpose device, and a letter and two digits (BFY90, BZX79) a professional or industrial one.</span></li><li><span><b>The suffix A, B, C</b> on transistors is the h<sub>FE</sub> gain group: for the BC547 A is 110–220, B 200–450, C 420–800.</span></li><li><span><b>For Zener diodes</b> the suffix is the tolerance and voltage: BZX79<b>C5V1</b> is ±5 % and 5.1 V. The letter V stands for the decimal point. Tolerances: A ±1 %, B ±2 %, C ±5 %, D ±10 %.</span></li></ul>
+</div>
+<div class="rest">
+<div class="tbl-wrap"><table class="scale free"><caption><span lang="sr">Prvo slovo: materijal</span><span lang="en">First letter: material</span></caption><thead><tr><th><span lang="sr">Slovo</span><span lang="en">Letter</span></th><th><span lang="sr">Materijal</span><span lang="en">Material</span></th><th><span lang="sr">Primer</span><span lang="en">Example</span></th></tr></thead><tbody>
+<tr><td>A</td><td><span lang="sr">germanijum</span><span lang="en">germanium</span></td><td>AA119, AC187</td></tr>
+<tr><td>B</td><td><span lang="sr">silicijum</span><span lang="en">silicon</span></td><td>BC547, BY255</td></tr>
+<tr><td>C</td><td><span lang="sr">galijum-arsenid i slični</span><span lang="en">gallium arsenide and similar</span></td><td>CQY…</td></tr>
+<tr><td>R</td><td><span lang="sr">složeni materijali (npr. CdS)</span><span lang="en">compound materials (e.g. CdS)</span></td><td>RPY…</td></tr>
+</tbody></table></div>
+<div class="tbl-wrap"><table class="scale free"><caption><span lang="sr">Drugo slovo: vrsta (najčešća)</span><span lang="en">Second letter: type (most common)</span></caption><thead><tr><th><span lang="sr">Slovo</span><span lang="en">Letter</span></th><th><span lang="sr">Vrsta</span><span lang="en">Type</span></th><th><span lang="sr">Primer</span><span lang="en">Example</span></th></tr></thead><tbody>
+<tr><td>A</td><td><span lang="sr">dioda za male signale</span><span lang="en">small-signal diode</span></td><td>BAT85, AA119</td></tr>
+<tr><td>B</td><td><span lang="sr">varikap dioda</span><span lang="en">varicap diode</span></td><td>BB909</td></tr>
+<tr><td>C</td><td><span lang="sr">tranzistor male snage, NF</span><span lang="en">low-power transistor, AF</span></td><td>BC547, BC557</td></tr>
+<tr><td>D</td><td><span lang="sr">tranzistor snage, NF</span><span lang="en">power transistor, AF</span></td><td>BD139, BD140</td></tr>
+<tr><td>F</td><td><span lang="sr">tranzistor male snage, VF</span><span lang="en">low-power transistor, HF</span></td><td>BF199</td></tr>
+<tr><td>L</td><td><span lang="sr">tranzistor snage, VF</span><span lang="en">power transistor, HF</span></td><td>BLW…</td></tr>
+<tr><td>S, U</td><td><span lang="sr">prekidački tranzistor male snage / snage</span><span lang="en">switching transistor, low power / power</span></td><td>BSX20, BU508</td></tr>
+<tr><td>P, Q</td><td><span lang="sr">prima / emituje svetlost (fotodioda / LED)</span><span lang="en">receives / emits light (photodiode / LED)</span></td><td>BPW34, CQY…</td></tr>
+<tr><td>Y</td><td><span lang="sr">ispravljačka dioda</span><span lang="en">rectifier diode</span></td><td>BY255</td></tr>
+<tr><td>Z</td><td><span lang="sr">Zener dioda</span><span lang="en">Zener diode</span></td><td>BZX79C5V1</td></tr>
+</tbody></table></div>
+<div class="rule-box blue"><p class="eyebrow"><span lang="sr">NF i VF</span><span lang="en">AF and HF</span></p><p lang="sr">NF znači niske učestanosti (audio), a VF visoke (radio). Primeti da oznaka ne kaže da li je tranzistor NPN ili PNP: BC547 je NPN, a njegov par BC557 je PNP. To se vidi tek u katalogu.</p>
+<p lang="en">AF means audio (low) frequencies, and HF high (radio) frequencies. Note that the designation does not say whether a transistor is NPN or PNP: the BC547 is NPN, and its partner the BC557 is PNP. That is only seen in the datasheet.</p></div>
+</div>
+  </div>
+</section>
+
+<section class="sec" id="jedec-jis" data-toc>
+  <div class="sec-head">
+    <p class="eyebrow"><b><span lang="sr">Deo 3</span><span lang="en">Part 3</span></b> · <span lang="sr">SAD i Japan</span><span lang="en">USA and Japan</span></p>
+    <h2><span lang="sr">JEDEC i JIS</span><span lang="en">JEDEC and JIS</span></h2>
+  </div>
+  <div class="grid">
+<div class="intro">
+<p lang="sr"><strong>JEDEC</strong> oznaka počinje cifrom koja kaže <strong>broj p-n spojeva</strong>, pa slovom N i rednim brojem:</p>
+<p lang="en">A <strong>JEDEC</strong> designation starts with a digit giving the <strong>number of p-n junctions</strong>, then the letter N and a serial number:</p>
+<ul class="steps-inline" lang="sr"><li><span><b>1N</b>: dioda (jedan spoj), npr. 1N4007 ispravljačka 1000 V / 1 A, 1N4148 prekidačka, 1N4733 Zener.</span></li><li><span><b>2N</b>: tranzistor (dva spoja), npr. 2N2222 i 2N3904 male snage, 2N3055 snage.</span></li><li><span><b>3N</b>: komponenta sa četiri elektrode, npr. MOSFET sa dva gejta.</span></li></ul>
+<ul class="steps-inline" lang="en"><li><span><b>1N</b>: a diode (one junction), e.g. 1N4007 rectifier 1000 V / 1 A, 1N4148 switching, 1N4733 Zener.</span></li><li><span><b>2N</b>: a transistor (two junctions), e.g. 2N2222 and 2N3904 low power, 2N3055 power.</span></li><li><span><b>3N</b>: a four-electrode device, e.g. a dual-gate MOSFET.</span></li></ul>
+<p lang="sr">Redni broj kod JEDEC-a ne govori ništa o osobinama: 1N4007 i 1N4148 su potpuno različite diode. Slovo na kraju (2N2222<b>A</b>) obično znači poboljšanu verziju.</p>
+<p lang="en">In JEDEC the serial number says nothing about the properties: the 1N4007 and the 1N4148 are completely different diodes. A letter at the end (2N2222<b>A</b>) usually means an improved version.</p>
+<p lang="sr"><strong>JIS</strong> oznaka počinje sa 1S (dioda) ili 2S (tranzistor), a treće slovo kaže vrstu: <b>A</b> PNP za VF, <b>B</b> PNP za NF, <b>C</b> NPN za VF, <b>D</b> NPN za NF, <b>J</b> P-kanalni FET, <b>K</b> N-kanalni FET. Na malim kućištima „2S” se izostavlja, pa „C945” znači 2SC945, a „A1015” 2SA1015.</p>
+<p lang="en">A <strong>JIS</strong> designation starts with 1S (diode) or 2S (transistor), and the third letter gives the type: <b>A</b> PNP for HF, <b>B</b> PNP for AF, <b>C</b> NPN for HF, <b>D</b> NPN for AF, <b>J</b> P-channel FET, <b>K</b> N-channel FET. On small cases the "2S" is left off, so "C945" means 2SC945, and "A1015" 2SA1015.</p>
+</div><figure class="lab" id="lab-oz">
+<div class="controls">
+<div class="ctl" style="grid-column:1/-1"><label for="lab-oz-in"><span lang="sr">Upiši oznaku sa kućišta</span><span lang="en">Type the designation from the case</span></label><input class="input" id="lab-oz-in" type="text" autocomplete="off" spellcheck="false" value="BC547B" data-ph-sr="npr. BC547B" data-ph-en="e.g. BC547B"></div>
+<div class="btns" id="lab-oz-ex">
+<span class="lbl"><span lang="sr">Primeri</span><span lang="en">Examples</span></span>
+<button type="button" class="btn" data-code="BC547B">BC547B</button>
+<button type="button" class="btn" data-code="BZX79C5V1">BZX79C5V1</button>
+<button type="button" class="btn" data-code="BY255">BY255</button>
+<button type="button" class="btn" data-code="AC187">AC187</button>
+<button type="button" class="btn" data-code="1N4007">1N4007</button>
+<button type="button" class="btn" data-code="2N2222A">2N2222A</button>
+<button type="button" class="btn" data-code="C945">C945</button>
+<button type="button" class="btn" data-code="TIP31">TIP31</button>
+</div>
+</div>
+<div class="readout" aria-live="polite" id="lab-oz-out"></div>
+<figcaption><span lang="sr">Dekoder oznaka. Upiši oznaku ili klikni na primer i pogledaj šta znači svaki njen deo. Probaj i svoje: BD139, BAT85, BZX55C12, 1N4148, 2SD882.</span><span lang="en">A designation decoder. Type a designation or click an example and see what each part means. Try your own too: BD139, BAT85, BZX55C12, 1N4148, 2SD882.</span></figcaption>
+</figure>
+  </div>
+</section>
+
+<section class="sec" id="simboli" data-toc>
+  <div class="sec-head">
+    <p class="eyebrow"><b><span lang="sr">Deo 4</span><span lang="en">Part 4</span></b> · <span lang="sr">u šemi</span><span lang="en">in a schematic</span></p>
+    <h2><span lang="sr">Simboli dioda i tranzistora</span><span lang="en">Symbols of diodes and transistors</span></h2>
+  </div>
+  <div class="grid nolab">
+<div class="intro">
+<p lang="sr">U šemama komponente crtamo simbolima. Kod diode trougao pokazuje smer u kom struja teče (od anode A ka katodi K), a crtica je katoda. Kod tranzistora strelica je uvek na <strong>emitoru</strong> i pokazuje smer struje: kod NPN strelica ide <strong>napolje</strong>, a kod PNP <strong>unutra</strong>, ka bazi.</p>
+<p lang="en">In schematics components are drawn as symbols. On a diode the triangle points in the direction the current flows (from anode A to cathode K), and the bar is the cathode. On a transistor the arrow is always on the <strong>emitter</strong> and shows the direction of the current: in NPN the arrow points <strong>out</strong>, and in PNP <strong>in</strong>, towards the base.</p>
+</div>
+<div class="rest">
+<figure class="fig" style="max-width:600px">
+<svg class="dg" viewBox="0 0 480 260" role="img" aria-label="Simboli: dioda, Zener, Šotki, varikap, LED, fotodioda, NPN i PNP tranzistor / symbols: diode, Zener, Schottky, varicap, LED, photodiode, NPN and PNP transistor">
+<defs><marker id="ah-oz" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="6" markerHeight="6" orient="auto"><path d="M0 0L10 5L0 10z" class="fillc"/></marker><marker id="ah-ozk" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="7" markerHeight="7" orient="auto"><path d="M0 0L10 5L0 10z" class="fillk"/></marker></defs>
+<path class="w" d="M20 55H48M70 55H100M48 43V67L70 55Z M70 43V67"/>
+<path class="w" d="M140 55H168M190 55H220M168 43V67L190 55Z M184 39L190 43V67L196 71"/>
+<path class="w" d="M260 55H288M310 55H340M288 43V67L310 55Z M316 47V43H310V67H304V63"/>
+<path class="w" d="M380 55H408M436 55H460M408 43V67L430 55Z M430 43V67M436 43V67"/>
+<path class="w" d="M20 180H48M70 180H100M48 168V192L70 180Z M70 168V192"/>
+<path class="wc" d="M60 162L72 150M68 168L80 156" marker-end="url(#ah-oz)"/>
+<path class="w" d="M140 180H168M190 180H220M168 168V192L190 180Z M190 168V192"/>
+<path class="wc" d="M186 146L176 158M196 150L186 162" marker-end="url(#ah-oz)"/>
+<circle class="thin" cx="318" cy="180" r="25"/>
+<path class="w" d="M276 180H304M304 166V194M304 174L326 160V142M304 186L326 200V218"/>
+<path class="w" d="M314 192L324 198.5" marker-end="url(#ah-ozk)"/>
+<circle class="thin" cx="428" cy="180" r="25"/>
+<path class="w" d="M386 180H414M414 166V194M414 174L436 160V142M414 186L436 200V218"/>
+<path class="w" d="M432 197.5L420 190" marker-end="url(#ah-ozk)"/>
+<text class="sm" x="22" y="47">A</text><text class="sm" x="92" y="47">K</text>
+<text class="sm mu" x="60" y="98" text-anchor="middle" lang="sr">dioda</text><text class="sm mu" x="60" y="98" text-anchor="middle" lang="en">diode</text>
+<text class="sm mu" x="180" y="98" text-anchor="middle">Zener</text>
+<text class="sm mu" x="300" y="98" text-anchor="middle" lang="sr">Šotki</text><text class="sm mu" x="300" y="98" text-anchor="middle" lang="en">Schottky</text>
+<text class="sm mu" x="420" y="98" text-anchor="middle" lang="sr">varikap</text><text class="sm mu" x="420" y="98" text-anchor="middle" lang="en">varicap</text>
+<text class="sm mu" x="60" y="230" text-anchor="middle">LED</text>
+<text class="sm mu" x="180" y="230" text-anchor="middle" lang="sr">fotodioda</text><text class="sm mu" x="180" y="230" text-anchor="middle" lang="en">photodiode</text>
+<text class="sm" x="280" y="172">B</text><text class="sm" x="332" y="146">C</text><text class="sm" x="332" y="218">E</text>
+<text class="sm" x="390" y="172">B</text><text class="sm" x="442" y="146">C</text><text class="sm" x="442" y="218">E</text>
+<text class="sm mu" x="300" y="250" text-anchor="middle">NPN</text>
+<text class="sm mu" x="410" y="250" text-anchor="middle">PNP</text>
+</svg>
+<figcaption><span lang="sr">Gore: obična dioda, Zener (savijena crtica), Šotki (crtica u obliku slova S) i varikap (crtica i ploča kondenzatora). Dole: LED (strelice svetlosti izlaze), fotodioda (strelice ulaze), NPN i PNP tranzistor.</span><span lang="en">Top: an ordinary diode, a Zener (bent bar), a Schottky (S-shaped bar) and a varicap (bar and a capacitor plate). Bottom: an LED (light arrows going out), a photodiode (arrows coming in), an NPN and a PNP transistor.</span></figcaption>
+</figure>
+</div>
+  </div>
+</section>
+
+<section class="sec" id="izvodi" data-toc>
+  <div class="sec-head">
+    <p class="eyebrow"><b><span lang="sr">Deo 5</span><span lang="en">Part 5</span></b> · <span lang="sr">na samoj komponenti</span><span lang="en">on the component itself</span></p>
+    <h2><span lang="sr">Katoda, izvodi i provera</span><span lang="en">The cathode, the leads and checking</span></h2>
+  </div>
+  <div class="grid nolab">
+<div class="intro">
+<p lang="sr">Na <strong>diodi</strong> je katoda označena prstenom (trakom) na kućištu: kod crnih plastičnih dioda srebrnom, kod staklenih crnom ili obojenom, kod SMD dioda crtom. Kod <strong>LED</strong> diode duža nožica je anoda, a ravna ivica kućišta je na strani katode.</p>
+<p lang="en">On a <strong>diode</strong> the cathode is marked by a ring (band) on the case: silver on black plastic diodes, black or coloured on glass ones, a line on SMD diodes. On an <strong>LED</strong> the longer leg is the anode, and the flat edge of the case is on the cathode side.</p>
+<p lang="sr">Kod <strong>tranzistora</strong> raspored izvoda zavisi od tipa i kućišta, pa se <strong>uvek proverava u katalogu</strong>. Isto kućište TO-92 može imati C–B–E ili E–B–C:</p>
+<p lang="en">On a <strong>transistor</strong> the lead order depends on the type and package, so it is <strong>always checked in the datasheet</strong>. The same TO-92 package can have C–B–E or E–B–C:</p>
+</div>
+<div class="rest">
+<div class="tbl-wrap"><table class="scale free"><caption><span lang="sr">Raspored izvoda nekih tranzistora (natpis ka tebi, nožice dole, s leva na desno)</span><span lang="en">Lead order of some transistors (marking facing you, legs down, left to right)</span></caption><thead><tr><th><span lang="sr">Tranzistor</span><span lang="en">Transistor</span></th><th><span lang="sr">Kućište</span><span lang="en">Package</span></th><th><span lang="sr">Izvodi</span><span lang="en">Leads</span></th></tr></thead><tbody>
+<tr><td>BC547, BC557</td><td>TO-92</td><td>C – B – E</td></tr>
+<tr><td>2N2222A, 2N3904</td><td>TO-92</td><td>E – B – C</td></tr>
+<tr><td>BD139, BD140</td><td>TO-126</td><td>E – C – B</td></tr>
+<tr><td>TIP31, TIP32</td><td>TO-220</td><td><span lang="sr">B – C – E, metalna pločica je C</span><span lang="en">B – C – E, the metal tab is C</span></td></tr>
+<tr><td>2N3055</td><td>TO-3</td><td><span lang="sr">dve nožice B i E, kućište je C</span><span lang="en">two pins B and E, the case is C</span></td></tr>
+</tbody></table></div>
+<div class="rule-box green"><p class="eyebrow"><span lang="sr">Provera instrumentom</span><span lang="en">Checking with a meter</span></p><p lang="sr">Na položaju za diode instrument pokazuje napon provođenja: ispravna silicijumska dioda pokazuje 0,5–0,7 V u jednom smeru, a „OL” u drugom. Tranzistor se proverava kao <strong>dve diode spojene u bazi</strong>: B–E i B–C provode u jednom smeru, a C–E ne provodi ni u jednom. Ako crvena sonda na bazi daje provođenje ka oba izvoda, tranzistor je NPN; ako to radi crna sonda, PNP. Spoj B–E obično pokazuje malo veći napon od B–C, pa se tako razlikuju emitor i kolektor.</p>
+<p lang="en">In diode mode the meter shows the forward voltage: a good silicon diode shows 0.5–0.7 V in one direction and "OL" in the other. A transistor is checked as <strong>two diodes joined at the base</strong>: B–E and B–C conduct in one direction, and C–E conducts in neither. If the red probe on the base gives conduction to both other leads, the transistor is NPN; if the black probe does, it is PNP. The B–E junction usually shows a slightly higher voltage than B–C, which tells the emitter from the collector.</p></div>
+</div>
+  </div>
+</section>
+
+<section class="sec" id="primeri" data-toc>
+  <div class="sec-head">
+    <p class="eyebrow"><b><span lang="sr">Deo 6</span><span lang="en">Part 6</span></b> · <span lang="sr">vežbaj</span><span lang="en">practice</span></p>
+    <h2><span lang="sr">Rešeni primeri</span><span lang="en">Worked examples</span></h2>
+  </div>
+  <div class="grid nolab">
+<div class="rest">
+<div class="ex"><h4><span lang="sr">Primer 1 · BD139</span><span lang="en">Example 1 · BD139</span></h4><p class="given" lang="sr">Šta znači oznaka BD139?</p><p class="given" lang="en">What does the designation BD139 mean?</p><ol lang="sr"><li>B: silicijum.</li><li>D: tranzistor snage za niske učestanosti.</li><li>139: tri cifre, komponenta za opštu upotrebu.</li></ol>
+<ol lang="en"><li>B: silicon.</li><li>D: a low-frequency power transistor.</li><li>139: three digits, a general-purpose device.</li></ol><p class="answer"><span lang="sr">Silicijumski NF tranzistor snage (NPN se vidi tek u katalogu).</span><span lang="en">A silicon AF power transistor (NPN is only seen in the datasheet).</span></p></div>
+<div class="ex"><h4><span lang="sr">Primer 2 · Zener dioda</span><span lang="en">Example 2 · a Zener diode</span></h4><p class="given" lang="sr">Na staklenoj diodi piše BZX55C12. Koliki je Zenerov napon i u kojim granicama?</p><p class="given" lang="en">A glass diode says BZX55C12. What is the Zener voltage and within which limits?</p><ol lang="sr"><li>BZ: silicijumska Zener dioda; X55: profesionalna serija.</li><li>C: tolerancija ±5 %; 12: napon 12 V.</li><li>\( 12\ \mathrm{V} \pm 5\,\% = 11{,}4 \ldots 12{,}6\ \mathrm{V} \).</li></ol>
+<ol lang="en"><li>BZ: a silicon Zener diode; X55: a professional series.</li><li>C: tolerance ±5 %; 12: voltage 12 V.</li><li>\( 12\ \mathrm{V} \pm 5\,\% = 11.4 \ldots 12.6\ \mathrm{V} \).</li></ol><p class="answer"><span lang="sr">U<sub>Z</sub> = 12 V, između 11,4 i 12,6 V</span><span lang="en">U<sub>Z</sub> = 12 V, between 11.4 and 12.6 V</span></p></div>
+<div class="ex"><h4><span lang="sr">Primer 3 · nepoznat tranzistor</span><span lang="en">Example 3 · an unknown transistor</span></h4><p class="given" lang="sr">Instrument na položaju za diode: crvena sonda na srednjoj nožici, crna na levoj pokazuje 0,68 V, na desnoj 0,66 V. Obrnuto: OL. Šta je tranzistor?</p><p class="given" lang="en">A meter in diode mode: red probe on the middle leg, black on the left shows 0.68 V, on the right 0.66 V. Reversed: OL. What is the transistor?</p><ol lang="sr"><li>Srednja nožica provodi ka obema: ona je baza.</li><li>Crvena (plus) je na bazi: tranzistor je NPN.</li><li>Veći napon (0,68 V) je spoj B–E: leva nožica je emitor, desna kolektor.</li></ol>
+<ol lang="en"><li>The middle leg conducts to both: it is the base.</li><li>The red (plus) probe is on the base: the transistor is NPN.</li><li>The higher voltage (0.68 V) is the B–E junction: the left leg is the emitter, the right the collector.</li></ol><p class="answer"><span lang="sr">NPN, raspored E–B–C</span><span lang="en">NPN, order E–B–C</span></p></div>
+</div>
+  </div>
+</section>
+
+<section class="sec" id="greske" data-toc>
+  <div class="sec-head">
+    <p class="eyebrow"><b><span lang="sr">Deo 7</span><span lang="en">Part 7</span></b> · <span lang="sr">pazi</span><span lang="en">watch out</span></p>
+    <h2><span lang="sr">Česte greške</span><span lang="en">Common mistakes</span></h2>
+  </div>
+  <div class="grid nolab">
+<div class="rest">
+<ul class="pitfalls" lang="sr"><li><div><b>„B” uvek znači isto.</b> Prvo slovo B je silicijum, a drugo slovo B je varikap; dodatak B je grupa pojačanja.</div></li><li><div><b>Iz oznake NPN/PNP.</b> Pro Electron i JEDEC to ne kažu; samo JIS slovom (A, B su PNP, C, D su NPN).</div></li><li><div><b>Isti raspored izvoda za isto kućište.</b> BC547 i 2N2222 su oba u TO-92, a izvodi su im obrnuti.</div></li><li><div><b>Prsten je anoda.</b> Prsten (traka) na diodi uvek označava katodu.</div></li><li><div><b>5V1 je 5 V i 1 nešto.</b> V je decimalni zarez: 5V1 = 5,1 V.</div></li></ul>
+<ul class="pitfalls" lang="en"><li><div><b>"B" always means the same.</b> A first letter B is silicon, a second letter B is a varicap; a suffix B is a gain group.</div></li><li><div><b>NPN/PNP from the designation.</b> Pro Electron and JEDEC do not tell; only JIS does with a letter (A, B are PNP, C, D are NPN).</div></li><li><div><b>The same lead order for the same package.</b> The BC547 and the 2N2222 are both in TO-92, and their leads are reversed.</div></li><li><div><b>The band is the anode.</b> The ring (band) on a diode always marks the cathode.</div></li><li><div><b>5V1 is 5 V and 1 something.</b> V is the decimal point: 5V1 = 5.1 V.</div></li></ul>
+</div>
+  </div>
+</section>
+
+<section class="sec" id="sazetak" data-toc>
+  <div class="sec-head">
+    <p class="eyebrow"><b><span lang="sr">Deo 8</span><span lang="en">Part 8</span></b></p>
+    <h2><span lang="sr">Sažetak</span><span lang="en">Summary</span></h2>
+  </div>
+  <div class="grid nolab">
+<div class="rest">
+<div class="summary"><ul lang="sr"><li>Pro Electron: prvo slovo materijal (A Ge, B Si), drugo vrsta (A, C, D, F, Y, Z…), zatim broj i dodatak (grupa h<sub>FE</sub>, tolerancija i napon Zenera).</li><li>JEDEC: 1N dioda, 2N tranzistor, 3N četiri elektrode; broj ne govori o osobinama.</li><li>JIS: 2SA/2SB PNP, 2SC/2SD NPN, 2SJ/2SK FET; „2S” se često izostavlja.</li><li>Prsten na diodi je katoda; izvode tranzistora proveri u katalogu ili instrumentom (dve diode u bazi).</li></ul><ul lang="en"><li>Pro Electron: first letter material (A Ge, B Si), second type (A, C, D, F, Y, Z…), then a number and a suffix (h<sub>FE</sub> group, Zener tolerance and voltage).</li><li>JEDEC: 1N diode, 2N transistor, 3N four electrodes; the number says nothing about the properties.</li><li>JIS: 2SA/2SB PNP, 2SC/2SD NPN, 2SJ/2SK FET; the "2S" is often left off.</li><li>The band on a diode is the cathode; check transistor leads in the datasheet or with a meter (two diodes at the base).</li></ul></div>
+</div>
+  </div>
+</section>
+
+<section id="test" data-test="ELE09" data-toc data-toc-sr="Test" data-toc-en="Test"></section>
+<nav class="pager" data-slot="pager"></nav>
+</main>
+<div id="site-footer"></div>
+<script src="../config.js"></script>
+<script src="../assets/js/lessons.js"></script>
+<script src="../assets/vendor/katex/katex.min.js"></script>
+<script src="../assets/vendor/katex/auto-render.min.js"></script>
+<script src="../assets/js/core.js"></script>
+<script src="../assets/js/lab2d.js"></script>
+<script src="../assets/js/lessons/ele2-labs.js"></script>
+<script src="../assets/js/lessons/oznacavanje-poluprovodnika.js"></script>
+</body>
+</html>
