@@ -51,7 +51,7 @@ function stab(id) {
     res = q(st.circ, st.t, st.beta);
     ref = q(st.circ, 25, 150);
     var d = (res.ic - ref.ic) / ref.ic * 100;
-    $(id + '-calc').textContent = 'β = ' + L.fmtNum(res.beta, 0) + ' · U_BE = ' + L.fmtNum(res.ube, 3) + ' V · I_CBO = ' + mA(res.icbo) + ' · I_C = ' + mA(res.ic) + ' · U_CE = ' + volt(res.uce);
+    $(id + '-calc').textContent = 'β = ' + L.fmtNum(res.beta, 0) + ' · U_BE = ' + L.fmtNum(res.ube, 3) + ' V · I_CBO = ' + L.fmtNum(res.icbo * 1e9, 0) + ' nA' + ' · I_C = ' + mA(res.ic) + ' · U_CE = ' + volt(res.uce);
     $(id + '-result').textContent = L.tr('Promena I_C u odnosu na 25 °C i β = 150: ', 'Change in I_C compared with 25 °C and β = 150: ') + (d >= 0 ? '+' : '−') + L.fmtNum(Math.abs(d), 0) + ' %';
     $(id + '-note').textContent = res.sat
       ? L.tr('Tranzistor je otišao u zasićenje: U_CE je pao na oko 0,2 V i pojačavač više ne radi.', 'The transistor has gone into saturation: U_CE has dropped to about 0.2 V and the amplifier no longer works.')
