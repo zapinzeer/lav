@@ -1,0 +1,238 @@
+<!doctype html>
+<html lang="sr-Latn">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<meta name="description" content="Stanja procesa i pravila za prelazak između njih, suspendovani procesi, zadaci upravljanja memorijom, multiprogramiranje i iskorišćenost procesora, particije, fragmentacija i virtuelna memorija.">
+<title>Upravljanje memorijom · lav</title>
+<script>try{var h=JSON.parse(localStorage.getItem("lav-hs"));if(h&&h.secure&&h.until>Date.now())document.documentElement.className+=" lav-locked"}catch(e){}</script>
+<script src="../assets/js/fingerprint-lock.js" data-lock></script>
+<link rel="icon" href="../assets/img/favicon.svg" type="image/svg+xml">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Archivo:wdth,wght@62..125,400..900&family=Atkinson+Hyperlegible+Next:ital,wght@0,400;0,700;1,400&family=IBM+Plex+Mono:wght@400;500;600&family=STIX+Two+Text:ital,wght@1,500;1,600&display=swap">
+<link rel="stylesheet" href="../assets/vendor/katex/katex.min.css">
+<link rel="stylesheet" href="../assets/css/lav.css">
+</head>
+<body data-nav="library">
+<div id="site-header"></div>
+
+<div class="wrap" id="lesson-top" data-slug="upravljanje-memorijom">
+  <aside class="goals">
+    <p class="eyebrow"><span lang="sr">Posle ove lekcije umeš da</span><span lang="en">After this lesson you can</span></p>
+    <ul lang="sr"><li><b>Tema 1.</b> objasniš stanja procesa i pravila za prelazak između njih;</li><li><b>Tema 2.</b> razumeš značaj upravljanja memorijom za povećanje efikasnosti rada sistema.</li></ul>
+<ul lang="en"><li><b>Topic 1.</b> explain the states of a process and the rules for moving between them;</li><li><b>Topic 2.</b> understand why memory management matters for making the system more efficient.</li></ul>
+  </aside>
+</div>
+<nav class="lp-toc" data-slot="toc"></nav>
+
+<main class="wrap">
+
+<div class="tema" id="tema-1"><b><span lang="sr">Tema 1</span><span lang="en">Topic 1</span></b><p><span lang="sr">Stanja procesa i pravila za prelazak između njih</span><span lang="en">Process states and the rules for moving between them</span></p></div>
+
+<section class="sec" id="stanja" data-toc>
+  <div class="sec-head">
+    <p class="eyebrow"><b><span lang="sr">Deo 1</span><span lang="en">Part 1</span></b> · <span lang="sr">život jednog procesa</span><span lang="en">the life of a process</span></p>
+    <h2><span lang="sr">Pet stanja procesa</span><span lang="en">The five process states</span></h2>
+  </div>
+  <div class="grid">
+<div class="intro">
+<p lang="sr">Na računaru su stalno pokrenute desetine procesa, a jezgara procesora je mnogo manje. Zato se svaki proces u svakom trenutku nalazi u jednom od <strong>stanja</strong>:</p>
+<p lang="en">Dozens of processes are always running on a computer, while there are far fewer processor cores. So at any moment every process is in one of these <strong>states</strong>:</p>
+<div class="tbl-wrap"><table class="scale free os-t"><caption><span lang="sr">Stanja</span><span lang="en">States</span></caption><thead><tr><th><span lang="sr">Stanje</span><span lang="en">State</span></th><th><span lang="sr">Šta znači</span><span lang="en">What it means</span></th></tr></thead><tbody>
+<tr><td><span lang="sr">nov (new)</span><span lang="en">new</span></td><td><span lang="sr">OS ga tek pravi: dodeljuje PID, PCB i memoriju</span><span lang="en">the OS is just creating it: it gives it a PID, a PCB and memory</span></td></tr>
+<tr><td><span lang="sr">spreman (ready)</span><span lang="en">ready</span></td><td><span lang="sr">ima sve što mu treba osim procesora i čeka u redu</span><span lang="en">it has everything except the processor and waits in a queue</span></td></tr>
+<tr><td><span lang="sr">izvršava se (running)</span><span lang="en">running</span></td><td><span lang="sr">njegove naredbe se upravo izvršavaju na jezgru</span><span lang="en">its instructions are being executed on a core right now</span></td></tr>
+<tr><td><span lang="sr">čeka, blokiran (waiting)</span><span lang="en">waiting, blocked</span></td><td><span lang="sr">čeka događaj: podatak sa diska, klik, poruku sa mreže</span><span lang="en">it is waiting for an event: data from the disk, a click, a network message</span></td></tr>
+<tr><td><span lang="sr">završen (terminated)</span><span lang="en">terminated</span></td><td><span lang="sr">gotov je; OS oslobađa njegovu memoriju</span><span lang="en">it is done; the OS frees its memory</span></td></tr>
+</tbody></table></div>
+<p lang="sr">Koliko god procesa bilo, na jednom jezgru je u stanju „izvršava se” <strong>najviše jedan</strong>.</p>
+<p lang="en">However many processes there are, <strong>at most one</strong> is running on one core.</p>
+</div>
+<figure class="lab" id="lab-stanja">
+<div class="viewport" style="aspect-ratio:16/10"><canvas tabindex="0" aria-label="Dijagram stanja procesa / Process state diagram"></canvas></div>
+<div class="controls"><div class="btns"><span class="lbl"><span lang="sr">Model</span><span lang="en">Model</span></span><div class="seg" id="st-model" role="group"><button type="button" data-v="5" aria-pressed="true"><span lang="sr">pet stanja</span><span lang="en">five states</span></button><button type="button" data-v="7" aria-pressed="false"><span lang="sr">i suspendovana</span><span lang="en">with suspended</span></button></div></div><div class="btns" id="st-ev"><button type="button" class="btn" data-ev="primi"><span lang="sr">primljen u sistem</span><span lang="en">admitted</span></button><button type="button" class="btn" data-ev="dodeli"><span lang="sr">dobija procesor</span><span lang="en">gets the processor</span></button><button type="button" class="btn" data-ev="istek"><span lang="sr">istekao kvant</span><span lang="en">time slice over</span></button><button type="button" class="btn" data-ev="trazi"><span lang="sr">traži podatak sa diska</span><span lang="en">asks for disk data</span></button><button type="button" class="btn" data-ev="gotovo"><span lang="sr">podatak je stigao</span><span lang="en">the data arrived</span></button><button type="button" class="btn" data-ev="kraj"><span lang="sr">završava se</span><span lang="en">finishes</span></button><button type="button" class="btn" data-ev="izbaci"><span lang="sr">prebaci na disk</span><span lang="en">move to disk</span></button><button type="button" class="btn" data-ev="vrati"><span lang="sr">vrati u RAM</span><span lang="en">back to RAM</span></button></div><div class="btns"><button type="button" class="btn" id="st-reset"><span lang="sr">Nov proces</span><span lang="en">New process</span></button></div></div>
+<div class="pc-info" id="lab-stanja-info" aria-live="polite"></div>
+<figcaption><span lang="sr">Klikni na događaj i gledaj kuda proces prelazi. Ako prelaz nije dozvoljen, ispod piše koje pravilo ga zabranjuje.</span><span lang="en">Click an event and watch where the process goes. If the move is not allowed, the text below says which rule forbids it.</span></figcaption>
+</figure>
+  </div>
+</section>
+
+<section class="sec" id="pravila" data-toc>
+  <div class="sec-head">
+    <p class="eyebrow"><b><span lang="sr">Deo 2</span><span lang="en">Part 2</span></b> · <span lang="sr">ko i kada</span><span lang="en">who and when</span></p>
+    <h2><span lang="sr">Pravila za prelazak</span><span lang="en">The rules for moving</span></h2>
+  </div>
+  <div class="grid nolab">
+<div class="intro">
+<div class="tbl-wrap"><table class="scale free os-t"><caption><span lang="sr">Dozvoljeni prelazi</span><span lang="en">Allowed moves</span></caption><thead><tr><th><span lang="sr">Iz</span><span lang="en">From</span></th><th><span lang="sr">U</span><span lang="en">To</span></th><th><span lang="sr">Kada</span><span lang="en">When</span></th><th><span lang="sr">Ko odlučuje</span><span lang="en">Who decides</span></th></tr></thead><tbody>
+<tr><td><span lang="sr">nov</span><span lang="en">new</span></td><td><span lang="sr">spreman</span><span lang="en">ready</span></td><td><span lang="sr">proces je napravljen i ima memoriju</span><span lang="en">the process has been created and has memory</span></td><td>OS</td></tr>
+<tr><td><span lang="sr">spreman</span><span lang="en">ready</span></td><td><span lang="sr">izvršava se</span><span lang="en">running</span></td><td><span lang="sr">jezgro je slobodno i proces je izabran</span><span lang="en">a core is free and the process has been chosen</span></td><td><span lang="sr">raspoređivač</span><span lang="en">the scheduler</span></td></tr>
+<tr><td><span lang="sr">izvršava se</span><span lang="en">running</span></td><td><span lang="sr">spreman</span><span lang="en">ready</span></td><td><span lang="sr">istekao je kvant ili je stigao važniji proces</span><span lang="en">the time slice is over or a more important process arrived</span></td><td><span lang="sr">raspoređivač (tajmer)</span><span lang="en">the scheduler (timer)</span></td></tr>
+<tr><td><span lang="sr">izvršava se</span><span lang="en">running</span></td><td><span lang="sr">čeka</span><span lang="en">waiting</span></td><td><span lang="sr">proces traži nešto na šta mora da se čeka</span><span lang="en">the process asks for something it must wait for</span></td><td><span lang="sr">sam proces</span><span lang="en">the process itself</span></td></tr>
+<tr><td><span lang="sr">čeka</span><span lang="en">waiting</span></td><td><span lang="sr">spreman</span><span lang="en">ready</span></td><td><span lang="sr">događaj se desio, podatak je stigao</span><span lang="en">the event happened, the data arrived</span></td><td><span lang="sr">OS, na prekid uređaja</span><span lang="en">the OS, on a device interrupt</span></td></tr>
+<tr><td><span lang="sr">izvršava se</span><span lang="en">running</span></td><td><span lang="sr">završen</span><span lang="en">terminated</span></td><td><span lang="sr">program je došao do kraja ili je prekinut</span><span lang="en">the program reached its end or was stopped</span></td><td><span lang="sr">proces ili OS</span><span lang="en">the process or the OS</span></td></tr>
+</tbody></table></div>
+<p lang="sr"><strong>Raspoređivač</strong> (scheduler) bira ko je sledeći među spremnima. Najčešći načini su <strong>redom dolaska</strong> (FCFS), <strong>kružno</strong> sa kvantom (Round Robin), <strong>najkraći posao prvi</strong> (SJF) i <strong>po prioritetu</strong>.</p>
+<p lang="en">The <strong>scheduler</strong> picks who is next among the ready ones. The most common ways are <strong>first come, first served</strong> (FCFS), <strong>in a circle</strong> with a time slice (Round Robin), <strong>shortest job first</strong> (SJF) and <strong>by priority</strong>.</p>
+<div class="rule-box warn"><p class="eyebrow"><span lang="sr">Prelazi kojih nema</span><span lang="en">Moves that do not exist</span></p><ul class="plain" lang="sr"><li><strong>čeka → izvršava se</strong>: kad podatak stigne, proces prvo staje u red spremnih. Jezgro možda radi nešto drugo.</li><li><strong>spreman → čeka</strong>: da bi tražio podatak, proces mora da izvrši naredbu, a za to mu treba procesor.</li></ul>
+<ul class="plain" lang="en"><li><strong>waiting → running</strong>: when the data arrives, the process first joins the ready queue. The core may be busy with something else.</li><li><strong>ready → waiting</strong>: to ask for data a process must execute an instruction, and for that it needs the processor.</li></ul></div>
+<details class="think"><summary><span lang="sr">Pomisli prvo: program čeka da ukucaš lozinku. U kom je stanju i troši li procesor?</span><span lang="en">Think first: a program is waiting for you to type a password. What state is it in, and does it use the processor?</span></summary><div class="ans"><p lang="sr">U stanju „čeka” je i ne troši procesor. Zato računar sa stotinu otvorenih programa može da bude skoro potpuno miran.</p>
+<p lang="en">It is waiting and does not use the processor. That is why a computer with a hundred open programs can be almost completely idle.</p></div></details>
+</div>
+  </div>
+</section>
+
+<section class="sec" id="suspendovani" data-toc>
+  <div class="sec-head">
+    <p class="eyebrow"><b><span lang="sr">Deo 3</span><span lang="en">Part 3</span></b> · <span lang="sr">kad ponestane RAM-a</span><span lang="en">when RAM runs out</span></p>
+    <h2><span lang="sr">Suspendovana stanja</span><span lang="en">Suspended states</span></h2>
+  </div>
+  <div class="grid nolab">
+<div class="intro">
+<p lang="sr">Svako od ovih stanja pretpostavlja da je proces u RAM-u. Kad memorije ponestane, OS može ceo proces da <strong>prebaci na disk</strong> (swapping) i tako oslobodi mesto. Tada postoje još dva stanja:</p>
+<p lang="en">All these states assume the process is in RAM. When memory runs out, the OS can <strong>move a whole process to the disk</strong> (swapping) and so free some space. Then there are two more states:</p>
+<ul class="plain" lang="sr"><li><strong>suspendovan, čeka</strong>: na disku je i još čeka događaj;</li><li><strong>suspendovan, spreman</strong>: na disku je, a mogao bi da radi čim se vrati u RAM.</li></ul>
+<ul class="plain" lang="en"><li><strong>suspended waiting</strong>: it is on the disk and still waiting for an event;</li><li><strong>suspended ready</strong>: it is on the disk and could run as soon as it is back in RAM.</li></ul>
+<p lang="sr">Na disk se najpre prebacuju procesi koji čekaju, jer oni ionako ne mogu da rade. Ovde se vidi veza između dve teme ove lekcije: <strong>stanje procesa zavisi i od toga ima li za njega mesta u memoriji</strong>.</p>
+<p lang="en">Waiting processes are moved to the disk first, because they cannot run anyway. This shows how the two topics of this lesson are connected: <strong>the state of a process also depends on whether there is room for it in memory</strong>.</p>
+</div>
+  </div>
+</section>
+
+<div class="tema t2" id="tema-2"><b><span lang="sr">Tema 2</span><span lang="en">Topic 2</span></b><p><span lang="sr">Značaj upravljanja memorijom za efikasnost sistema</span><span lang="en">Why memory management matters for system efficiency</span></p></div>
+
+<section class="sec" id="zadaci" data-toc>
+  <div class="sec-head">
+    <p class="eyebrow"><b><span lang="sr">Deo 4</span><span lang="en">Part 4</span></b> · <span lang="sr">šta se tu upravlja</span><span lang="en">what is being managed</span></p>
+    <h2><span lang="sr">Zadaci upravljanja memorijom</span><span lang="en">The jobs of memory management</span></h2>
+  </div>
+  <div class="grid nolab">
+<div class="intro">
+<p lang="sr">Procesor može da izvršava samo ono što je u RAM-u. RAM-a uvek ima manje nego što bi programi hteli, pa OS mora pažljivo da ga deli. Njegovi zadaci su:</p>
+<p lang="en">The processor can execute only what is in RAM. There is always less RAM than programs would like, so the OS must share it carefully. Its jobs are:</p>
+<div class="tbl-wrap"><table class="scale free os-t"><caption><span lang="sr">Pet zadataka</span><span lang="en">Five jobs</span></caption><thead><tr><th><span lang="sr">Zadatak</span><span lang="en">Job</span></th><th><span lang="sr">Šta to znači</span><span lang="en">What it means</span></th></tr></thead><tbody>
+<tr><td><span lang="sr">evidencija</span><span lang="en">record keeping</span></td><td><span lang="sr">zna koji deo memorije je slobodan, a koji čiji</span><span lang="en">knowing which part of memory is free and who owns the rest</span></td></tr>
+<tr><td><span lang="sr">dodela i oslobađanje</span><span lang="en">allocation and release</span></td><td><span lang="sr">daje memoriju kad proces krene, uzima je kad se završi</span><span lang="en">giving memory when a process starts and taking it back when it ends</span></td></tr>
+<tr><td><span lang="sr">zaštita</span><span lang="en">protection</span></td><td><span lang="sr">proces ne sme da čita ni menja tuđu memoriju</span><span lang="en">a process must not read or change someone else's memory</span></td></tr>
+<tr><td><span lang="sr">premeštanje (relokacija)</span><span lang="en">relocation</span></td><td><span lang="sr">program radi bez obzira na to gde je smešten</span><span lang="en">a program works no matter where it is placed</span></td></tr>
+<tr><td><span lang="sr">deljenje</span><span lang="en">sharing</span></td><td><span lang="sr">ista biblioteka je u memoriji jednom, a koristi je više programa</span><span lang="en">the same library is in memory once and used by several programs</span></td></tr>
+</tbody></table></div>
+<p lang="sr">Zaštita i premeštanje rade zahvaljujući dvema vrstama adresa. Program koristi <strong>logičke adrese</strong>, koje uvek kreću od nule. Deo procesora koji se zove <strong>MMU</strong> pri svakom pristupu pretvara logičku adresu u <strong>fizičku</strong>, stvarno mesto u RAM-u.</p>
+<p lang="en">Protection and relocation work thanks to two kinds of addresses. A program uses <strong>logical addresses</strong>, which always start from zero. A part of the processor called the <strong>MMU</strong> turns the logical address into a <strong>physical</strong> one, the real place in RAM, on every access.</p>
+</div>
+  </div>
+</section>
+
+<section class="sec" id="efikasnost" data-toc>
+  <div class="sec-head">
+    <p class="eyebrow"><b><span lang="sr">Deo 5</span><span lang="en">Part 5</span></b> · <span lang="sr">više programa u RAM-u</span><span lang="en">more programs in RAM</span></p>
+    <h2><span lang="sr">Zašto to ubrzava računar</span><span lang="en">Why this speeds up the computer</span></h2>
+  </div>
+  <div class="grid">
+<div class="intro">
+<p lang="sr">Proces veliki deo vremena provede čekajući disk ili mrežu. Ako je u memoriji samo jedan, procesor za to vreme ne radi ništa. Ako ih je u memoriji više, dok jedan čeka, drugi radi.</p>
+<p lang="en">A process spends much of its time waiting for the disk or network. If only one is in memory, the processor does nothing meanwhile. If several are in memory, one works while another waits.</p>
+<p lang="sr">Neka svaki proces čeka deo vremena \(p\). Procesor stoji samo kad <strong>svi čekaju odjednom</strong>, a verovatnoća za to je \(p^n\). Zato je iskorišćenost procesora približno:</p>
+<p lang="en">Let every process wait for a share \(p\) of the time. The processor is idle only when <strong>all of them wait at once</strong>, and the probability of that is \(p^n\). So the processor utilization is approximately:</p>
+<div class="formula"><div class="tex">\[ U = 1 - p^{\,n} \]</div><dl class="legend"><div><dt>U</dt><dd><span lang="sr">iskorišćenost procesora</span><span lang="en">processor utilization</span></dd><span class="unit">%</span></div><div><dt>p</dt><dd><span lang="sr">deo vremena koji proces čeka</span><span lang="en">share of time a process waits</span></dd><span class="unit"></span></div><div><dt>n</dt><dd><span lang="sr">broj procesa u memoriji</span><span lang="en">number of processes in memory</span></dd><span class="unit"></span></div></dl></div>
+</div>
+<figure class="lab" id="lab-isk">
+<div class="viewport" style="aspect-ratio:16/10"><canvas tabindex="0" aria-label="Broj procesa u memoriji i iskorišćenost procesora / Number of processes in memory and processor utilization"></canvas></div>
+<div class="controls"><div class="ctl"><label for="isk-ram"><span lang="sr">RAM</span><span lang="en">RAM</span></label><output id="isk-ram-out" for="isk-ram"></output><input type="range" id="isk-ram" min="4" max="32" step="1" value="8"></div><div class="ctl"><label for="isk-m"><span lang="sr">Memorija po procesu</span><span lang="en">Memory per process</span></label><output id="isk-m-out" for="isk-m"></output><input type="range" id="isk-m" min="0.5" max="4" step="0.5" value="1"></div><div class="ctl"><label for="isk-p"><span lang="sr">Proces čeka</span><span lang="en">Process waits</span></label><output id="isk-p-out" for="isk-p"></output><input type="range" id="isk-p" min="20" max="95" step="5" value="80"></div></div>
+<div class="readout" aria-live="polite"><div class="calc" id="lab-isk-calc"></div><div class="result" id="lab-isk-result"></div><div class="calc" id="lab-isk-note"></div></div>
+<figcaption><span lang="sr">OS zauzima 3 GB, ostatak se deli na procese. Povećaj RAM ili smanji memoriju po procesu i gledaj kako raste iskorišćenost. Primeti da posle neke tačke dodatni RAM skoro ništa ne menja.</span><span lang="en">The OS takes 3 GB and the rest is shared by the processes. Add RAM or reduce the memory per process and watch the utilization grow. Notice that after some point more RAM changes almost nothing.</span></figcaption>
+</figure>
+<div class="rest">
+<p lang="sr">Formula je pojednostavljena (pretpostavlja da su procesi nezavisni), ali poruka je tačna: <strong>dobro upravljanje memorijom</strong> smešta više procesa u isti RAM, pa procesor manje stoji.</p>
+<p lang="en">The formula is simplified (it assumes the processes are independent), but the message is right: <strong>good memory management</strong> fits more processes into the same RAM, so the processor is idle less.</p>
+</div>
+  </div>
+</section>
+
+<section class="sec" id="dodela" data-toc>
+  <div class="sec-head">
+    <p class="eyebrow"><b><span lang="sr">Deo 6</span><span lang="en">Part 6</span></b> · <span lang="sr">kako se RAM deli</span><span lang="en">how RAM is shared out</span></p>
+    <h2><span lang="sr">Dodela memorije i gubici</span><span lang="en">Allocating memory and what is lost</span></h2>
+  </div>
+  <div class="grid nolab">
+<div class="intro">
+<p lang="sr">Najjednostavnije je da svaki proces dobije jedan neprekidan deo memorije, <strong>particiju</strong>:</p>
+<p lang="en">The simplest way is to give every process one unbroken piece of memory, a <strong>partition</strong>:</p>
+<ul class="plain" lang="sr"><li><strong>Fiksne particije</strong> su unapred određene veličine. Ono što proces ne popuni ostaje neupotrebljeno: to je <strong>unutrašnja fragmentacija</strong>.</li><li><strong>Promenljive particije</strong> prave se tačno po meri. Kad procesi odlaze, ostaju rasute rupe: ukupno ima mesta, ali nigde dovoljno zajedno. To je <strong>spoljna fragmentacija</strong>.</li></ul>
+<ul class="plain" lang="en"><li><strong>Fixed partitions</strong> have a size set in advance. What the process does not fill stays unused: this is <strong>internal fragmentation</strong>.</li><li><strong>Variable partitions</strong> are made exactly to size. When processes leave, scattered holes remain: there is enough space in total, but nowhere enough of it together. This is <strong>external fragmentation</strong>.</li></ul>
+<figure class="fig" style="max-width:820px"><div class="os-scroll"><svg class="dg" viewBox="0 0 640 214" role="img" aria-label="Unutrašnja i spoljna fragmentacija i sažimanje / Internal and external fragmentation and compaction">
+<text x="80" y="14" text-anchor="middle" class="sm" lang="sr">fiksne particije</text><text x="80" y="14" text-anchor="middle" class="sm" lang="en">fixed partitions</text><rect x="20" y="24" width="120" height="24" class="fills" stroke="var(--rule)"/><text x="80" y="40" text-anchor="middle" class="sm">OS</text><rect x="20" y="48" width="120" height="36" class="fillfs" stroke="var(--rule)"/><text x="80" y="70" text-anchor="middle" class="sm">A</text><rect x="20" y="84" width="120" height="18" class="fillcs" stroke="var(--rule)"/><text x="80" y="97" text-anchor="middle" class="sm" lang="sr">neiskorišćeno</text><text x="80" y="97" text-anchor="middle" class="sm" lang="en">unused</text><rect x="20" y="102" width="120" height="30" class="fillfs" stroke="var(--rule)"/><text x="80" y="121" text-anchor="middle" class="sm">B</text><rect x="20" y="132" width="120" height="24" class="fillcs" stroke="var(--rule)"/><text x="80" y="148" text-anchor="middle" class="sm" lang="sr">neiskorišćeno</text><text x="80" y="148" text-anchor="middle" class="sm" lang="en">unused</text><rect x="20" y="156" width="120" height="44" class="fillfs" stroke="var(--rule)"/><text x="80" y="182" text-anchor="middle" class="sm">C</text><rect x="20" y="200" width="120" height="10" class="fillcs" stroke="var(--rule)"/><text x="80" y="209" text-anchor="middle" class="sm"></text>
+<text x="320" y="14" text-anchor="middle" class="sm" lang="sr">promenljive particije</text><text x="320" y="14" text-anchor="middle" class="sm" lang="en">variable partitions</text><rect x="260" y="24" width="120" height="24" class="fills" stroke="var(--rule)"/><text x="320" y="40" text-anchor="middle" class="sm">OS</text><rect x="260" y="48" width="120" height="36" class="fillfs" stroke="var(--rule)"/><text x="320" y="70" text-anchor="middle" class="sm">A</text><rect x="260" y="84" width="120" height="26" class="fillp" stroke="var(--rule)"/><text x="320" y="101" text-anchor="middle" class="sm" lang="sr">rupa</text><text x="320" y="101" text-anchor="middle" class="sm" lang="en">hole</text><rect x="260" y="110" width="120" height="44" class="fillfs" stroke="var(--rule)"/><text x="320" y="136" text-anchor="middle" class="sm">C</text><rect x="260" y="154" width="120" height="22" class="fillp" stroke="var(--rule)"/><text x="320" y="169" text-anchor="middle" class="sm" lang="sr">rupa</text><text x="320" y="169" text-anchor="middle" class="sm" lang="en">hole</text><rect x="260" y="176" width="120" height="34" class="fillfs" stroke="var(--rule)"/><text x="320" y="197" text-anchor="middle" class="sm">E</text>
+<text x="560" y="14" text-anchor="middle" class="sm" lang="sr">posle sažimanja</text><text x="560" y="14" text-anchor="middle" class="sm" lang="en">after compaction</text><rect x="500" y="24" width="120" height="24" class="fills" stroke="var(--rule)"/><text x="560" y="40" text-anchor="middle" class="sm">OS</text><rect x="500" y="48" width="120" height="36" class="fillfs" stroke="var(--rule)"/><text x="560" y="70" text-anchor="middle" class="sm">A</text><rect x="500" y="84" width="120" height="44" class="fillfs" stroke="var(--rule)"/><text x="560" y="110" text-anchor="middle" class="sm">C</text><rect x="500" y="128" width="120" height="34" class="fillfs" stroke="var(--rule)"/><text x="560" y="149" text-anchor="middle" class="sm">E</text><rect x="500" y="162" width="120" height="48" class="fillgs" stroke="var(--rule)"/><text x="560" y="190" text-anchor="middle" class="sm" lang="sr">jedna velika rupa</text><text x="560" y="190" text-anchor="middle" class="sm" lang="en">one large hole</text>
+<path class="wc" d="M396 116H484"/><path class="wc" d="M476 110l8 6l-8 6"/>
+</svg></div><figcaption><span lang="sr">Levo: gubitak unutar particija. Sredina: gubitak između particija. Desno: sažimanje (kompakcija) spaja rupe, ali pomeranje procesa troši vreme.</span><span lang="en">Left: loss inside partitions. Middle: loss between partitions. Right: compaction joins the holes, but moving processes takes time.</span></figcaption></figure>
+<div class="tbl-wrap"><table class="scale free os-t"><caption><span lang="sr">U koju rupu staviti novi proces?</span><span lang="en">Which hole should a new process go into?</span></caption><thead><tr><th><span lang="sr">Način</span><span lang="en">Way</span></th><th><span lang="sr">Pravilo</span><span lang="en">Rule</span></th><th><span lang="sr">Posledica</span><span lang="en">Result</span></th></tr></thead><tbody>
+<tr><td>first fit</td><td><span lang="sr">prva rupa koja je dovoljno velika</span><span lang="en">the first hole that is large enough</span></td><td><span lang="sr">brzo i obično dobro</span><span lang="en">fast and usually good</span></td></tr>
+<tr><td>best fit</td><td><span lang="sr">najmanja rupa koja je dovoljno velika</span><span lang="en">the smallest hole that is large enough</span></td><td><span lang="sr">ostavlja sitne, neupotrebljive rupe</span><span lang="en">leaves tiny, useless holes</span></td></tr>
+<tr><td>worst fit</td><td><span lang="sr">najveća rupa</span><span lang="en">the largest hole</span></td><td><span lang="sr">brzo potroši velike rupe</span><span lang="en">quickly uses up the large holes</span></td></tr>
+</tbody></table></div>
+<h3><span lang="sr">Kad RAM-a ipak nema dovoljno</span><span lang="en">When there is still not enough RAM</span></h3>
+<p lang="sr">Savremeni sistemi koriste <strong>virtuelnu memoriju</strong>: u RAM-u su samo delovi programa koji se trenutno koriste, a ostatak je na disku. Zato možeš da pokreneš više nego što staje u RAM. Ako se pretera, sistem stalno prebacuje delove sa diska i na disk i skoro ništa korisno ne radi. To je <strong>trešing</strong> (thrashing), a prepoznaješ ga po tome što se računar „ukoči”, a disk radi na 100 %.</p>
+<p lang="en">Modern systems use <strong>virtual memory</strong>: only the parts of a program in current use are in RAM, and the rest is on the disk. That is why you can run more than fits in RAM. If you overdo it, the system keeps moving parts to and from the disk and does almost nothing useful. This is <strong>thrashing</strong>, and you recognise it when the computer "freezes" while the disk is at 100 %.</p>
+</div>
+  </div>
+</section>
+
+<section class="sec" id="primeri" data-toc>
+  <div class="sec-head">
+    <p class="eyebrow"><b><span lang="sr">Deo 7</span><span lang="en">Part 7</span></b> · <span lang="sr">vežbaj</span><span lang="en">practice</span></p>
+    <h2><span lang="sr">Rešeni primeri</span><span lang="en">Worked examples</span></h2>
+  </div>
+  <div class="grid nolab">
+<div class="rest">
+<div class="ex"><h4><span lang="sr">Primer 1 · put kroz stanja</span><span lang="en">Example 1 · a path through the states</span></h4><p class="given" lang="sr">Dato: pokreneš program, on učita sliku sa diska, obradi je i ugasi se. Navedi stanja redom.</p>
+<p class="given" lang="en">Given: you start a program, it loads an image from the disk, processes it and closes. List the states in order.</p><ol lang="sr"><li>Pravi se: nov, pa spreman.</li><li>Dobija procesor i traži sliku: izvršava se, pa čeka.</li><li>Slika je učitana: spreman, pa opet izvršava se.</li><li>Kraj rada: završen.</li></ol>
+<ol lang="en"><li>It is created: new, then ready.</li><li>It gets the processor and asks for the image: running, then waiting.</li><li>The image is loaded: ready, then running again.</li><li>End of work: terminated.</li></ol><p class="answer"><span lang="sr">nov → spreman → izvršava se → čeka → spreman → izvršava se → završen</span><span lang="en">new → ready → running → waiting → ready → running → terminated</span></p></div><div class="ex"><h4><span lang="sr">Primer 2 · da li vredi dodati RAM</span><span lang="en">Example 2 · is more RAM worth it</span></h4><p class="given" lang="sr">Dato: OS zauzima 3 GB, svaki proces 1 GB i čeka 80 % vremena. Uporedi iskorišćenost sa 4 GB i sa 8 GB RAM-a.</p>
+<p class="given" lang="en">Given: the OS takes 3 GB, each process 1 GB and it waits 80 % of the time. Compare the utilization with 4 GB and 8 GB of RAM.</p><ol lang="sr"><li>4 GB: staje \(n = 1\) proces, \(U = 1 - 0{,}8 = 0{,}2\).</li><li>8 GB: staje \(n = 5\) procesa, \(U = 1 - 0{,}8^5 \approx 0{,}67\).</li><li>Procesor je isti, a korisnog rada je više od tri puta više.</li></ol>
+<ol lang="en"><li>4 GB: \(n = 1\) process fits, \(U = 1 - 0.8 = 0.2\).</li><li>8 GB: \(n = 5\) processes fit, \(U = 1 - 0.8^5 \approx 0.67\).</li><li>The processor is the same, but there is over three times more useful work.</li></ol><p class="answer"><span lang="sr">20 % prema približno 67 %</span><span lang="en">20 % against about 67 %</span></p></div><div class="ex"><h4><span lang="sr">Primer 3 · izbor rupe</span><span lang="en">Example 3 · choosing a hole</span></h4><p class="given" lang="sr">Dato: slobodne rupe su redom 100, 500, 200, 300 i 600 KB. Gde ide proces od 212 KB?</p>
+<p class="given" lang="en">Given: the free holes are, in order, 100, 500, 200, 300 and 600 KB. Where does a 212 KB process go?</p><ol lang="sr"><li>First fit: prva dovoljna je 500 KB, ostaje 288 KB.</li><li>Best fit: najmanja dovoljna je 300 KB, ostaje 88 KB.</li><li>Worst fit: najveća je 600 KB, ostaje 388 KB.</li></ol>
+<ol lang="en"><li>First fit: the first that is enough is 500 KB, leaving 288 KB.</li><li>Best fit: the smallest that is enough is 300 KB, leaving 88 KB.</li><li>Worst fit: the largest is 600 KB, leaving 388 KB.</li></ol><p class="answer"><span lang="sr">first: 500 KB · best: 300 KB · worst: 600 KB</span><span lang="en">first: 500 KB · best: 300 KB · worst: 600 KB</span></p></div>
+</div>
+  </div>
+</section>
+
+<section class="sec" id="greske" data-toc>
+  <div class="sec-head">
+    <p class="eyebrow"><b><span lang="sr">Deo 8</span><span lang="en">Part 8</span></b> · <span lang="sr">pazi</span><span lang="en">watch out</span></p>
+    <h2><span lang="sr">Česte greške</span><span lang="en">Common mistakes</span></h2>
+  </div>
+  <div class="grid nolab">
+<div class="rest">
+<ul class="pitfalls" lang="sr"><li><div><b>Mešanje stanja „spreman” i „čeka”.</b> Spreman čeka samo procesor. Blokiran čeka događaj i ne bi mogao da radi ni kad bi procesor bio slobodan.</div></li><li><div><b>Prelaz pravo iz „čeka” u „izvršava se”.</b> Uvek se prolazi kroz „spreman”.</div></li><li><div><b>„Pun RAM znači da je računar loš.”</b> RAM koji stoji prazan ne koristi ničemu. OS ga popunjava kešom i oslobađa ga čim zatreba.</div></li><li><div><b>Mešanje RAM-a i diska.</b> RAM je radna memorija i prazni se pri gašenju. Prostor na disku ne menja količinu RAM-a.</div></li><li><div><b>Zamena dve fragmentacije.</b> Unutrašnja je gubitak <em>unutar</em> dodeljenog dela, a spoljna su rupe <em>između</em> dodeljenih delova.</div></li></ul>
+<ul class="pitfalls" lang="en"><li><div><b>Mixing up "ready" and "waiting".</b> A ready process waits only for the processor. A blocked one waits for an event and could not run even if the processor were free.</div></li><li><div><b>Going straight from "waiting" to "running".</b> It always goes through "ready".</div></li><li><div><b>"Full RAM means a bad computer."</b> RAM that stands empty is useless. The OS fills it with cache and frees it as soon as it is needed.</div></li><li><div><b>Mixing up RAM and the disk.</b> RAM is working memory and is emptied at shutdown. Disk space does not change the amount of RAM.</div></li><li><div><b>Swapping the two kinds of fragmentation.</b> Internal is loss <em>inside</em> an allocated piece, external is the holes <em>between</em> allocated pieces.</div></li></ul>
+</div>
+  </div>
+</section>
+
+<section class="sec" id="sazetak" data-toc>
+  <div class="sec-head">
+    <p class="eyebrow"><b><span lang="sr">Deo 9</span><span lang="en">Part 9</span></b> · <span lang="sr">ukratko</span><span lang="en">in short</span></p>
+    <h2><span lang="sr">Sažetak</span><span lang="en">Summary</span></h2>
+  </div>
+  <div class="grid nolab">
+<div class="rest">
+<div class="summary"><ul lang="sr"><li>Stanja procesa: nov, spreman, izvršava se, čeka, završen; uz prebacivanje na disk i dva suspendovana.</li><li>Procesor dobija samo spreman proces, a proces koji čeka uvek se vraća preko stanja „spreman”.</li><li>Raspoređivač bira sledeći proces: FCFS, Round Robin, SJF ili prioritet.</li><li>Upravljanje memorijom: evidencija, dodela, zaštita, premeštanje i deljenje. MMU pretvara logičke adrese u fizičke.</li><li>Više procesa u memoriji znači manje praznog hoda procesora: U = 1 − pⁿ.</li><li>Particije gube prostor na unutrašnju ili spoljnu fragmentaciju; previše virtuelne memorije vodi u trešing.</li></ul>
+<ul lang="en"><li>Process states: new, ready, running, waiting, terminated; plus two suspended ones when swapping to disk.</li><li>Only a ready process gets the processor, and a waiting process always comes back through "ready".</li><li>The scheduler picks the next process: FCFS, Round Robin, SJF or priority.</li><li>Memory management: record keeping, allocation, protection, relocation and sharing. The MMU turns logical addresses into physical ones.</li><li>More processes in memory means less idle time for the processor: U = 1 − pⁿ.</li><li>Partitions lose space to internal or external fragmentation; leaning too much on virtual memory leads to thrashing.</li></ul></div>
+</div>
+  </div>
+</section>
+
+<section id="test" data-test="OS03" data-toc data-toc-sr="Test" data-toc-en="Test"></section>
+<nav class="pager" data-slot="pager"></nav>
+</main>
+<div id="site-footer"></div>
+<script src="../config.js"></script>
+<script src="../assets/js/lessons.js"></script>
+<script src="../assets/vendor/katex/katex.min.js"></script>
+<script src="../assets/vendor/katex/auto-render.min.js"></script>
+<script src="../assets/js/core.js"></script>
+<script src="../assets/js/lab2d.js"></script>
+<script src="../assets/js/lessons/os-labs.js"></script>
+</body>
+</html>

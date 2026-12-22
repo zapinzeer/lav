@@ -1,0 +1,248 @@
+<!doctype html>
+<html lang="sr-Latn">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<meta name="description" content="Kontroleri i vrste uređaja, uloga drajvera u računarskom sistemu, prozivanje, prekidi i DMA, bafer i red za štampu, instalacija i ažuriranje drajvera u Windowsu i Linuxu.">
+<title>Upravljanje uređajima · lav</title>
+<script>try{var h=JSON.parse(localStorage.getItem("lav-hs"));if(h&&h.secure&&h.until>Date.now())document.documentElement.className+=" lav-locked"}catch(e){}</script>
+<script src="../assets/js/fingerprint-lock.js" data-lock></script>
+<link rel="icon" href="../assets/img/favicon.svg" type="image/svg+xml">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Archivo:wdth,wght@62..125,400..900&family=Atkinson+Hyperlegible+Next:ital,wght@0,400;0,700;1,400&family=IBM+Plex+Mono:wght@400;500;600&family=STIX+Two+Text:ital,wght@1,500;1,600&display=swap">
+<link rel="stylesheet" href="../assets/vendor/katex/katex.min.css">
+<link rel="stylesheet" href="../assets/css/lav.css">
+</head>
+<body data-nav="library">
+<div id="site-header"></div>
+
+<div class="wrap" id="lesson-top" data-slug="upravljanje-uredjajima">
+  <aside class="goals">
+    <p class="eyebrow"><span lang="sr">Posle ove lekcije umeš da</span><span lang="en">After this lesson you can</span></p>
+    <ul lang="sr"><li><b>Tema 1.</b> opišeš ulogu drajvera u računarskom sistemu;</li><li><b>Tema 2.</b> instaliraš i ažuriraš drajvere.</li></ul>
+<ul lang="en"><li><b>Topic 1.</b> describe the role of a driver in a computer system;</li><li><b>Topic 2.</b> install and update drivers.</li></ul>
+  </aside>
+</div>
+<nav class="lp-toc" data-slot="toc"></nav>
+
+<main class="wrap">
+
+<div class="tema" id="tema-1"><b><span lang="sr">Tema 1</span><span lang="en">Topic 1</span></b><p><span lang="sr">Uloga drajvera u računarskom sistemu</span><span lang="en">The role of a driver in a computer system</span></p></div>
+
+<section class="sec" id="uredjaji" data-toc>
+  <div class="sec-head">
+    <p class="eyebrow"><b><span lang="sr">Deo 1</span><span lang="en">Part 1</span></b> · <span lang="sr">šta je sve uređaj</span><span lang="en">what counts as a device</span></p>
+    <h2><span lang="sr">Uređaji i kontroleri</span><span lang="en">Devices and controllers</span></h2>
+  </div>
+  <div class="grid nolab">
+<div class="intro">
+<p lang="sr">Tastatura, disk, štampač i mrežna kartica su potpuno različiti, a OS treba da radi sa svima. Zato ih prvo svrstava u grupe:</p>
+<p lang="en">A keyboard, a disk, a printer and a network card are completely different, yet the OS must work with all of them. So it first sorts them into groups:</p>
+<div class="tbl-wrap"><table class="scale free os-t"><caption><span lang="sr">Vrste uređaja</span><span lang="en">Kinds of devices</span></caption><thead><tr><th><span lang="sr">Vrsta</span><span lang="en">Kind</span></th><th><span lang="sr">Kako prenosi podatke</span><span lang="en">How it transfers data</span></th><th><span lang="sr">Primeri</span><span lang="en">Examples</span></th></tr></thead><tbody>
+<tr><td><span lang="sr">blok uređaji</span><span lang="en">block devices</span></td><td><span lang="sr">po blokovima, može da se čita bilo koji blok</span><span lang="en">in blocks, any block can be read</span></td><td><span lang="sr">HDD, SSD, USB disk</span><span lang="en">HDD, SSD, USB drive</span></td></tr>
+<tr><td><span lang="sr">znakovni uređaji</span><span lang="en">character devices</span></td><td><span lang="sr">znak po znak, redom kojim stižu</span><span lang="en">character by character, in the order they arrive</span></td><td><span lang="sr">tastatura, miš, štampač</span><span lang="en">keyboard, mouse, printer</span></td></tr>
+<tr><td><span lang="sr">mrežni uređaji</span><span lang="en">network devices</span></td><td><span lang="sr">u paketima</span><span lang="en">in packets</span></td><td><span lang="sr">mrežna i Wi‑Fi kartica</span><span lang="en">network and Wi‑Fi cards</span></td></tr>
+</tbody></table></div>
+<p lang="sr">Procesor ne upravlja motorom diska ili glavom štampača. To radi <strong>kontroler</strong>, mali čip u uređaju ili na ploči. OS mu šalje naloge tako što upisuje brojeve u njegove <strong>registre</strong>, a iz njih čita i odgovor: „spreman”, „zauzet” ili „greška”.</p>
+<p lang="en">The processor does not run the disk motor or the print head. That is the job of the <strong>controller</strong>, a small chip in the device or on the board. The OS gives it orders by writing numbers into its <strong>registers</strong>, and reads the answer from them: "ready", "busy" or "error".</p>
+</div>
+  </div>
+</section>
+
+<section class="sec" id="drajver" data-toc>
+  <div class="sec-head">
+    <p class="eyebrow"><b><span lang="sr">Deo 2</span><span lang="en">Part 2</span></b> · <span lang="sr">prevodilac</span><span lang="en">a translator</span></p>
+    <h2><span lang="sr">Šta radi drajver</span><span lang="en">What a driver does</span></h2>
+  </div>
+  <div class="grid nolab">
+<div class="intro">
+<p lang="sr"><strong>Drajver</strong> (upravljački program) je program koji zna kako se komunicira sa jednim određenim uređajem ili grupom uređaja. On je <strong>prevodilac</strong>: jezgro mu daje opšti nalog, a on ga pretvara u komande baš tog modela.</p>
+<p lang="en">A <strong>driver</strong> is a program that knows how to talk to one particular device or group of devices. It is a <strong>translator</strong>: the kernel gives it a general order, and it turns the order into commands for that exact model.</p>
+<figure class="fig" style="max-width:760px"><div class="os-scroll"><svg class="dg" viewBox="0 0 640 236" role="img" aria-label="Isti nalog, tri drajvera, tri uređaja / The same order, three drivers, three devices">
+<defs><marker id="dv" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="7" markerHeight="7" orient="auto"><path d="M0 0L10 5L0 10z" fill="var(--copper)"/></marker></defs>
+<rect x="10" y="92" width="130" height="52" rx="6" class="fills" stroke="var(--ink)"/><text x="75" y="114" text-anchor="middle" lang="sr">jezgro OS-a</text><text x="75" y="114" text-anchor="middle" lang="en">OS kernel</text><text x="75" y="132" text-anchor="middle" class="sm mu" lang="sr">„štampaj stranu”</text><text x="75" y="132" text-anchor="middle" class="sm mu" lang="en">"print a page"</text>
+<rect x="240" y="14" width="130" height="52" rx="6" class="fillcs" stroke="var(--copper)"/><text x="305" y="45" text-anchor="middle" class="cu" lang="sr">drajver A</text><text x="305" y="45" text-anchor="middle" class="cu" lang="en">driver A</text><rect x="500" y="14" width="130" height="52" rx="6" class="fillfs" stroke="var(--field)"/><text x="565" y="45" text-anchor="middle" class="sm" lang="sr">laserski štampač</text><text x="565" y="45" text-anchor="middle" class="sm" lang="en">laser printer</text><path class="wc" d="M142 118L236 40" marker-end="url(#dv)"/><path class="wc" d="M372 40H496" marker-end="url(#dv)"/><text x="434" y="32" text-anchor="middle" class="sm mu" lang="sr">jezik PCL</text><text x="434" y="32" text-anchor="middle" class="sm mu" lang="en">PCL language</text><rect x="240" y="92" width="130" height="52" rx="6" class="fillcs" stroke="var(--copper)"/><text x="305" y="123" text-anchor="middle" class="cu" lang="sr">drajver B</text><text x="305" y="123" text-anchor="middle" class="cu" lang="en">driver B</text><rect x="500" y="92" width="130" height="52" rx="6" class="fillfs" stroke="var(--field)"/><text x="565" y="123" text-anchor="middle" class="sm" lang="sr">inkjet štampač</text><text x="565" y="123" text-anchor="middle" class="sm" lang="en">inkjet printer</text><path class="wc" d="M142 118L236 118" marker-end="url(#dv)"/><path class="wc" d="M372 118H496" marker-end="url(#dv)"/><text x="434" y="110" text-anchor="middle" class="sm mu" lang="sr">jezik ESC/P</text><text x="434" y="110" text-anchor="middle" class="sm mu" lang="en">ESC/P language</text><rect x="240" y="170" width="130" height="52" rx="6" class="fillcs" stroke="var(--copper)"/><text x="305" y="201" text-anchor="middle" class="cu" lang="sr">drajver C</text><text x="305" y="201" text-anchor="middle" class="cu" lang="en">driver C</text><rect x="500" y="170" width="130" height="52" rx="6" class="fillfs" stroke="var(--field)"/><text x="565" y="201" text-anchor="middle" class="sm" lang="sr">PDF datoteka</text><text x="565" y="201" text-anchor="middle" class="sm" lang="en">a PDF file</text><path class="wc" d="M142 118L236 196" marker-end="url(#dv)"/><path class="wc" d="M372 196H496" marker-end="url(#dv)"/><text x="434" y="188" text-anchor="middle" class="sm mu" lang="sr">opis strane</text><text x="434" y="188" text-anchor="middle" class="sm mu" lang="en">page description</text>
+</svg></div><figcaption><span lang="sr">Aplikacija i jezgro uvek kažu isto. Razlike između uređaja poznaje samo drajver.</span><span lang="en">The application and the kernel always say the same thing. Only the driver knows the differences between devices.</span></figcaption></figure>
+<div class="tbl-wrap"><table class="scale free os-t"><caption><span lang="sr">Poslovi drajvera</span><span lang="en">What a driver does</span></caption><thead><tr><th><span lang="sr">Posao</span><span lang="en">Job</span></th><th><span lang="sr">Primer sa grafičkom karticom</span><span lang="en">Example with a graphics card</span></th></tr></thead><tbody>
+<tr><td><span lang="sr">pokreće i podešava uređaj</span><span lang="en">starts and sets up the device</span></td><td><span lang="sr">uključuje karticu i postavlja rezoluciju</span><span lang="en">switches the card on and sets the resolution</span></td></tr>
+<tr><td><span lang="sr">prevodi naloge</span><span lang="en">translates orders</span></td><td><span lang="sr">„nacrtaj prozor” pretvara u komande za GPU</span><span lang="en">turns "draw a window" into GPU commands</span></td></tr>
+<tr><td><span lang="sr">obrađuje prekide</span><span lang="en">handles interrupts</span></td><td><span lang="sr">kartica javi da je slika gotova</span><span lang="en">the card reports that the picture is ready</span></td></tr>
+<tr><td><span lang="sr">prijavljuje greške</span><span lang="en">reports errors</span></td><td><span lang="sr">javi sistemu da je kartica prestala da odgovara</span><span lang="en">tells the system that the card has stopped responding</span></td></tr>
+<tr><td><span lang="sr">štedi energiju</span><span lang="en">saves energy</span></td><td><span lang="sr">usporava karticu kad nema posla</span><span lang="en">slows the card down when there is no work</span></td></tr>
+</tbody></table></div>
+<div class="rule-box blue"><p class="eyebrow"><span lang="sr">Zašto miš radi odmah</span><span lang="en">Why a mouse works at once</span></p><p lang="sr">Uređaji iste vrste se drže zajedničkog standarda, pa im je dovoljan <strong>opšti drajver</strong> koji već dolazi uz OS: za USB miševe, tastature i diskove. Poseban drajver treba za ono što nije standardno: grafičku karticu, dodatne tastere, štampač sa skenerom.</p>
+<p lang="en">Devices of the same kind follow a common standard, so a <strong>generic driver</strong> that already comes with the OS is enough: for USB mice, keyboards and drives. A special driver is needed for what is not standard: a graphics card, extra buttons, a printer with a scanner.</p></div>
+<p lang="sr">Većina drajvera radi <strong>u režimu jezgra</strong>, sa svim pravima. Zato loš drajver može da obori ceo sistem, i zato je važno odakle ga preuzimaš.</p>
+<p lang="en">Most drivers run <strong>in kernel mode</strong>, with full rights. That is why a bad driver can bring down the whole system, and why it matters where you get it from.</p>
+</div>
+  </div>
+</section>
+
+<section class="sec" id="prenos" data-toc>
+  <div class="sec-head">
+    <p class="eyebrow"><b><span lang="sr">Deo 3</span><span lang="en">Part 3</span></b> · <span lang="sr">ko čeka koga</span><span lang="en">who waits for whom</span></p>
+    <h2><span lang="sr">Kako podaci stižu od uređaja</span><span lang="en">How data arrives from a device</span></h2>
+  </div>
+  <div class="grid">
+<div class="intro">
+<p lang="sr">Uređaji su mnogo sporiji od procesora. Kako procesor da sazna da je podatak spreman?</p>
+<p lang="en">Devices are much slower than the processor. How does the processor find out that data is ready?</p>
+<ul class="plain" lang="sr"><li><strong>Prozivanje</strong> (polling): procesor stalno pita „je li gotovo?”. Jednostavno, ali ne stiže da radi ništa drugo.</li><li><strong>Prekid</strong> (interrupt): procesor radi svoj posao, a uređaj mu javi kad je podatak spreman. Drajver tada preuzme podatak.</li><li><strong>DMA</strong> (direktan pristup memoriji): poseban čip sam prebaci ceo blok u RAM, a prekid stiže samo jednom, na kraju.</li></ul>
+<ul class="plain" lang="en"><li><strong>Polling</strong>: the processor keeps asking "is it done?". Simple, but it gets nothing else done.</li><li><strong>Interrupt</strong>: the processor does its own work and the device tells it when the data is ready. The driver then picks it up.</li><li><strong>DMA</strong> (direct memory access): a special chip moves the whole block to RAM by itself, and an interrupt comes only once, at the end.</li></ul>
+</div>
+<figure class="lab" id="lab-ui">
+<div class="viewport" style="aspect-ratio:16/10"><canvas tabindex="0" aria-label="Prozivanje, prekid i DMA: čime je zauzet procesor / Polling, interrupts and DMA: what keeps the processor busy"></canvas></div>
+<div class="controls"><div class="btns"><span class="lbl"><span lang="sr">Način</span><span lang="en">Method</span></span><div class="seg" id="ui-mode" role="group"><button type="button" data-v="poll" aria-pressed="true"><span lang="sr">prozivanje</span><span lang="en">polling</span></button><button type="button" data-v="int" aria-pressed="false"><span lang="sr">prekid</span><span lang="en">interrupt</span></button><button type="button" data-v="dma" aria-pressed="false"><span lang="sr">DMA</span><span lang="en">DMA</span></button></div></div><div class="os-wide"><div class="ctl"><label for="ui-gap"><span lang="sr">Razmak između podataka</span><span lang="en">Gap between data items</span></label><output id="ui-gap-out" for="ui-gap"></output><input type="range" id="ui-gap" min="3" max="20" step="1" value="10"></div></div><div class="btns"><button type="button" class="btn" id="ui-run"><span lang="sr">Pusti ponovo</span><span lang="en">Play again</span></button></div></div>
+<div class="readout" aria-live="polite"><div class="calc" id="lab-ui-calc"></div><div class="result" id="lab-ui-result"></div><div class="calc" id="lab-ui-note"></div></div>
+<figcaption><span lang="sr">Uređaj šalje 12 podataka. Plavo je koristan rad procesora, narandžasto je posao oko uređaja. Smanji razmak (brži uređaj) i uporedi prekid i DMA.</span><span lang="en">The device sends 12 data items. Blue is useful processor work, orange is work for the device. Reduce the gap (a faster device) and compare interrupts and DMA.</span></figcaption>
+</figure>
+<div class="rest">
+<p lang="sr">Tastatura šalje malo podataka, pa joj je dovoljan prekid. Disk i mrežna kartica šalju mnogo, pa koriste DMA.</p>
+<p lang="en">A keyboard sends little data, so an interrupt is enough. A disk and a network card send a lot, so they use DMA.</p>
+<h3><span lang="sr">Bafer i red za štampu</span><span lang="en">The buffer and the print queue</span></h3>
+<p lang="sr"><strong>Bafer</strong> je deo memorije koji ublažava razliku u brzini: video se učitava unapred, pa slika ne zastajkuje. <strong>Red čekanja</strong> (spooling) rešava to što štampač može da radi samo jedan posao: dokumenti se prvo zapišu na disk, a štampač ih uzima redom. Zato možeš da nastaviš sa radom dok se štampa.</p>
+<p lang="en">A <strong>buffer</strong> is a piece of memory that smooths out the difference in speed: a video is loaded in advance, so the picture does not stutter. <strong>Spooling</strong> solves the problem that a printer can do only one job at a time: documents are first written to the disk, and the printer takes them in order. That is why you can go on working while it prints.</p>
+</div>
+  </div>
+</section>
+
+<div class="tema t2" id="tema-2"><b><span lang="sr">Tema 2</span><span lang="en">Topic 2</span></b><p><span lang="sr">Instaliranje i ažuriranje drajvera</span><span lang="en">Installing and updating drivers</span></p></div>
+
+<section class="sec" id="izvori" data-toc>
+  <div class="sec-head">
+    <p class="eyebrow"><b><span lang="sr">Deo 4</span><span lang="en">Part 4</span></b> · <span lang="sr">koji i odakle</span><span lang="en">which one and from where</span></p>
+    <h2><span lang="sr">Kako se nalazi pravi drajver</span><span lang="en">Finding the right driver</span></h2>
+  </div>
+  <div class="grid nolab">
+<div class="intro">
+<p lang="sr">Kad priključiš uređaj, sistem ga pita ko je. Uređaj odgovori svojom <strong>oznakom</strong> (hardware ID), a OS po njoj traži drajver. To je <strong>Plug and Play</strong>.</p>
+<p lang="en">When you plug in a device, the system asks who it is. The device answers with its <strong>hardware ID</strong>, and the OS uses it to look for a driver. This is <strong>Plug and Play</strong>.</p>
+<p lang="sr">Primer oznake: <code>PCI\VEN_10DE&amp;DEV_2684</code>. VEN je proizvođač (10DE je NVIDIA), a DEV model. Po ova dva broja može da se nađe drajver i za „nepoznat uređaj”.</p>
+<p lang="en">An example ID: <code>PCI\VEN_10DE&amp;DEV_2684</code>. VEN is the maker (10DE is NVIDIA) and DEV is the model. With these two numbers you can find a driver even for an "unknown device".</p>
+<div class="tbl-wrap"><table class="scale free os-t"><caption><span lang="sr">Odakle se uzima drajver</span><span lang="en">Where to get a driver</span></caption><thead><tr><th><span lang="sr">Izvor</span><span lang="en">Source</span></th><th><span lang="sr">Kada</span><span lang="en">When</span></th><th><span lang="sr">Napomena</span><span lang="en">Note</span></th></tr></thead><tbody>
+<tr><td><span lang="sr">uz operativni sistem</span><span lang="en">with the operating system</span></td><td><span lang="sr">miš, tastatura, USB disk</span><span lang="en">mouse, keyboard, USB drive</span></td><td><span lang="sr">ne radiš ništa</span><span lang="en">you do nothing</span></td></tr>
+<tr><td>Windows Update</td><td><span lang="sr">većina uređaja</span><span lang="en">most devices</span></td><td><span lang="sr">provereno, ali nije uvek najnovije</span><span lang="en">tested, but not always the newest</span></td></tr>
+<tr><td><span lang="sr">sajt proizvođača</span><span lang="en">the maker's site</span></td><td><span lang="sr">grafička kartica, laptop, štampač</span><span lang="en">graphics card, laptop, printer</span></td><td><span lang="sr">najnovije i sa svim funkcijama</span><span lang="en">the newest, with all functions</span></td></tr>
+<tr><td><span lang="sr">„driver updater” programi i nepoznati sajtovi</span><span lang="en">"driver updater" programs and unknown sites</span></td><td><span lang="sr">nikad</span><span lang="en">never</span></td><td><span lang="sr">čest izvor virusa i pogrešnih drajvera</span><span lang="en">a common source of viruses and wrong drivers</span></td></tr>
+</tbody></table></div>
+<div class="rule-box violet"><p class="eyebrow"><span lang="sr">Potpisan drajver</span><span lang="en">A signed driver</span></p><p lang="sr">Drajver nosi <strong>digitalni potpis</strong> koji dokazuje ko ga je napravio i da niko nije menjao datoteku. 64-bitni Windows odbija da učita drajver jezgra bez ispravnog potpisa.</p>
+<p lang="en">A driver carries a <strong>digital signature</strong> that proves who made it and that nobody has changed the file. 64-bit Windows refuses to load a kernel driver without a valid signature.</p></div>
+</div>
+  </div>
+</section>
+
+<section class="sec" id="instalacija" data-toc>
+  <div class="sec-head">
+    <p class="eyebrow"><b><span lang="sr">Deo 5</span><span lang="en">Part 5</span></b> · <span lang="sr">korak po korak</span><span lang="en">step by step</span></p>
+    <h2><span lang="sr">Instaliranje drajvera</span><span lang="en">Installing a driver</span></h2>
+  </div>
+  <div class="grid">
+<div class="intro">
+<p lang="sr">Najčešće je dovoljno da priključiš uređaj i sačekaš. Kad to nije dovoljno, u Windowsu:</p>
+<p lang="en">Usually it is enough to plug the device in and wait. When it is not, in Windows:</p>
+<ol class="steps-inline" lang="sr"><li><div>Saznaj tačan <strong>model</strong> uređaja i verziju sistema (Windows 11, 64-bitni).</div></li><li><div>Preuzmi drajver sa sajta proizvođača i napravi <strong>tačku vraćanja</strong>.</div></li><li><div>Pokreni instalaciju (<code>setup.exe</code>). Ako drajver dolazi samo kao fascikla sa <code>.inf</code> datotekom, u <strong>Upravljaču uređajima</strong> (Device Manager) izaberi Update driver → Browse my computer for drivers.</div></li><li><div>Ponovo pokreni računar ako se to traži.</div></li><li><div><strong>Proveri</strong>: u Upravljaču uređajima nema žutog trougla, a uređaj radi.</div></li></ol>
+<ol class="steps-inline" lang="en"><li><div>Find out the exact <strong>model</strong> of the device and the version of the system (Windows 11, 64-bit).</div></li><li><div>Download the driver from the maker's site and create a <strong>restore point</strong>.</div></li><li><div>Run the installer (<code>setup.exe</code>). If the driver comes only as a folder with an <code>.inf</code> file, in <strong>Device Manager</strong> choose Update driver → Browse my computer for drivers.</div></li><li><div>Restart the computer if asked.</div></li><li><div><strong>Check</strong>: there is no yellow triangle in Device Manager and the device works.</div></li></ol>
+</div>
+<figure class="lab" id="lab-inst">
+<div class="controls"><div class="btns"><span class="lbl"><span lang="sr">Zadatak</span><span lang="en">Task</span></span><div class="seg" id="in-task" role="group"><button type="button" data-v="gpu" aria-pressed="true"><span lang="sr">novi drajver za grafičku</span><span lang="en">a new graphics driver</span></button><button type="button" data-v="prn" aria-pressed="false"><span lang="sr">nov USB štampač</span><span lang="en">a new USB printer</span></button></div></div></div>
+<div class="os-panel os-order"><ol id="in-done"></ol><div id="in-pool"></div></div>
+<div class="controls"><div class="btns"><button type="button" class="btn" id="in-reset"><span lang="sr">Ispočetka</span><span lang="en">Start over</span></button></div></div>
+<div class="readout" aria-live="polite"><div class="calc" id="lab-inst-calc"></div><div class="result" id="lab-inst-result"></div><div class="calc" id="lab-inst-note"></div></div>
+<figcaption><span lang="sr">Klikći korake redom kojim bi ih stvarno uradio. Pogrešan izbor ti kaže šta još nedostaje.</span><span lang="en">Click the steps in the order you would really do them. A wrong choice tells you what is still missing.</span></figcaption>
+</figure>
+  </div>
+</section>
+
+<section class="sec" id="azuriranje" data-toc>
+  <div class="sec-head">
+    <p class="eyebrow"><b><span lang="sr">Deo 6</span><span lang="en">Part 6</span></b> · <span lang="sr">kad i kako</span><span lang="en">when and how</span></p>
+    <h2><span lang="sr">Ažuriranje drajvera</span><span lang="en">Updating a driver</span></h2>
+  </div>
+  <div class="grid nolab">
+<div class="intro">
+<p lang="sr">Novija verzija ispravlja greške, zatvara bezbednosne rupe ili donosi podršku za nove programe. Ali ako sve radi, nema žurbe.</p>
+<p lang="en">A newer version fixes errors, closes security holes or adds support for new programs. But if everything works, there is no hurry.</p>
+<div class="tbl-wrap"><table class="scale free os-t"><caption><span lang="sr">Ažurirati ili ne?</span><span lang="en">Update or not?</span></caption><thead><tr><th><span lang="sr">Situacija</span><span lang="en">Situation</span></th><th><span lang="sr">Šta uraditi</span><span lang="en">What to do</span></th></tr></thead><tbody>
+<tr><td><span lang="sr">uređaj ne radi kako treba</span><span lang="en">the device does not work properly</span></td><td><span lang="sr">ažuriraj</span><span lang="en">update</span></td></tr>
+<tr><td><span lang="sr">proizvođač je objavio bezbednosnu ispravku</span><span lang="en">the maker has published a security fix</span></td><td><span lang="sr">ažuriraj</span><span lang="en">update</span></td></tr>
+<tr><td><span lang="sr">nova igra traži noviji drajver grafičke</span><span lang="en">a new game needs a newer graphics driver</span></td><td><span lang="sr">ažuriraj</span><span lang="en">update</span></td></tr>
+<tr><td><span lang="sr">sve radi, a sutra braniš rad na tom računaru</span><span lang="en">everything works, and tomorrow you present your project on that computer</span></td><td><span lang="sr">sačekaj</span><span lang="en">wait</span></td></tr>
+</tbody></table></div>
+<div class="tbl-wrap"><table class="scale free os-t"><caption><span lang="sr">Tri puta do nove verzije</span><span lang="en">Three ways to a new version</span></caption><thead><tr><th><span lang="sr">Način</span><span lang="en">Way</span></th><th><span lang="sr">Koraci</span><span lang="en">Steps</span></th></tr></thead><tbody>
+<tr><td>Windows Update</td><td><span lang="sr">Podešavanja → Windows Update → Napredne opcije → Opciona ažuriranja → Ažuriranja drajvera</span><span lang="en">Settings → Windows Update → Advanced options → Optional updates → Driver updates</span></td></tr>
+<tr><td><span lang="sr">Upravljač uređajima</span><span lang="en">Device Manager</span></td><td><span lang="sr">desni klik na Start → Device Manager → desni klik na uređaj → Update driver</span><span lang="en">right-click Start → Device Manager → right-click the device → Update driver</span></td></tr>
+<tr><td><span lang="sr">program proizvođača</span><span lang="en">the maker's program</span></td><td><span lang="sr">npr. NVIDIA App, AMD Software, Intel Driver &amp; Support Assistant</span><span lang="en">e.g. NVIDIA App, AMD Software, Intel Driver &amp; Support Assistant</span></td></tr>
+</tbody></table></div>
+<h3><span lang="sr">A u Linuxu?</span><span lang="en">And in Linux?</span></h3>
+<p lang="sr">Većina drajvera je već u jezgru kao <strong>modul</strong> i ažurira se zajedno sa sistemom. Posebno se obično dodaje samo drajver za grafičku karticu.</p>
+<p lang="en">Most drivers are already in the kernel as <strong>modules</strong> and are updated together with the system. Usually only the graphics driver is added separately.</p>
+<pre lang="sr" class="os-code">lspci -k                         uređaji i drajver koji koriste
+lsmod                            učitani moduli jezgra
+sudo apt update &amp;&amp; sudo apt upgrade   ažuriranje sistema i drajvera
+sudo ubuntu-drivers install      preporučeni drajver grafičke (Ubuntu)</pre>
+<pre lang="en" class="os-code">lspci -k                         devices and the driver they use
+lsmod                            loaded kernel modules
+sudo apt update &amp;&amp; sudo apt upgrade   update the system and drivers
+sudo ubuntu-drivers install      recommended graphics driver (Ubuntu)</pre>
+</div>
+  </div>
+</section>
+
+<section class="sec" id="primeri" data-toc>
+  <div class="sec-head">
+    <p class="eyebrow"><b><span lang="sr">Deo 7</span><span lang="en">Part 7</span></b> · <span lang="sr">vežbaj</span><span lang="en">practice</span></p>
+    <h2><span lang="sr">Rešeni primeri</span><span lang="en">Worked examples</span></h2>
+  </div>
+  <div class="grid nolab">
+<div class="rest">
+<div class="ex"><h4><span lang="sr">Primer 1 · nepoznat uređaj</span><span lang="en">Example 1 · an unknown device</span></h4><p class="given" lang="sr">Dato: posle instalacije Windowsa u Upravljaču uređajima stoji „Unknown device”. Kako nalaziš drajver?</p>
+<p class="given" lang="en">Given: after installing Windows, Device Manager shows "Unknown device". How do you find the driver?</p><ol lang="sr"><li>Desni klik → Properties → kartica Details → Hardware Ids.</li><li>Pročitaj VEN i DEV, npr. VEN_8086 (Intel).</li><li>Potraži te oznake, pa preuzmi drajver sa sajta tog proizvođača ili proizvođača laptopa.</li></ol>
+<ol lang="en"><li>Right-click → Properties → the Details tab → Hardware Ids.</li><li>Read VEN and DEV, e.g. VEN_8086 (Intel).</li><li>Search for those codes, then download the driver from that maker's site or the laptop maker's site.</li></ol><p class="answer"><span lang="sr">oznaka uređaja → proizvođač i model → drajver</span><span lang="en">hardware ID → maker and model → driver</span></p></div><div class="ex"><h4><span lang="sr">Primer 2 · prekid ili DMA</span><span lang="en">Example 2 · interrupt or DMA</span></h4><p class="given" lang="sr">Dato: svaki prekid košta procesor 2 μs. Mrežna kartica prima 100 000 paketa u sekundi. Koliko vremena odlazi na prekide ako svaki paket javi posebno?</p>
+<p class="given" lang="en">Given: every interrupt costs the processor 2 μs. A network card receives 100,000 packets per second. How much time goes to interrupts if every packet reports separately?</p><ol lang="sr"><li>\(100\,000 \cdot 2\ \mu s = 200\,000\ \mu s = 0{,}2\) s u svakoj sekundi.</li><li>Petina procesora ode samo na javljanje.</li><li>Sa DMA i jednim prekidom na 50 paketa: 2000 prekida, to jest 0,004 s.</li></ol>
+<ol lang="en"><li>\(100\,000 \cdot 2\ \mu s = 200\,000\ \mu s = 0.2\) s in every second.</li><li>A fifth of the processor goes on the reports alone.</li><li>With DMA and one interrupt per 50 packets: 2000 interrupts, that is 0.004 s.</li></ol><p class="answer"><span lang="sr">20 % bez DMA, 0,4 % sa DMA i grupisanjem</span><span lang="en">20 % without DMA, 0.4 % with DMA and grouping</span></p></div><div class="ex"><h4><span lang="sr">Primer 3 · laptop bez zvuka</span><span lang="en">Example 3 · a laptop without sound</span></h4><p class="given" lang="sr">Dato: na laptopu je instaliran čist Windows i nema zvuka. Koji izvor drajvera biraš?</p>
+<p class="given" lang="en">Given: a clean Windows was installed on a laptop and there is no sound. Which source of drivers do you choose?</p><ol lang="sr"><li>Prvo Windows Update, uključujući opciona ažuriranja.</li><li>Ako ne pomogne, sajt proizvođača <em>laptopa</em>, stranica za tačan model.</li><li>Preuzmi drajver za zvuk, instaliraj ga i ponovo pokreni računar.</li></ol>
+<ol lang="en"><li>First Windows Update, including the optional updates.</li><li>If that does not help, the site of the <em>laptop</em> maker, the page for the exact model.</li><li>Download the sound driver, install it and restart.</li></ol><p class="answer"><span lang="sr">Windows Update, pa sajt proizvođača laptopa</span><span lang="en">Windows Update, then the laptop maker's site</span></p></div>
+</div>
+  </div>
+</section>
+
+<section class="sec" id="greske" data-toc>
+  <div class="sec-head">
+    <p class="eyebrow"><b><span lang="sr">Deo 8</span><span lang="en">Part 8</span></b> · <span lang="sr">pazi</span><span lang="en">watch out</span></p>
+    <h2><span lang="sr">Česte greške</span><span lang="en">Common mistakes</span></h2>
+  </div>
+  <div class="grid nolab">
+<div class="rest">
+<ul class="pitfalls" lang="sr"><li><div><b>Preuzimanje drajvera sa bilo kog sajta.</b> Prvi rezultat pretrage je često reklama. Idi pravo na sajt proizvođača.</div></li><li><div><b>Drajver za pogrešan model ili sistem.</b> Drajver za Windows 7 ili za sličan model može da se instalira, a da uređaj ne radi.</div></li><li><div><b>„Drajver je isto što i uređaj.”</b> Uređaj je hardver, a drajver softver. Ispravan uređaj bez drajvera ne radi, i obrnuto.</div></li><li><div><b>Ažuriranje svega odjednom.</b> Ako posle toga nešto ne radi, ne znaš koji drajver je kriv.</div></li><li><div><b>Gašenje računara usred instalacije.</b> Može da ostavi uređaj bez ispravnog drajvera.</div></li></ul>
+<ul class="pitfalls" lang="en"><li><div><b>Downloading a driver from any site.</b> The first search result is often an advert. Go straight to the maker's site.</div></li><li><div><b>A driver for the wrong model or system.</b> A driver for Windows 7 or for a similar model may install while the device still does not work.</div></li><li><div><b>"A driver is the same as a device."</b> A device is hardware, a driver is software. A good device does not work without a driver, and the other way round.</div></li><li><div><b>Updating everything at once.</b> If something stops working afterwards, you do not know which driver is to blame.</div></li><li><div><b>Switching off in the middle of an installation.</b> It can leave the device without a working driver.</div></li></ul>
+</div>
+  </div>
+</section>
+
+<section class="sec" id="sazetak" data-toc>
+  <div class="sec-head">
+    <p class="eyebrow"><b><span lang="sr">Deo 9</span><span lang="en">Part 9</span></b> · <span lang="sr">ukratko</span><span lang="en">in short</span></p>
+    <h2><span lang="sr">Sažetak</span><span lang="en">Summary</span></h2>
+  </div>
+  <div class="grid nolab">
+<div class="rest">
+<div class="summary"><ul lang="sr"><li>OS uređaje deli na blok, znakovne i mrežne, a sa njima komunicira preko kontrolera.</li><li>Drajver prevodi opšte naloge jezgra u komande određenog uređaja i najčešće radi u režimu jezgra.</li><li>Prozivanje troši procesor, prekid ga oslobađa, a DMA prenosi čitav blok bez njega.</li><li>Drajver se bira po oznaci uređaja, a uzima se iz OS-a, Windows Update-a ili sa sajta proizvođača.</li><li>Instalacija: model, preuzimanje, tačka vraćanja, instaliranje, ponovno pokretanje, provera.</li><li>Ažuriraj kad postoji razlog, jedan po jedan drajver.</li></ul>
+<ul lang="en"><li>The OS divides devices into block, character and network devices and talks to them through controllers.</li><li>A driver translates the kernel's general orders into commands for a particular device and mostly runs in kernel mode.</li><li>Polling wastes the processor, interrupts free it, and DMA moves a whole block without it.</li><li>A driver is chosen by the hardware ID and taken from the OS, Windows Update or the maker's site.</li><li>Installation: model, download, restore point, install, restart, check.</li><li>Update when there is a reason, one driver at a time.</li></ul></div>
+</div>
+  </div>
+</section>
+
+<section id="test" data-test="OS06" data-toc data-toc-sr="Test" data-toc-en="Test"></section>
+<nav class="pager" data-slot="pager"></nav>
+</main>
+<div id="site-footer"></div>
+<script src="../config.js"></script>
+<script src="../assets/js/lessons.js"></script>
+<script src="../assets/vendor/katex/katex.min.js"></script>
+<script src="../assets/vendor/katex/auto-render.min.js"></script>
+<script src="../assets/js/core.js"></script>
+<script src="../assets/js/lab2d.js"></script>
+<script src="../assets/js/lessons/os-labs.js"></script>
+</body>
+</html>

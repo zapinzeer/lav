@@ -1,0 +1,230 @@
+<!doctype html>
+<html lang="sr-Latn">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<meta name="description" content="Kako se prepoznaje neispravan drajver: simptomi, Upravljač uređajima i kodovi grešaka, Pregledač događaja, bezbedni režim, vraćanje drajvera; i uloga BIOS-a: POST, pokretanje računara, BIOS i UEFI.">
+<title>Instalacija, ažuriranje i detekcija neispravnog rada drajvera · lav</title>
+<script>try{var h=JSON.parse(localStorage.getItem("lav-hs"));if(h&&h.secure&&h.until>Date.now())document.documentElement.className+=" lav-locked"}catch(e){}</script>
+<script src="../assets/js/fingerprint-lock.js" data-lock></script>
+<link rel="icon" href="../assets/img/favicon.svg" type="image/svg+xml">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Archivo:wdth,wght@62..125,400..900&family=Atkinson+Hyperlegible+Next:ital,wght@0,400;0,700;1,400&family=IBM+Plex+Mono:wght@400;500;600&family=STIX+Two+Text:ital,wght@1,500;1,600&display=swap">
+<link rel="stylesheet" href="../assets/vendor/katex/katex.min.css">
+<link rel="stylesheet" href="../assets/css/lav.css">
+</head>
+<body data-nav="library">
+<div id="site-header"></div>
+
+<div class="wrap" id="lesson-top" data-slug="instalacija-i-neispravnosti-drajvera">
+  <aside class="goals">
+    <p class="eyebrow"><span lang="sr">Posle ove lekcije umeš da</span><span lang="en">After this lesson you can</span></p>
+    <ul lang="sr"><li><b>Tema 1.</b> detektuješ neispravnosti rada drajvera;</li><li><b>Tema 2.</b> objasniš ulogu BIOS-a.</li></ul>
+<ul lang="en"><li><b>Topic 1.</b> detect faults in the work of drivers;</li><li><b>Topic 2.</b> explain the role of the BIOS.</li></ul>
+  </aside>
+</div>
+<nav class="lp-toc" data-slot="toc"></nav>
+
+<main class="wrap">
+
+<div class="tema" id="tema-1"><b><span lang="sr">Tema 1</span><span lang="en">Topic 1</span></b><p><span lang="sr">Detekcija neispravnog rada drajvera</span><span lang="en">Detecting a faulty driver</span></p></div>
+
+<section class="sec" id="uzroci" data-toc>
+  <div class="sec-head">
+    <p class="eyebrow"><b><span lang="sr">Deo 1</span><span lang="en">Part 1</span></b> · <span lang="sr">šta može da krene po zlu</span><span lang="en">what can go wrong</span></p>
+    <h2><span lang="sr">Od instalacije do kvara</span><span lang="en">From installation to a fault</span></h2>
+  </div>
+  <div class="grid nolab">
+<div class="intro">
+<p lang="sr">U prošloj lekciji si instalirao i ažurirao drajver. Većina kvarova nastaje baš tada, pa je prvo pitanje uvek: <strong>šta se poslednje promenilo?</strong></p>
+<p lang="en">In the last lesson you installed and updated a driver. Most faults start right then, so the first question is always: <strong>what changed last?</strong></p>
+<div class="tbl-wrap"><table class="scale free os-t"><caption><span lang="sr">Najčešći uzroci</span><span lang="en">The most common causes</span></caption><thead><tr><th><span lang="sr">Kada</span><span lang="en">When</span></th><th><span lang="sr">Uzrok</span><span lang="en">Cause</span></th><th><span lang="sr">Posledica</span><span lang="en">Result</span></th></tr></thead><tbody>
+<tr><td><span lang="sr">instalacija</span><span lang="en">installation</span></td><td><span lang="sr">drajver za drugi model ili drugu verziju sistema</span><span lang="en">a driver for another model or another version of the system</span></td><td><span lang="sr">uređaj ne kreće</span><span lang="en">the device does not start</span></td></tr>
+<tr><td><span lang="sr">instalacija</span><span lang="en">installation</span></td><td><span lang="sr">prekinuta je na pola</span><span lang="en">it was interrupted halfway</span></td><td><span lang="sr">datoteke drajvera su oštećene</span><span lang="en">the driver files are damaged</span></td></tr>
+<tr><td><span lang="sr">ažuriranje</span><span lang="en">update</span></td><td><span lang="sr">nova verzija ima grešku</span><span lang="en">the new version has a bug</span></td><td><span lang="sr">uređaj je radio juče, a danas ne</span><span lang="en">the device worked yesterday but not today</span></td></tr>
+<tr><td><span lang="sr">ažuriranje sistema</span><span lang="en">system update</span></td><td><span lang="sr">stari drajver ne odgovara novom sistemu</span><span lang="en">the old driver does not suit the new system</span></td><td><span lang="sr">nestaju neke funkcije</span><span lang="en">some functions disappear</span></td></tr>
+<tr><td><span lang="sr">u radu</span><span lang="en">in use</span></td><td><span lang="sr">dva programa ili drajvera se sukobljavaju</span><span lang="en">two programs or drivers conflict</span></td><td><span lang="sr">povremena rušenja</span><span lang="en">occasional crashes</span></td></tr>
+</tbody></table></div>
+<h3><span lang="sr">Kako se to vidi</span><span lang="en">How it shows</span></h3>
+<ul class="plain" lang="sr"><li>uređaj ne radi, ili radi samo osnovno: ekran ima nisku rezoluciju, touchpad nema skrolovanje;</li><li>uređaj nestaje i vraća se, zvuk pucketa, slika treperi;</li><li>sistem se ruši sa kodom greške (<i>stop code</i>), npr. <code>DRIVER_IRQL_NOT_LESS_OR_EQUAL</code>. Taj ekran je dugo bio plav, a od Windowsa 11 24H2 je <strong>crn</strong>. Ako piše ime datoteke koja se završava na <code>.sys</code>, to je krivac ili bar trag.</li></ul>
+<ul class="plain" lang="en"><li>the device does not work, or only the basics do: the screen has a low resolution, the touchpad does not scroll;</li><li>the device disappears and comes back, the sound crackles, the picture flickers;</li><li>the system crashes with a <i>stop code</i>, e.g. <code>DRIVER_IRQL_NOT_LESS_OR_EQUAL</code>. That screen was blue for a long time, and since Windows 11 24H2 it is <strong>black</strong>. If it shows a file name ending in <code>.sys</code>, that is the culprit or at least a clue.</li></ul>
+</div>
+  </div>
+</section>
+
+<section class="sec" id="upravljac" data-toc>
+  <div class="sec-head">
+    <p class="eyebrow"><b><span lang="sr">Deo 2</span><span lang="en">Part 2</span></b> · <span lang="sr">prvo mesto za pregled</span><span lang="en">the first place to look</span></p>
+    <h2><span lang="sr">Upravljač uređajima</span><span lang="en">Device Manager</span></h2>
+  </div>
+  <div class="grid">
+<div class="intro">
+<p lang="sr">Otvara se desnim klikom na Start → <strong>Device Manager</strong>. Ikonica pored uređaja odmah govori u čemu je stvar:</p>
+<p lang="en">Open it by right-clicking Start → <strong>Device Manager</strong>. The icon next to a device tells you at once what is going on:</p>
+<ul class="plain" lang="sr"><li><strong>žuti trougao</strong>: uređaj ima problem;</li><li><strong>strelica nadole</strong>: uređaj je isključen;</li><li><strong>Unknown device</strong>: nema drajvera.</li></ul>
+<ul class="plain" lang="en"><li><strong>a yellow triangle</strong>: the device has a problem;</li><li><strong>a down arrow</strong>: the device is disabled;</li><li><strong>Unknown device</strong>: there is no driver.</li></ul>
+<p lang="sr">Dvoklik na uređaj otvara prozor u kome, u polju <strong>Device status</strong>, piše <strong>kod greške</strong>.</p>
+<p lang="en">Double-clicking the device opens a window where the <strong>Device status</strong> field shows the <strong>error code</strong>.</p>
+</div>
+<figure class="lab" id="lab-upravljac">
+<div class="os-panel os-dm"><div class="os-dm-list" id="dm-list"></div><div class="os-dm-prop" id="dm-prop"></div></div>
+<div class="controls"><div class="btns"><button type="button" class="btn" id="dm-reset"><span lang="sr">Ispočetka</span><span lang="en">Start over</span></button></div></div>
+<div class="readout" aria-live="polite"><div class="calc" id="lab-upravljac-calc"></div><div class="result" id="lab-upravljac-result"></div><div class="calc" id="lab-upravljac-note"></div></div>
+<figcaption><span lang="sr">Šest uređaja, šest problema. Izaberi uređaj, pročitaj status i odaberi popravku. Računa se samo prvi pokušaj.</span><span lang="en">Six devices, six problems. Pick a device, read its status and choose a fix. Only the first try counts.</span></figcaption>
+</figure>
+<div class="rest">
+<div class="tbl-wrap"><table class="scale free os-t"><caption><span lang="sr">Kodovi koje ćeš najčešće sresti</span><span lang="en">The codes you will meet most often</span></caption><thead><tr><th><span lang="sr">Kod</span><span lang="en">Code</span></th><th><span lang="sr">Značenje</span><span lang="en">Meaning</span></th><th><span lang="sr">Prvi korak</span><span lang="en">First step</span></th></tr></thead><tbody>
+<tr><td>10</td><td><span lang="sr">uređaj ne može da se pokrene</span><span lang="en">the device cannot start</span></td><td><span lang="sr">ažuriraj ili vrati drajver</span><span lang="en">update or roll back the driver</span></td></tr>
+<tr><td>22</td><td><span lang="sr">uređaj je isključen</span><span lang="en">the device is disabled</span></td><td><span lang="sr">uključi ga (Enable device)</span><span lang="en">enable it (Enable device)</span></td></tr>
+<tr><td>28</td><td><span lang="sr">drajver nije instaliran</span><span lang="en">the driver is not installed</span></td><td><span lang="sr">instaliraj drajver</span><span lang="en">install the driver</span></td></tr>
+<tr><td>31</td><td><span lang="sr">Windows ne može da učita drajver</span><span lang="en">Windows cannot load the driver</span></td><td><span lang="sr">ažuriraj drajver</span><span lang="en">update the driver</span></td></tr>
+<tr><td>39</td><td><span lang="sr">drajver je oštećen ili nedostaje</span><span lang="en">the driver is corrupted or missing</span></td><td><span lang="sr">deinstaliraj i ponovo instaliraj</span><span lang="en">uninstall and install again</span></td></tr>
+<tr><td>43</td><td><span lang="sr">uređaj je prijavio problem i zaustavljen je</span><span lang="en">the device reported a problem and was stopped</span></td><td><span lang="sr">ponovo instaliraj; ako se vrati, sumnjaj na hardver</span><span lang="en">reinstall; if it returns, suspect the hardware</span></td></tr>
+<tr><td>45</td><td><span lang="sr">uređaj nije priključen</span><span lang="en">the device is not connected</span></td><td><span lang="sr">priključi ga</span><span lang="en">connect it</span></td></tr>
+<tr><td>52</td><td><span lang="sr">potpis drajvera nije ispravan</span><span lang="en">the driver signature is not valid</span></td><td><span lang="sr">preuzmi potpisan drajver</span><span lang="en">download a signed driver</span></td></tr>
+</tbody></table></div>
+</div>
+  </div>
+</section>
+
+<section class="sec" id="alati" data-toc>
+  <div class="sec-head">
+    <p class="eyebrow"><b><span lang="sr">Deo 3</span><span lang="en">Part 3</span></b> · <span lang="sr">kad ikonica nije dovoljna</span><span lang="en">when the icon is not enough</span></p>
+    <h2><span lang="sr">Drugi alati i popravka</span><span lang="en">Other tools and the fix</span></h2>
+  </div>
+  <div class="grid nolab">
+<div class="intro">
+<div class="tbl-wrap"><table class="scale free os-t"><caption><span lang="sr">Alati za otkrivanje</span><span lang="en">Tools for finding faults</span></caption><thead><tr><th><span lang="sr">Alat</span><span lang="en">Tool</span></th><th><span lang="sr">Kako se otvara</span><span lang="en">How to open it</span></th><th><span lang="sr">Šta otkriva</span><span lang="en">What it reveals</span></th></tr></thead><tbody>
+<tr><td><span lang="sr">Pregledač događaja</span><span lang="en">Event Viewer</span></td><td><code>eventvwr</code></td><td><span lang="sr">zapis grešaka sa tačnim vremenom</span><span lang="en">an error log with exact times</span></td></tr>
+<tr><td><span lang="sr">Praćenje pouzdanosti</span><span lang="en">Reliability Monitor</span></td><td><code>perfmon /rel</code></td><td><span lang="sr">na kom datumu su počeli problemi i šta je tada instalirano</span><span lang="en">the date the problems began and what was installed then</span></td></tr>
+<tr><td><span lang="sr">bezbedni režim</span><span lang="en">Safe Mode</span></td><td><span lang="sr">Podešavanja → Sistem → Oporavak → Napredno pokretanje</span><span lang="en">Settings → System → Recovery → Advanced startup</span></td><td><span lang="sr">ako tu sve radi, kriv je neki dodatni drajver</span><span lang="en">if everything works there, some additional driver is to blame</span></td></tr>
+<tr><td><span lang="sr">spisak uređaja sa problemom</span><span lang="en">a list of devices with problems</span></td><td><code>pnputil /enum-devices /problem</code></td><td><span lang="sr">sve neispravne uređaje odjednom</span><span lang="en">all faulty devices at once</span></td></tr>
+<tr><td>Linux</td><td><code>dmesg</code>, <code>journalctl -k</code></td><td><span lang="sr">poruke jezgra i drajvera</span><span lang="en">messages from the kernel and drivers</span></td></tr>
+</tbody></table></div>
+<figure class="fig" style="max-width:760px"><div class="os-scroll"><svg class="dg" viewBox="0 0 640 240" role="img" aria-label="Redosled popravljanja neispravnog drajvera / The order of fixing a faulty driver">
+<defs><marker id="fx" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="7" markerHeight="7" orient="auto"><path d="M0 0L10 5L0 10z" fill="var(--muted)"/></marker></defs>
+<rect x="10" y="14" width="188" height="44" rx="6" class="fills" stroke="var(--ink)"/><text x="104" y="41" text-anchor="middle" class="sm" lang="sr">ponovo pokreni</text><text x="104" y="41" text-anchor="middle" class="sm" lang="en">restart</text><rect x="226" y="14" width="188" height="44" rx="6" class="fillfs" stroke="var(--field)"/><text x="320" y="41" text-anchor="middle" class="sm" lang="sr">nedavno ažuriran?</text><text x="320" y="41" text-anchor="middle" class="sm" lang="en">updated recently?</text><rect x="442" y="14" width="188" height="44" rx="6" class="fillgs" stroke="var(--good)"/><text x="536" y="41" text-anchor="middle" class="sm" lang="sr">vrati prethodni</text><text x="536" y="41" text-anchor="middle" class="sm" lang="en">roll back</text><rect x="226" y="100" width="188" height="44" rx="6" class="fillfs" stroke="var(--field)"/><text x="320" y="119" text-anchor="middle" class="sm" lang="sr">deinstaliraj, pa</text><text x="320" y="119" text-anchor="middle" class="sm" lang="en">uninstall, then</text><text x="320" y="134" text-anchor="middle" class="sm" lang="sr">ponovo instaliraj</text><text x="320" y="134" text-anchor="middle" class="sm" lang="en">install again</text><rect x="442" y="100" width="188" height="44" rx="6" class="fillfs" stroke="var(--field)"/><text x="536" y="127" text-anchor="middle" class="sm" lang="sr">drajver proizvođača</text><text x="536" y="127" text-anchor="middle" class="sm" lang="en">the maker's driver</text><rect x="442" y="186" width="188" height="44" rx="6" class="fillcs" stroke="var(--copper)"/><text x="536" y="213" text-anchor="middle" class="sm" lang="sr">sumnjaj na hardver</text><text x="536" y="213" text-anchor="middle" class="sm" lang="en">suspect the hardware</text>
+<line class="thin" x1="198" y1="36" x2="223" y2="36" marker-end="url(#fx)"/><line class="thin" x1="414" y1="36" x2="439" y2="36" marker-end="url(#fx)"/><text x="427" y="28" text-anchor="middle" class="sm go" lang="sr">da</text><text x="427" y="28" text-anchor="middle" class="sm go" lang="en">yes</text>
+<line class="thin" x1="320" y1="58" x2="320" y2="97" marker-end="url(#fx)"/><text x="338" y="82" text-anchor="middle" class="sm rd" lang="sr">ne</text><text x="338" y="82" text-anchor="middle" class="sm rd" lang="en">no</text>
+<line class="thin" x1="414" y1="122" x2="439" y2="122" marker-end="url(#fx)"/><line class="thin" x1="536" y1="144" x2="536" y2="183" marker-end="url(#fx)"/><text x="548" y="168" text-anchor="start" class="sm rd" lang="sr">i dalje ne radi</text><text x="548" y="168" text-anchor="start" class="sm rd" lang="en">still not working</text>
+</svg></div><figcaption><span lang="sr">Kreni od najlakšeg koraka i posle svakog proveri da li uređaj radi.</span><span lang="en">Start with the easiest step and check whether the device works after each one.</span></figcaption></figure>
+<p lang="sr"><strong>Vraćanje drajvera</strong>: Device Manager → uređaj → Properties → Driver → <strong>Roll Back Driver</strong>. Dugme je sivo ako prethodna verzija ne postoji. Ako se Windows uopšte ne pokreće, isto može iz bezbednog režima ili pomoću tačke vraćanja.</p>
+<p lang="en"><strong>Rolling back a driver</strong>: Device Manager → the device → Properties → Driver → <strong>Roll Back Driver</strong>. The button is grey if there is no earlier version. If Windows does not start at all, do the same from Safe Mode or use a restore point.</p>
+<div class="rule-box blue"><p class="eyebrow"><span lang="sr">Drajver ili hardver?</span><span lang="en">The driver or the hardware?</span></p><p lang="sr">Priključi uređaj na drugi računar, ili pokreni isti računar sa USB-a sa Linuxom. Ako uređaj tamo radi, hardver je ispravan i kriv je drajver.</p>
+<p lang="en">Connect the device to another computer, or start the same computer from a USB drive with Linux. If the device works there, the hardware is fine and the driver is to blame.</p></div>
+</div>
+  </div>
+</section>
+
+<div class="tema t2" id="tema-2"><b><span lang="sr">Tema 2</span><span lang="en">Topic 2</span></b><p><span lang="sr">Uloga BIOS-a</span><span lang="en">The role of the BIOS</span></p></div>
+
+<section class="sec" id="bios" data-toc>
+  <div class="sec-head">
+    <p class="eyebrow"><b><span lang="sr">Deo 4</span><span lang="en">Part 4</span></b> · <span lang="sr">pre operativnog sistema</span><span lang="en">before the operating system</span></p>
+    <h2><span lang="sr">Šta je BIOS i čemu služi</span><span lang="en">What the BIOS is and what it is for</span></h2>
+  </div>
+  <div class="grid nolab">
+<div class="intro">
+<p lang="sr">Drajveri i jezgro su datoteke na disku. Ko onda pokreće disk da bi se oni pročitali? Program koji je tu <strong>pre</strong> operativnog sistema: <strong>BIOS</strong> (Basic Input–Output System). Zapisan je u flash čipu na matičnoj ploči i procesor ga izvršava prvog, čim se računar uključi.</p>
+<p lang="en">Drivers and the kernel are files on the disk. So who runs the disk so that they can be read? A program that is there <strong>before</strong> the operating system: the <strong>BIOS</strong> (Basic Input–Output System). It is stored in a flash chip on the motherboard, and the processor runs it first, as soon as the computer is switched on.</p>
+<div class="tbl-wrap"><table class="scale free os-t"><caption><span lang="sr">Uloge BIOS-a</span><span lang="en">The roles of the BIOS</span></caption><thead><tr><th><span lang="sr">Uloga</span><span lang="en">Role</span></th><th><span lang="sr">Šta radi</span><span lang="en">What it does</span></th></tr></thead><tbody>
+<tr><td><span lang="sr">provera hardvera (POST)</span><span lang="en">checking the hardware (POST)</span></td><td><span lang="sr">proverava procesor, memoriju, grafiku i tastaturu, a grešku javlja piskom, lampicom ili porukom</span><span lang="en">checks the processor, memory, graphics and keyboard, and reports errors with a beep, an LED or a message</span></td></tr>
+<tr><td><span lang="sr">pokretanje hardvera</span><span lang="en">starting the hardware</span></td><td><span lang="sr">zadaje brzinu memorije, uključuje portove, ima svoje jednostavne drajvere za disk, ekran i tastaturu</span><span lang="en">sets the memory speed, switches on the ports, has its own simple drivers for the disk, screen and keyboard</span></td></tr>
+<tr><td><span lang="sr">podešavanja</span><span lang="en">settings</span></td><td><span lang="sr">čita ono što je korisnik izabrao: redosled pokretanja, sat, lozinku</span><span lang="en">reads what the user has chosen: boot order, clock, password</span></td></tr>
+<tr><td><span lang="sr">pokretanje sistema</span><span lang="en">starting the system</span></td><td><span lang="sr">nalazi uređaj sa operativnim sistemom i predaje mu kontrolu</span><span lang="en">finds the device with the operating system and hands over control</span></td></tr>
+<tr><td><span lang="sr">podaci za OS</span><span lang="en">information for the OS</span></td><td><span lang="sr">predaje spisak hardvera i podešavanja napajanja (ACPI)</span><span lang="en">passes on the list of hardware and power settings (ACPI)</span></td></tr>
+</tbody></table></div>
+<p lang="sr">Program ove vrste, koji je trajno upisan u uređaj, zove se <strong>firmver</strong> (firmware).</p>
+<p lang="en">A program of this kind, permanently stored in a device, is called <strong>firmware</strong>.</p>
+<details class="think"><summary><span lang="sr">Pomisli prvo: tastatura radi u BIOS-u i kad na disku nema Windowsa. Kako?</span><span lang="en">Think first: the keyboard works in the BIOS even when there is no Windows on the disk. How?</span></summary><div class="ans"><p lang="sr">BIOS ima svoj mali drajver za tastaturu. Kad se pokrene OS, on preuzima uređaje svojim, mnogo bržim i bogatijim drajverima.</p>
+<p lang="en">The BIOS has its own small keyboard driver. When the OS starts, it takes over the devices with its own drivers, which are much faster and richer.</p></div></details>
+</div>
+  </div>
+</section>
+
+<section class="sec" id="pokretanje" data-toc>
+  <div class="sec-head">
+    <p class="eyebrow"><b><span lang="sr">Deo 5</span><span lang="en">Part 5</span></b> · <span lang="sr">od dugmeta do prijave</span><span lang="en">from the button to sign-in</span></p>
+    <h2><span lang="sr">Redosled pokretanja računara</span><span lang="en">How a computer starts</span></h2>
+  </div>
+  <div class="grid">
+<div class="intro">
+<p lang="sr">Od pritiska na dugme do ekrana za prijavu kontrola se predaje kao štafeta: <strong>BIOS → program za pokretanje → jezgro → drajveri i servisi</strong>.</p>
+<p lang="en">From pressing the button to the sign-in screen, control is passed on like a relay baton: <strong>BIOS → boot loader → kernel → drivers and services</strong>.</p>
+<p lang="sr">Današnji računari umesto starog BIOS-a imaju <strong>UEFI</strong>. Radi isti posao, ali ume više, pa ga i dalje svi zovu BIOS.</p>
+<p lang="en">Today's computers have <strong>UEFI</strong> instead of the old BIOS. It does the same job but can do more, and everyone still calls it the BIOS.</p>
+<div class="tbl-wrap"><table class="scale free os-t"><caption><span lang="sr">Stari BIOS i UEFI</span><span lang="en">The old BIOS and UEFI</span></caption><thead><tr><th><span lang="sr">Osobina</span><span lang="en">Property</span></th><th><span lang="sr">Stari (legacy) BIOS</span><span lang="en">Legacy BIOS</span></th><th>UEFI</th></tr></thead><tbody>
+<tr><td><span lang="sr">godine</span><span lang="en">years</span></td><td><span lang="sr">od 1981.</span><span lang="en">since 1981</span></td><td><span lang="sr">od sredine 2000-ih</span><span lang="en">since the mid-2000s</span></td></tr>
+<tr><td><span lang="sr">tabela particija</span><span lang="en">partition table</span></td><td><span lang="sr">MBR, diskovi do 2 TB</span><span lang="en">MBR, drives up to 2 TB</span></td><td><span lang="sr">GPT, i mnogo veći diskovi</span><span lang="en">GPT, also much larger drives</span></td></tr>
+<tr><td><span lang="sr">traži sistem u</span><span lang="en">looks for the system in</span></td><td><span lang="sr">prvom sektoru diska</span><span lang="en">the first sector of the disk</span></td><td><span lang="sr">datoteci na EFI particiji</span><span lang="en">a file on the EFI partition</span></td></tr>
+<tr><td><span lang="sr">izgled</span><span lang="en">appearance</span></td><td><span lang="sr">tekst i tastatura</span><span lang="en">text and a keyboard</span></td><td><span lang="sr">često grafika i miš</span><span lang="en">often graphics and a mouse</span></td></tr>
+<tr><td><span lang="sr">zaštita pri pokretanju</span><span lang="en">protection at start-up</span></td><td><span lang="sr">nema</span><span lang="en">none</span></td><td><span lang="sr">Secure Boot: pokreće samo potpisane programe</span><span lang="en">Secure Boot: runs only signed programs</span></td></tr>
+</tbody></table></div>
+</div>
+<figure class="lab" id="lab-boot">
+<div class="viewport" style="aspect-ratio:16/10"><canvas tabindex="0" aria-label="Pokretanje računara korak po korak / Starting a computer step by step"></canvas></div>
+<div class="controls"><div class="btns"><span class="lbl"><span lang="sr">Firmver</span><span lang="en">Firmware</span></span><div class="seg" id="bt-mode" role="group"><button type="button" data-v="uefi" aria-pressed="true">UEFI</button><button type="button" data-v="bios" aria-pressed="false"><span lang="sr">stari BIOS</span><span lang="en">legacy BIOS</span></button></div></div><div class="btns"><button type="button" class="btn" id="bt-prev"><span lang="sr">Nazad</span><span lang="en">Back</span></button><button type="button" class="btn primary" id="bt-next"><span lang="sr">Sledeći korak</span><span lang="en">Next step</span></button><button type="button" class="btn" id="bt-auto"><span lang="sr">Pusti sve</span><span lang="en">Play all</span></button></div></div>
+<div class="pc-info" id="lab-boot-info" aria-live="polite"></div>
+<figcaption><span lang="sr">Prati ko u svakom koraku upravlja računarom. Traka na dnu pokazuje kad BIOS predaje kontrolu operativnom sistemu.</span><span lang="en">Follow who controls the computer in each step. The bar at the bottom shows when the BIOS hands control over to the operating system.</span></figcaption>
+</figure>
+  </div>
+</section>
+
+<section class="sec" id="primeri" data-toc>
+  <div class="sec-head">
+    <p class="eyebrow"><b><span lang="sr">Deo 6</span><span lang="en">Part 6</span></b> · <span lang="sr">vežbaj</span><span lang="en">practice</span></p>
+    <h2><span lang="sr">Rešeni primeri</span><span lang="en">Worked examples</span></h2>
+  </div>
+  <div class="grid nolab">
+<div class="rest">
+<div class="ex"><h4><span lang="sr">Primer 1 · zvuk je nestao posle ažuriranja</span><span lang="en">Example 1 · the sound is gone after an update</span></h4><p class="given" lang="sr">Dato: juče je Windows ažurirao drajver za zvuk. Danas nema zvuka, a u Upravljaču uređajima piše Code 10.</p>
+<p class="given" lang="en">Given: yesterday Windows updated the sound driver. Today there is no sound, and Device Manager shows Code 10.</p><ol lang="sr"><li>Šta se poslednje promenilo? Drajver za zvuk.</li><li>Code 10: uređaj ne može da se pokrene.</li><li>Properties → Driver → Roll Back Driver, pa ponovo pokreni računar.</li></ol>
+<ol lang="en"><li>What changed last? The sound driver.</li><li>Code 10: the device cannot start.</li><li>Properties → Driver → Roll Back Driver, then restart.</li></ol><p class="answer"><span lang="sr">vrati prethodni drajver</span><span lang="en">roll back the driver</span></p></div><div class="ex"><h4><span lang="sr">Primer 2 · rušenje sa imenom datoteke</span><span lang="en">Example 2 · a crash with a file name</span></h4><p class="given" lang="sr">Dato: računar se ruši u igrama. Na ekranu piše <code>VIDEO_TDR_FAILURE</code> i <code>nvlddmkm.sys</code>.</p>
+<p class="given" lang="en">Given: a computer crashes in games. The screen shows <code>VIDEO_TDR_FAILURE</code> and <code>nvlddmkm.sys</code>.</p><ol lang="sr"><li>VIDEO upućuje na grafiku, a <code>nvlddmkm.sys</code> je NVIDIA drajver.</li><li>Pokreni računar u bezbednom režimu i ukloni drajver.</li><li>Instaliraj svež drajver sa sajta proizvođača. Ako se rušenje nastavi, proveri temperaturu i samu karticu.</li></ol>
+<ol lang="en"><li>VIDEO points to graphics, and <code>nvlddmkm.sys</code> is the NVIDIA driver.</li><li>Start in Safe Mode and remove the driver.</li><li>Install a fresh driver from the maker's site. If the crashes go on, check the temperature and the card itself.</li></ol><p class="answer"><span lang="sr">drajver grafičke kartice: čista instalacija</span><span lang="en">the graphics driver: a clean installation</span></p></div><div class="ex"><h4><span lang="sr">Primer 3 · dokle je stigao</span><span lang="en">Example 3 · how far did it get</span></h4><p class="given" lang="sr">Dato: posle uključivanja vidi se logo ploče, a zatim piše „No bootable device”. Da li je kriv drajver?</p>
+<p class="given" lang="en">Given: after power-on the board logo appears and then "No bootable device". Is a driver to blame?</p><ol lang="sr"><li>Logo znači da je POST prošao i da BIOS radi.</li><li>BIOS nije našao uređaj sa sistemom, pa se jezgro nije ni učitalo.</li><li>Drajveri Windowsa još nisu učestvovali.</li></ol>
+<ol lang="en"><li>The logo means that POST passed and the BIOS works.</li><li>The BIOS did not find a device with a system, so the kernel was never loaded.</li><li>The Windows drivers have not taken part yet.</li></ol><p class="answer"><span lang="sr">ne: proveri disk i redosled pokretanja u BIOS-u</span><span lang="en">no: check the drive and the boot order in the BIOS</span></p></div>
+</div>
+  </div>
+</section>
+
+<section class="sec" id="greske" data-toc>
+  <div class="sec-head">
+    <p class="eyebrow"><b><span lang="sr">Deo 7</span><span lang="en">Part 7</span></b> · <span lang="sr">pazi</span><span lang="en">watch out</span></p>
+    <h2><span lang="sr">Česte greške</span><span lang="en">Common mistakes</span></h2>
+  </div>
+  <div class="grid nolab">
+<div class="rest">
+<ul class="pitfalls" lang="sr"><li><div><b>Odmah nova kartica.</b> Većina kodova grešaka rešava se drajverom. Hardver se menja tek kad se proveri na drugom računaru.</div></li><li><div><b>Code 22 kao kvar.</b> Neko je uređaj samo isključio. Enable device i gotovo.</div></li><li><div><b>Isključivanje provere potpisa.</b> Tako se rešava poruka, a ne problem. Traži ispravno potpisan drajver.</div></li><li><div><b>„BIOS je deo Windowsa.”</b> BIOS je u čipu na ploči i radi i bez diska. Windows se pokreće tek posle njega.</div></li><li><div><b>Mešanje BIOS-a i POST-a.</b> POST je samo jedan od poslova BIOS-a, provera na početku.</div></li></ul>
+<ul class="pitfalls" lang="en"><li><div><b>A new card straight away.</b> Most error codes are solved with a driver. Hardware is replaced only after it has been checked on another computer.</div></li><li><div><b>Code 22 as a fault.</b> Someone simply disabled the device. Enable device, and that is all.</div></li><li><div><b>Turning off signature checks.</b> That removes the message, not the problem. Look for a properly signed driver.</div></li><li><div><b>"The BIOS is part of Windows."</b> The BIOS is in a chip on the board and works even without a disk. Windows starts only after it.</div></li><li><div><b>Mixing up the BIOS and POST.</b> POST is only one of the BIOS's jobs, the check at the start.</div></li></ul>
+</div>
+  </div>
+</section>
+
+<section class="sec" id="sazetak" data-toc>
+  <div class="sec-head">
+    <p class="eyebrow"><b><span lang="sr">Deo 8</span><span lang="en">Part 8</span></b> · <span lang="sr">ukratko</span><span lang="en">in short</span></p>
+    <h2><span lang="sr">Sažetak</span><span lang="en">Summary</span></h2>
+  </div>
+  <div class="grid nolab">
+<div class="rest">
+<div class="summary"><ul lang="sr"><li>Prvo pitanje kod kvara: šta se poslednje promenilo?</li><li>Neispravan drajver se vidi po žutom trouglu, kodu greške, nedostajućim funkcijama ili rušenju sa imenom .sys datoteke.</li><li>Popravka: ponovno pokretanje, vraćanje, ponovna instalacija, drajver proizvođača, pa tek onda hardver.</li><li>BIOS je firmver na ploči: proverava i pokreće hardver, čita podešavanja i pokreće operativni sistem.</li><li>Redosled: BIOS, POST, izbor uređaja, program za pokretanje, jezgro, drajveri, prijava.</li><li>UEFI je naslednik starog BIOS-a: GPT, EFI particija i Secure Boot.</li></ul>
+<ul lang="en"><li>The first question with a fault: what changed last?</li><li>A faulty driver shows as a yellow triangle, an error code, missing functions or a crash with the name of a .sys file.</li><li>The fix: restart, roll back, reinstall, the maker's driver, and only then the hardware.</li><li>The BIOS is firmware on the board: it checks and starts the hardware, reads the settings and starts the operating system.</li><li>The order: BIOS, POST, choosing a device, boot loader, kernel, drivers, sign-in.</li><li>UEFI is the successor of the old BIOS: GPT, the EFI partition and Secure Boot.</li></ul></div>
+</div>
+  </div>
+</section>
+
+<section id="test" data-test="OS07" data-toc data-toc-sr="Test" data-toc-en="Test"></section>
+<nav class="pager" data-slot="pager"></nav>
+</main>
+<div id="site-footer"></div>
+<script src="../config.js"></script>
+<script src="../assets/js/lessons.js"></script>
+<script src="../assets/vendor/katex/katex.min.js"></script>
+<script src="../assets/vendor/katex/auto-render.min.js"></script>
+<script src="../assets/js/core.js"></script>
+<script src="../assets/js/lab2d.js"></script>
+<script src="../assets/js/lessons/os-labs.js"></script>
+</body>
+</html>

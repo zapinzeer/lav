@@ -44,6 +44,15 @@ window.LAV_CLASSES = {
       en: 'Cases, power supplies, the motherboard with a 3D model, assembly, memory and drives, the graphics card, input and output devices, faults and repairs.'
     }
   },
+  operativni: {
+    sr: 'Operativni sistemi',
+    en: 'Operating systems',
+    color: 'copper',
+    blurb: {
+      sr: 'Struktura i funkcije operativnog sistema: procesi i niti, memorija, sistem datoteka, uređaji i drajveri, i BIOS.',
+      en: 'The structure and functions of an operating system: processes and threads, memory, the file system, devices and drivers, and the BIOS.'
+    }
+  },
   podaci: {
     sr: 'Podaci i baze',
     en: 'Data and databases',
@@ -625,6 +634,110 @@ window.LAV_LESSONS = [
       en: 'Preparation and compatibility, the general procedure, replacing RAM, a drive, the PSU, the graphics card and thermal paste, testing and recycling.'
     },
     tags: ['animation']
+  },
+  {
+    slug: 'uvod-u-operativne-sisteme',
+    cls: 'operativni',
+    date: '2026-12-22',
+    minutes: 22,
+    quiz: 'OS01',
+    title: { sr: 'Uvod u operativne sisteme (pojam, uloga, struktura, tipovi, funkcije i karakteristike)', en: 'Introduction to operating systems (concept, role, structure, types, functions and characteristics)' },
+    summary: {
+      sr: 'Šta je operativni sistem, korisnički režim i režim jezgra, slojevi i vrste jezgra, paketna obrada, deljenje vremena, realno vreme i poznate implementacije.',
+      en: 'What an operating system is, user mode and kernel mode, layers and kinds of kernel, batch processing, time-sharing, real time and well-known implementations.'
+    },
+    tags: ['animation', 'lab']
+  },
+  {
+    slug: 'upravljanje-procesima',
+    cls: 'operativni',
+    date: '2026-12-22',
+    minutes: 28,
+    quiz: 'OS02',
+    title: { sr: 'Upravljanje procesima, sinhronizacija i komunikacija procesa', en: 'Process management, synchronization and communication' },
+    summary: {
+      sr: 'Funkcije i karakteristike operativnog sistema, proces i nit, kvant vremena, trka i katanac, zastoj i načini komunikacije procesa.',
+      en: 'Functions and characteristics of an operating system, processes and threads, the time slice, races and locks, deadlock and the ways processes communicate.'
+    },
+    tags: ['formulas', 'animation', 'lab']
+  },
+  {
+    slug: 'upravljanje-memorijom',
+    cls: 'operativni',
+    date: '2026-12-22',
+    minutes: 25,
+    quiz: 'OS03',
+    title: { sr: 'Upravljanje memorijom', en: 'Memory management' },
+    summary: {
+      sr: 'Stanja procesa i pravila za prelazak između njih, suspendovani procesi, zadaci upravljanja memorijom, iskorišćenost procesora i fragmentacija.',
+      en: 'Process states and the rules for moving between them, suspended processes, the tasks of memory management, processor utilization and fragmentation.'
+    },
+    tags: ['formulas', 'animation', 'lab']
+  },
+  {
+    slug: 'stranicenje-i-segmentacija',
+    cls: 'operativni',
+    date: '2026-12-22',
+    minutes: 28,
+    quiz: 'OS04',
+    title: { sr: 'Straničenje i segmentacija', en: 'Paging and segmentation' },
+    summary: {
+      sr: 'Stranice, okviri i prevođenje adresa, segmenti, promašaj stranice, sistemi datoteka FAT32, NTFS i ext4, klasteri i fragmentacija diska.',
+      en: 'Pages, frames and address translation, segments, page faults, the FAT32, NTFS and ext4 file systems, clusters and disk fragmentation.'
+    },
+    tags: ['formulas', 'animation', 'lab']
+  },
+  {
+    slug: 'upravljanje-sistemom-datoteka',
+    cls: 'operativni',
+    date: '2026-12-22',
+    minutes: 25,
+    quiz: 'OS05',
+    title: { sr: 'Upravljanje sistemom datoteka', en: 'File system management' },
+    summary: {
+      sr: 'Dozvole rwx i chmod u Linuxu, NTFS dozvole u Windowsu, metapodaci, vremena atime, mtime i ctime, i podaci sakriveni u fotografijama.',
+      en: 'The rwx permissions and chmod in Linux, NTFS permissions in Windows, metadata, the atime, mtime and ctime times, and data hidden in photos.'
+    },
+    tags: ['lab']
+  },
+  {
+    slug: 'upravljanje-uredjajima',
+    cls: 'operativni',
+    date: '2026-12-22',
+    minutes: 24,
+    quiz: 'OS06',
+    title: { sr: 'Upravljanje uređajima', en: 'Device management' },
+    summary: {
+      sr: 'Vrste uređaja i kontroleri, uloga drajvera, prozivanje, prekid i DMA, odakle se uzima drajver, instaliranje i ažuriranje.',
+      en: 'Kinds of devices and controllers, the role of the driver, polling, interrupts and DMA, where to get a driver, installing and updating.'
+    },
+    tags: ['animation', 'lab']
+  },
+  {
+    slug: 'instalacija-i-neispravnosti-drajvera',
+    cls: 'operativni',
+    date: '2026-12-22',
+    minutes: 24,
+    quiz: 'OS07',
+    title: { sr: 'Instalacija, ažuriranje i detekcija neispravnog rada drajvera', en: 'Installing and updating drivers and detecting driver faults' },
+    summary: {
+      sr: 'Uzroci kvarova, kodovi grešaka u Upravljaču uređajima, vraćanje drajvera, uloga BIOS-a, POST, UEFI i redosled pokretanja računara.',
+      en: 'Causes of faults, error codes in Device Manager, rolling back a driver, the role of the BIOS, POST, UEFI and the start-up order of a computer.'
+    },
+    tags: ['animation', 'lab']
+  },
+  {
+    slug: 'bios-pristup-podesavanje-azuriranje',
+    cls: 'operativni',
+    date: '2026-12-22',
+    minutes: 24,
+    quiz: 'OS08',
+    title: { sr: 'BIOS (Basic Input – Output System). Pristup, podešavanje i ažuriranje BIOS-a', en: 'BIOS (Basic Input – Output System). Accessing, setting up and updating the BIOS' },
+    summary: {
+      sr: 'CMOS i baterija, tasteri za ulazak, redosled pokretanja, datum, virtuelizacija, Secure Boot i TPM, i bezbedno ažuriranje BIOS-a.',
+      en: 'The CMOS and its battery, the keys to get in, boot order, date, virtualization, Secure Boot and TPM, and updating the BIOS safely.'
+    },
+    tags: ['lab']
   },
   {
     slug: 'podaci-sql-firebase',

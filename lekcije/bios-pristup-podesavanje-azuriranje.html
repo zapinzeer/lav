@@ -1,0 +1,256 @@
+<!doctype html>
+<html lang="sr-Latn">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<meta name="description" content="CMOS memorija i baterija, ulazak u BIOS, podešavanje redosleda pokretanja, datuma, virtuelizacije, XMP-a i lozinke, Secure Boot i TPM, i bezbedno ažuriranje BIOS-a korak po korak.">
+<title>BIOS (Basic Input – Output System). Pristup, podešavanje i ažuriranje BIOS-a · lav</title>
+<script>try{var h=JSON.parse(localStorage.getItem("lav-hs"));if(h&&h.secure&&h.until>Date.now())document.documentElement.className+=" lav-locked"}catch(e){}</script>
+<script src="../assets/js/fingerprint-lock.js" data-lock></script>
+<link rel="icon" href="../assets/img/favicon.svg" type="image/svg+xml">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Archivo:wdth,wght@62..125,400..900&family=Atkinson+Hyperlegible+Next:ital,wght@0,400;0,700;1,400&family=IBM+Plex+Mono:wght@400;500;600&family=STIX+Two+Text:ital,wght@1,500;1,600&display=swap">
+<link rel="stylesheet" href="../assets/vendor/katex/katex.min.css">
+<link rel="stylesheet" href="../assets/css/lav.css">
+</head>
+<body data-nav="library">
+<div id="site-header"></div>
+
+<div class="wrap" id="lesson-top" data-slug="bios-pristup-podesavanje-azuriranje">
+  <aside class="goals">
+    <p class="eyebrow"><span lang="sr">Posle ove lekcije umeš da</span><span lang="en">After this lesson you can</span></p>
+    <ul lang="sr"><li><b>Tema 1.</b> vršiš podešavanje parametara u CMOS-u;</li><li><b>Tema 2.</b> pristupiš BIOS-u i bezbedno ga ažuriraš.</li></ul>
+<ul lang="en"><li><b>Topic 1.</b> set parameters in the CMOS;</li><li><b>Topic 2.</b> open the BIOS and update it safely.</li></ul>
+  </aside>
+</div>
+<nav class="lp-toc" data-slot="toc"></nav>
+
+<main class="wrap">
+
+<div class="tema" id="tema-1"><b><span lang="sr">Tema 1</span><span lang="en">Topic 1</span></b><p><span lang="sr">Podešavanje parametara u CMOS-u</span><span lang="en">Setting parameters in the CMOS</span></p></div>
+
+<section class="sec" id="cmos" data-toc>
+  <div class="sec-head">
+    <p class="eyebrow"><b><span lang="sr">Deo 1</span><span lang="en">Part 1</span></b> · <span lang="sr">gde su podešavanja</span><span lang="en">where the settings are</span></p>
+    <h2><span lang="sr">BIOS, CMOS i baterija</span><span lang="en">BIOS, CMOS and the battery</span></h2>
+  </div>
+  <div class="grid nolab">
+<div class="intro">
+<p lang="sr">Reči BIOS i CMOS se često mešaju. <strong>BIOS</strong> je program u flash čipu. <strong>CMOS</strong> je mala memorija u kojoj su podešavanja tog programa i sat računara. Kad kažemo „podešavam BIOS”, zapravo menjamo parametre u CMOS-u.</p>
+<p lang="en">The words BIOS and CMOS are often mixed up. The <strong>BIOS</strong> is a program in a flash chip. The <strong>CMOS</strong> is a small memory that holds the settings of that program and the computer's clock. When we say "I am setting up the BIOS", we are really changing parameters in the CMOS.</p>
+<figure class="fig" style="max-width:760px"><div class="os-scroll"><svg class="dg" viewBox="0 0 640 170" role="img" aria-label="Flash čip sa programom, CMOS sa podešavanjima i baterija / The flash chip with the program, CMOS with the settings, and the battery">
+<defs><marker id="cm" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="7" markerHeight="7" orient="auto"><path d="M0 0L10 5L0 10z" fill="var(--copper)"/></marker></defs>
+<rect x="10" y="40" width="170" height="80" rx="6" class="fillfs" stroke="var(--field)"/><text x="95" y="28" text-anchor="middle" lang="sr">flash čip</text><text x="95" y="28" text-anchor="middle" lang="en">flash chip</text><text x="95" y="74" text-anchor="middle" class="sm" lang="sr">program BIOS-a</text><text x="95" y="74" text-anchor="middle" class="sm" lang="en">the BIOS program</text><text x="95" y="94" text-anchor="middle" class="sm mu" lang="sr">ostaje i bez struje</text><text x="95" y="94" text-anchor="middle" class="sm mu" lang="en">stays without power</text>
+<rect x="250" y="40" width="170" height="80" rx="6" class="fillcs" stroke="var(--copper)"/><text x="335" y="28" text-anchor="middle">CMOS</text><text x="335" y="74" text-anchor="middle" class="sm" lang="sr">podešavanja i sat</text><text x="335" y="74" text-anchor="middle" class="sm" lang="en">settings and clock</text><text x="335" y="94" text-anchor="middle" class="sm mu" lang="sr">treba mu struja</text><text x="335" y="94" text-anchor="middle" class="sm mu" lang="en">needs power</text>
+<circle cx="555" cy="80" r="42" class="fills" stroke="var(--ink)" stroke-width="1.8"/><text x="555" y="28" text-anchor="middle" lang="sr">baterija</text><text x="555" y="28" text-anchor="middle" lang="en">battery</text><text x="555" y="78" text-anchor="middle" class="sm">CR2032</text><text x="555" y="96" text-anchor="middle" class="sm mu">3 V</text>
+<path class="wc" d="M246 80H186" marker-end="url(#cm)"/><text x="216" y="146" text-anchor="middle" class="sm mu" lang="sr">BIOS čita podešavanja</text><text x="216" y="146" text-anchor="middle" class="sm mu" lang="en">the BIOS reads the settings</text><path class="wc" d="M510 80H426" marker-end="url(#cm)"/><text x="470" y="146" text-anchor="middle" class="sm mu" lang="sr">čuva ih dok je računar isključen</text><text x="470" y="146" text-anchor="middle" class="sm mu" lang="en">keeps them while the computer is off</text>
+</svg></div><figcaption><span lang="sr">CMOS pamti samo dok ima napajanje, pa ga čuva baterija na ploči.</span><span lang="en">CMOS remembers only while it has power, so a battery on the board keeps it alive.</span></figcaption></figure>
+<p lang="sr">Kad se baterija isprazni, sat počne da kasni ili se vrati godinama unazad, a podešavanja se vrate na fabrička. Na novijim pločama se podešavanja čuvaju u samom flash čipu (NVRAM), a baterija služi uglavnom za sat, ali naziv CMOS je ostao.</p>
+<p lang="en">When the battery runs down, the clock starts to lag or jumps years back, and the settings return to factory values. On newer boards the settings are kept in the flash chip itself (NVRAM) and the battery is mainly for the clock, but the name CMOS has stayed.</p>
+<div class="rule-box green"><p class="eyebrow"><span lang="sr">Izlaz iz nevolje: Clear CMOS</span><span lang="en">The way out of trouble: Clear CMOS</span></p><p lang="sr">Ako se računar posle nekog podešavanja ne pokreće, vrati sve na fabričko: isključi računar iz struje, pa kratko spoji džamper <code>CLR_CMOS</code> ili izvadi bateriju na nekoliko minuta. Program BIOS-a se pri tome ne briše.</p>
+<p lang="en">If the computer does not start after some setting, return everything to factory values: unplug the computer, then briefly connect the <code>CLR_CMOS</code> jumper or take the battery out for a few minutes. This does not erase the BIOS program.</p></div>
+</div>
+  </div>
+</section>
+
+<section class="sec" id="pristup" data-toc>
+  <div class="sec-head">
+    <p class="eyebrow"><b><span lang="sr">Deo 2</span><span lang="en">Part 2</span></b> · <span lang="sr">kako se ulazi</span><span lang="en">how to get in</span></p>
+    <h2><span lang="sr">Pristup BIOS-u</span><span lang="en">Opening the BIOS</span></h2>
+  </div>
+  <div class="grid nolab">
+<div class="intro">
+<p lang="sr">U BIOS se ulazi <strong>odmah posle uključivanja</strong>, pre nego što krene operativni sistem: pritiskaj taster više puta čim se pojavi logo.</p>
+<p lang="en">You open the BIOS <strong>right after power-on</strong>, before the operating system starts: press the key several times as soon as the logo appears.</p>
+<div class="tbl-wrap"><table class="scale free os-t"><caption><span lang="sr">Najčešći tasteri</span><span lang="en">The most common keys</span></caption><thead><tr><th><span lang="sr">Proizvođač</span><span lang="en">Maker</span></th><th><span lang="sr">Taster</span><span lang="en">Key</span></th></tr></thead><tbody>
+<tr><td><span lang="sr">većina ploča za stone računare (ASUS, MSI, Gigabyte, ASRock)</span><span lang="en">most desktop boards (ASUS, MSI, Gigabyte, ASRock)</span></td><td><span lang="sr">Delete ili F2</span><span lang="en">Delete or F2</span></td></tr>
+<tr><td>Dell, Acer, Samsung</td><td>F2</td></tr>
+<tr><td>HP</td><td><span lang="sr">Esc ili F10</span><span lang="en">Esc or F10</span></td></tr>
+<tr><td>Lenovo</td><td><span lang="sr">F1 ili F2 (nekad Fn + F2)</span><span lang="en">F1 or F2 (sometimes Fn + F2)</span></td></tr>
+<tr><td>Microsoft Surface</td><td><span lang="sr">drži taster za pojačavanje zvuka</span><span lang="en">hold the volume-up button</span></td></tr>
+</tbody></table></div>
+<p lang="sr">Ako se računar pokreće prebrzo, uđi iz Windowsa 11: <strong>Podešavanja → Sistem → Oporavak → Napredno pokretanje → Ponovo pokreni odmah</strong>, zatim <strong>Rešavanje problema → Napredne opcije → UEFI Firmware Settings</strong>. Isto radi i komanda <code>shutdown /r /fw /t 0</code>, pokrenuta kao administrator.</p>
+<p lang="en">If the computer starts too fast, go in from Windows 11: <strong>Settings → System → Recovery → Advanced startup → Restart now</strong>, then <strong>Troubleshoot → Advanced options → UEFI Firmware Settings</strong>. The command <code>shutdown /r /fw /t 0</code>, run as administrator, does the same.</p>
+<div class="tbl-wrap"><table class="scale free os-t"><caption><span lang="sr">Kretanje kroz BIOS</span><span lang="en">Moving around the BIOS</span></caption><thead><tr><th><span lang="sr">Taster</span><span lang="en">Key</span></th><th><span lang="sr">Šta radi</span><span lang="en">What it does</span></th></tr></thead><tbody>
+<tr><td>← →</td><td><span lang="sr">prelazak na drugu karticu (meni)</span><span lang="en">moves to another tab (menu)</span></td></tr>
+<tr><td>↑ ↓</td><td><span lang="sr">izbor stavke</span><span lang="en">chooses an item</span></td></tr>
+<tr><td>Enter, + −</td><td><span lang="sr">menja vrednost ili otvara stavku</span><span lang="en">changes a value or opens an item</span></td></tr>
+<tr><td>Esc</td><td><span lang="sr">nazad ili izlaz</span><span lang="en">back or exit</span></td></tr>
+<tr><td>F9 / F5</td><td><span lang="sr">fabrička podešavanja (Load Defaults)</span><span lang="en">factory settings (Load Defaults)</span></td></tr>
+<tr><td>F10</td><td><span lang="sr">sačuvaj i izađi (Save &amp; Exit)</span><span lang="en">save and exit (Save &amp; Exit)</span></td></tr>
+</tbody></table></div>
+</div>
+  </div>
+</section>
+
+<section class="sec" id="parametri" data-toc>
+  <div class="sec-head">
+    <p class="eyebrow"><b><span lang="sr">Deo 3</span><span lang="en">Part 3</span></b> · <span lang="sr">šta se menja</span><span lang="en">what you change</span></p>
+    <h2><span lang="sr">Najvažniji parametri</span><span lang="en">The most important parameters</span></h2>
+  </div>
+  <div class="grid">
+<div class="intro">
+<div class="tbl-wrap"><table class="scale free os-t"><caption><span lang="sr">Šta ćeš stvarno podešavati</span><span lang="en">What you will really set</span></caption><thead><tr><th><span lang="sr">Parametar</span><span lang="en">Parameter</span></th><th><span lang="sr">Čemu služi</span><span lang="en">What it is for</span></th></tr></thead><tbody>
+<tr><td>System Date / Time</td><td><span lang="sr">datum i sat; pogrešan datum pravi probleme i na internetu</span><span lang="en">date and clock; a wrong date causes trouble on the internet too</span></td></tr>
+<tr><td>Boot Order</td><td><span lang="sr">sa kog uređaja se prvo traži sistem</span><span lang="en">which device is searched first for a system</span></td></tr>
+<tr><td>SATA Mode</td><td><span lang="sr">način rada diskova (AHCI ili RAID)</span><span lang="en">how the drives work (AHCI or RAID)</span></td></tr>
+<tr><td>Virtualization</td><td><span lang="sr">VT-x (Intel) ili SVM (AMD), potrebno za virtuelne mašine</span><span lang="en">VT-x (Intel) or SVM (AMD), needed for virtual machines</span></td></tr>
+<tr><td>XMP / EXPO</td><td><span lang="sr">memorija radi punom deklarisanom brzinom</span><span lang="en">memory runs at its full rated speed</span></td></tr>
+<tr><td>Fan Control</td><td><span lang="sr">kad i koliko brzo se okreću ventilatori</span><span lang="en">when and how fast the fans spin</span></td></tr>
+<tr><td>Fast Boot</td><td><span lang="sr">preskače deo provera radi bržeg pokretanja</span><span lang="en">skips some checks to start faster</span></td></tr>
+</tbody></table></div>
+<p lang="sr"><strong>Pravilo</strong>: menjaj jednu stvar, zapiši staru vrednost i sačuvaj sa F10. Ako nisi siguran šta nešto radi, izađi bez čuvanja.</p>
+<p lang="en"><strong>The rule</strong>: change one thing, write down the old value and save with F10. If you are not sure what something does, exit without saving.</p>
+</div>
+<figure class="lab" id="lab-bios">
+<div class="os-bios" id="bs-screen" tabindex="0" role="application" aria-label="Simulacija BIOS ekrana / BIOS screen simulation"></div>
+<div class="controls">
+<div class="btns"><button type="button" class="btn primary" id="bs-save"><span lang="sr">F10: sačuvaj i izađi</span><span lang="en">F10: save and exit</span></button><button type="button" class="btn" id="bs-defaults"><span lang="sr">F9: fabrička podešavanja</span><span lang="en">F9: load defaults</span></button><button type="button" class="btn" id="bs-cmos"><span lang="sr">Izvadi bateriju (Clear CMOS)</span><span lang="en">Take the battery out (Clear CMOS)</span></button></div>
+</div>
+<ul class="os-tasks" id="bs-tasks"></ul>
+<div class="readout" aria-live="polite"><div class="calc" id="lab-bios-calc"></div><div class="result" id="lab-bios-result"></div><div class="calc" id="lab-bios-note"></div></div>
+<figcaption><span lang="sr">Klikni na ekran pa koristi strelice, + i −, ili klikći mišem. Uradi tri zadatka i sačuvaj sa F10. Zatim probaj da promeniš SATA Mode i vidi šta se desi.</span><span lang="en">Click the screen and use the arrow keys, + and −, or just click with the mouse. Do the three tasks and save with F10. Then try changing SATA Mode and see what happens.</span></figcaption>
+</figure>
+  </div>
+</section>
+
+<section class="sec" id="bezbednost" data-toc>
+  <div class="sec-head">
+    <p class="eyebrow"><b><span lang="sr">Deo 4</span><span lang="en">Part 4</span></b> · <span lang="sr">zaključavanje</span><span lang="en">locking</span></p>
+    <h2><span lang="sr">Bezbednosna podešavanja</span><span lang="en">Security settings</span></h2>
+  </div>
+  <div class="grid nolab">
+<div class="intro">
+<div class="tbl-wrap"><table class="scale free os-t"><caption><span lang="sr">Kartica Security</span><span lang="en">The Security tab</span></caption><thead><tr><th><span lang="sr">Podešavanje</span><span lang="en">Setting</span></th><th><span lang="sr">Šta radi</span><span lang="en">What it does</span></th><th><span lang="sr">Savet</span><span lang="en">Advice</span></th></tr></thead><tbody>
+<tr><td><span lang="sr">administratorska lozinka</span><span lang="en">administrator password</span></td><td><span lang="sr">traži se za ulazak u BIOS</span><span lang="en">asked for when opening the BIOS</span></td><td><span lang="sr">korisna u školi; zapiši je na sigurno</span><span lang="en">useful at school; keep it somewhere safe</span></td></tr>
+<tr><td><span lang="sr">korisnička lozinka</span><span lang="en">user password</span></td><td><span lang="sr">traži se pri svakom pokretanju</span><span lang="en">asked for at every start</span></td><td><span lang="sr">samo kad je zaista potrebna</span><span lang="en">only when really needed</span></td></tr>
+<tr><td>Secure Boot</td><td><span lang="sr">dozvoljava pokretanje samo potpisanih programa</span><span lang="en">lets only signed programs start</span></td><td><span lang="sr">ostavi uključeno</span><span lang="en">leave it on</span></td></tr>
+<tr><td>TPM 2.0</td><td><span lang="sr">čip koji čuva ključeve za šifrovanje diska</span><span lang="en">a chip that keeps the keys for disk encryption</span></td><td><span lang="sr">uključeno; Windows 11 ga traži</span><span lang="en">on; Windows 11 requires it</span></td></tr>
+</tbody></table></div>
+<div class="rule-box warn"><p class="eyebrow"><span lang="sr">Pre nego što diraš</span><span lang="en">Before you touch anything</span></p><p lang="sr">Ako je disk šifrovan (BitLocker), promena Secure Boota ili TPM-a može da izazove da Windows zatraži <strong>ključ za oporavak</strong>. Pronađi ga unapred, na svom Microsoft nalogu ili kod administratora škole.</p>
+<p lang="en">If the disk is encrypted (BitLocker), changing Secure Boot or the TPM can make Windows ask for the <strong>recovery key</strong>. Find it beforehand, in your Microsoft account or with the school administrator.</p></div>
+</div>
+  </div>
+</section>
+
+<div class="tema t2" id="tema-2"><b><span lang="sr">Tema 2</span><span lang="en">Topic 2</span></b><p><span lang="sr">Ažuriranje BIOS-a</span><span lang="en">Updating the BIOS</span></p></div>
+
+<section class="sec" id="azuriranje" data-toc>
+  <div class="sec-head">
+    <p class="eyebrow"><b><span lang="sr">Deo 5</span><span lang="en">Part 5</span></b> · <span lang="sr">kad i zašto</span><span lang="en">when and why</span></p>
+    <h2><span lang="sr">Kada se BIOS ažurira</span><span lang="en">When to update the BIOS</span></h2>
+  </div>
+  <div class="grid nolab">
+<div class="intro">
+<p lang="sr">Ažuriranje BIOS-a (flešovanje) zamenjuje ceo program u flash čipu novom verzijom. To nije kao ažuriranje aplikacije: ako se prekine na pola, ploča može da ostane bez programa koji je pokreće. Zato se radi <strong>samo kad postoji razlog</strong>:</p>
+<p lang="en">Updating the BIOS (flashing) replaces the whole program in the flash chip with a new version. It is not like updating an app: if it is interrupted halfway, the board may be left without the program that starts it. So it is done <strong>only when there is a reason</strong>:</p>
+<ul class="plain" lang="sr"><li>ploča treba da podrži noviji procesor ili veću memoriju;</li><li>nova verzija ispravlja grešku koju stvarno imaš (nestabilnost, uređaj se ne vidi);</li><li>proizvođač je objavio važnu bezbednosnu ispravku.</li></ul>
+<ul class="plain" lang="en"><li>the board needs to support a newer processor or larger memory;</li><li>the new version fixes an error you really have (instability, a device not being seen);</li><li>the maker has published an important security fix.</li></ul>
+<div class="rule-box violet"><p class="eyebrow"><span lang="sr">Primer iz 2026.</span><span lang="en">An example from 2026</span></p><p lang="sr">Sertifikati za Secure Boot iz 2011. počeli su da ističu u junu 2026. Računari i dalje rade, ali bez novih sertifikata ne dobijaju nove zaštite pri pokretanju. Većini ih je doneo Windows Update, a nekima je potrebno ažuriranje BIOS-a od proizvođača.</p>
+<p lang="en">The Secure Boot certificates from 2011 began to expire in June 2026. Computers still work, but without the new certificates they do not get new protection at start-up. Most received them through Windows Update, and some need a BIOS update from the maker.</p></div>
+<h3><span lang="sr">Koju verziju imaš</span><span lang="en">Which version you have</span></h3>
+<pre lang="sr" class="os-code">msinfo32                         Windows: stavka „BIOS Version/Date”
+Get-CimInstance Win32_BIOS       isto u PowerShellu
+sudo dmidecode -s bios-version   Linux</pre>
+<pre lang="en" class="os-code">msinfo32                         Windows: the item "BIOS Version/Date"
+Get-CimInstance Win32_BIOS       the same in PowerShell
+sudo dmidecode -s bios-version   Linux</pre>
+<div class="tbl-wrap"><table class="scale free os-t"><caption><span lang="sr">Načini ažuriranja</span><span lang="en">Ways to update</span></caption><thead><tr><th><span lang="sr">Način</span><span lang="en">Way</span></th><th><span lang="sr">Kako</span><span lang="en">How</span></th><th><span lang="sr">Kada je dobar</span><span lang="en">When it is good</span></th></tr></thead><tbody>
+<tr><td><span lang="sr">alat u samom BIOS-u</span><span lang="en">a tool in the BIOS itself</span></td><td><span lang="sr">EZ Flash, M-Flash, Q-Flash: izabereš datoteku sa USB-a</span><span lang="en">EZ Flash, M-Flash, Q-Flash: you choose a file on a USB drive</span></td><td><span lang="sr">najsigurniji izbor za stone računare</span><span lang="en">the safest choice for desktops</span></td></tr>
+<tr><td><span lang="sr">iz Windowsa</span><span lang="en">from Windows</span></td><td><span lang="sr">program proizvođača ili Windows Update</span><span lang="en">the maker's program or Windows Update</span></td><td><span lang="sr">laptopovi</span><span lang="en">laptops</span></td></tr>
+<tr><td>USB Flashback</td><td><span lang="sr">poseban USB port i dugme na ploči</span><span lang="en">a special USB port and button on the board</span></td><td><span lang="sr">i kad se računar ne pokreće ili nema procesor</span><span lang="en">even when the computer does not start or has no processor</span></td></tr>
+</tbody></table></div>
+</div>
+  </div>
+</section>
+
+<section class="sec" id="postupak" data-toc>
+  <div class="sec-head">
+    <p class="eyebrow"><b><span lang="sr">Deo 6</span><span lang="en">Part 6</span></b> · <span lang="sr">bez žurbe</span><span lang="en">no rush</span></p>
+    <h2><span lang="sr">Bezbedan postupak</span><span lang="en">A safe procedure</span></h2>
+  </div>
+  <div class="grid">
+<div class="intro">
+<ol class="steps-inline" lang="sr"><li><div>Zapiši tačan <strong>model i reviziju</strong> ploče (piše na ploči i u <code>msinfo32</code>) i trenutnu verziju BIOS-a.</div></li><li><div>Preuzmi datoteku <strong>samo sa sajta proizvođača</strong> i pročitaj šta nova verzija donosi.</div></li><li><div>Sačuvaj važne podatke, zapiši svoja podešavanja i pripremi ključ za BitLocker.</div></li><li><div>Raspakovanu datoteku stavi na USB formatiran kao FAT32.</div></li><li><div>Obezbedi struju: laptop na punjaču, stoni računar po mogućstvu na UPS-u.</div></li><li><div>Pokreni alat i <strong>ne diraj računar</strong> dok ne završi i sam se ne pokrene ponovo.</div></li><li><div>Uđi u BIOS, proveri verziju i vrati svoja podešavanja: ažuriranje ih obično vraća na fabrička.</div></li></ol>
+<ol class="steps-inline" lang="en"><li><div>Write down the exact <strong>model and revision</strong> of the board (printed on it and in <code>msinfo32</code>) and the current BIOS version.</div></li><li><div>Download the file <strong>only from the maker's site</strong> and read what the new version brings.</div></li><li><div>Back up important data, write down your settings and have the BitLocker key ready.</div></li><li><div>Put the unpacked file on a USB drive formatted as FAT32.</div></li><li><div>Secure the power: a laptop on its charger, a desktop on a UPS if possible.</div></li><li><div>Start the tool and <strong>do not touch the computer</strong> until it finishes and restarts by itself.</div></li><li><div>Open the BIOS, check the version and restore your settings: an update usually resets them to factory values.</div></li></ol>
+</div>
+<figure class="lab" id="lab-flash">
+<div class="os-panel os-flash">
+<div class="os-chip" id="fl-chip" aria-hidden="true"></div>
+<div class="os-bar"><i id="fl-bar"></i></div>
+<p class="calc" id="fl-phase"></p>
+</div>
+<div class="controls">
+<div class="btns"><span class="lbl"><span lang="sr">Datoteka</span><span lang="en">File</span></span><div class="seg" id="fl-file" role="group"><button type="button" data-v="ok" aria-pressed="true"><span lang="sr">za moj model</span><span lang="en">for my model</span></button><button type="button" data-v="bad" aria-pressed="false"><span lang="sr">za sličan model</span><span lang="en">for a similar model</span></button></div></div>
+<div class="btns"><label class="switch"><input type="checkbox" id="fl-ups"> UPS</label><label class="switch"><input type="checkbox" id="fl-dual"> <span lang="sr">rezervni BIOS (Dual BIOS)</span><span lang="en">backup BIOS (Dual BIOS)</span></label></div>
+<div class="btns"><button type="button" class="btn primary" id="fl-go"><span lang="sr">Pokreni ažuriranje</span><span lang="en">Start the update</span></button><button type="button" class="btn" id="fl-cut"><span lang="sr">Nestane struje!</span><span lang="en">Power cut!</span></button></div>
+</div>
+<div class="readout" aria-live="polite"><div class="calc" id="lab-flash-calc"></div><div class="result" id="lab-flash-result"></div><div class="calc" id="lab-flash-note"></div></div>
+<figcaption><span lang="sr">Pokreni ažuriranje, pa u nekom trenutku „isključi struju”. Uporedi šta se desi u različitim fazama, sa UPS-om i sa rezervnim BIOS-om.</span><span lang="en">Start the update and "cut the power" at some point. Compare what happens in different phases, with a UPS and with a backup BIOS.</span></figcaption>
+</figure>
+<div class="rest">
+<h3><span lang="sr">Ako ipak pođe po zlu</span><span lang="en">If it still goes wrong</span></h3>
+<ul class="plain" lang="sr"><li>ploča sa <strong>Dual BIOS</strong>-om se sama pokreće iz rezervnog čipa;</li><li><strong>USB Flashback</strong> može ponovo da upiše BIOS i kad se računar ne pokreće;</li><li>ako nema ni jedno ni drugo, čip mora da upiše servis posebnim uređajem.</li></ul>
+<ul class="plain" lang="en"><li>a board with <strong>Dual BIOS</strong> starts from the backup chip by itself;</li><li><strong>USB Flashback</strong> can write the BIOS again even when the computer does not start;</li><li>if there is neither, a repair shop must write the chip with a special device.</li></ul>
+</div>
+  </div>
+</section>
+
+<section class="sec" id="primeri" data-toc>
+  <div class="sec-head">
+    <p class="eyebrow"><b><span lang="sr">Deo 7</span><span lang="en">Part 7</span></b> · <span lang="sr">vežbaj</span><span lang="en">practice</span></p>
+    <h2><span lang="sr">Rešeni primeri</span><span lang="en">Worked examples</span></h2>
+  </div>
+  <div class="grid nolab">
+<div class="rest">
+<div class="ex"><h4><span lang="sr">Primer 1 · instalacija sa USB-a</span><span lang="en">Example 1 · installing from USB</span></h4><p class="given" lang="sr">Dato: ubacio si USB sa Windows instalacijom, ali računar svaki put pokrene stari sistem.</p>
+<p class="given" lang="en">Given: you plugged in a USB drive with the Windows installer, but the computer always starts the old system.</p><ol lang="sr"><li>Uđi u BIOS (Delete ili F2) i otvori karticu Boot.</li><li>Stavi USB na prvo mesto u Boot Order.</li><li>Sačuvaj sa F10. Posle instalacije vrati disk na prvo mesto.</li></ol>
+<ol lang="en"><li>Open the BIOS (Delete or F2) and go to the Boot tab.</li><li>Put USB first in the Boot Order.</li><li>Save with F10. After the installation put the disk back in first place.</li></ol><p class="answer"><span lang="sr">Boot Order: USB pa disk, F10</span><span lang="en">Boot Order: USB then the disk, F10</span></p></div><div class="ex"><h4><span lang="sr">Primer 2 · sat stalno kasni</span><span lang="en">Example 2 · the clock is always wrong</span></h4><p class="given" lang="sr">Dato: posle svakog isključivanja iz struje datum je 1. januar 2020, a redosled pokretanja se menja.</p>
+<p class="given" lang="en">Given: after every unplugging the date is 1 January 2020, and the boot order changes.</p><ol lang="sr"><li>Sat i podešavanja se gube samo kad nema struje.</li><li>To čuva baterija CR2032 na ploči.</li><li>Zameni bateriju, pa podesi datum i redosled pokretanja.</li></ol>
+<ol lang="en"><li>The clock and settings are lost only when there is no power.</li><li>The CR2032 battery on the board keeps them.</li><li>Replace the battery, then set the date and boot order.</li></ol><p class="answer"><span lang="sr">prazna CMOS baterija</span><span lang="en">a flat CMOS battery</span></p></div><div class="ex"><h4><span lang="sr">Primer 3 · da li ažurirati</span><span lang="en">Example 3 · to update or not</span></h4><p class="given" lang="sr">Dato: računar radi bez greške, a na sajtu proizvođača postoji novija verzija BIOS-a uz opis „podrška za nove procesore”. Šta radiš?</p>
+<p class="given" lang="en">Given: the computer works without errors, and the maker's site has a newer BIOS with the note "support for new processors". What do you do?</p><ol lang="sr"><li>Da li imaš problem koji ta verzija rešava? Ne.</li><li>Da li kupuješ nov procesor? Ne.</li><li>Rizik je mali, ali korist ne postoji.</li></ol>
+<ol lang="en"><li>Do you have a problem this version solves? No.</li><li>Are you buying a new processor? No.</li><li>The risk is small, but there is no benefit.</li></ol><p class="answer"><span lang="sr">ne ažuriraš dok ne postane potrebno</span><span lang="en">you do not update until it is needed</span></p></div>
+</div>
+  </div>
+</section>
+
+<section class="sec" id="greske" data-toc>
+  <div class="sec-head">
+    <p class="eyebrow"><b><span lang="sr">Deo 8</span><span lang="en">Part 8</span></b> · <span lang="sr">pazi</span><span lang="en">watch out</span></p>
+    <h2><span lang="sr">Česte greške</span><span lang="en">Common mistakes</span></h2>
+  </div>
+  <div class="grid nolab">
+<div class="rest">
+<ul class="pitfalls" lang="sr"><li><div><b>Mešanje BIOS-a i CMOS-a.</b> BIOS je program, CMOS su njegova podešavanja. Vađenje baterije briše podešavanja, a ne program.</div></li><li><div><b>Izlazak bez čuvanja.</b> Izmene važe tek posle Save &amp; Exit (F10).</div></li><li><div><b>Promena SATA Mode na računaru koji radi.</b> Windows je instaliran sa drajverom za jedan način, pa posle promene ne može da se pokrene. Vrati staru vrednost.</div></li><li><div><b>BIOS za „skoro isti” model.</b> Revizije iste ploče mogu da imaju različit BIOS. Proveri i broj revizije.</div></li><li><div><b>Gašenje računara jer „predugo traje”.</b> Ekran može da bude crn i po nekoliko minuta. Sačekaj.</div></li></ul>
+<ul class="pitfalls" lang="en"><li><div><b>Mixing up the BIOS and the CMOS.</b> The BIOS is a program, the CMOS holds its settings. Taking the battery out erases the settings, not the program.</div></li><li><div><b>Leaving without saving.</b> Changes take effect only after Save &amp; Exit (F10).</div></li><li><div><b>Changing SATA Mode on a working computer.</b> Windows was installed with a driver for one mode, so after the change it cannot start. Put the old value back.</div></li><li><div><b>A BIOS for an "almost identical" model.</b> Revisions of the same board can have different BIOS files. Check the revision number too.</div></li><li><div><b>Switching off because "it takes too long".</b> The screen can stay black for several minutes. Wait.</div></li></ul>
+</div>
+  </div>
+</section>
+
+<section class="sec" id="sazetak" data-toc>
+  <div class="sec-head">
+    <p class="eyebrow"><b><span lang="sr">Deo 9</span><span lang="en">Part 9</span></b> · <span lang="sr">ukratko</span><span lang="en">in short</span></p>
+    <h2><span lang="sr">Sažetak</span><span lang="en">Summary</span></h2>
+  </div>
+  <div class="grid nolab">
+<div class="rest">
+<div class="summary"><ul lang="sr"><li>BIOS je program u flash čipu, a CMOS memorija sa podešavanjima i satom koju čuva baterija CR2032.</li><li>Ulazak: Delete ili F2 odmah posle uključivanja, ili iz Windowsa preko naprednog pokretanja.</li><li>Najčešće se podešavaju datum, redosled pokretanja, virtuelizacija, XMP i ventilatori; F10 čuva izmene.</li><li>Secure Boot i TPM ostavi uključene, a ključ za BitLocker pripremi pre promena.</li><li>BIOS se ažurira samo sa razlogom, datotekom za tačan model i uz sigurno napajanje.</li><li>Ako podešavanje ne valja, Clear CMOS; ako ažuriranje propadne, Dual BIOS ili USB Flashback.</li></ul>
+<ul lang="en"><li>The BIOS is a program in a flash chip, and the CMOS is a memory with the settings and the clock, kept alive by a CR2032 battery.</li><li>Getting in: Delete or F2 right after power-on, or from Windows through advanced startup.</li><li>The most common settings are the date, boot order, virtualization, XMP and fans; F10 saves the changes.</li><li>Leave Secure Boot and the TPM on, and have the BitLocker key ready before making changes.</li><li>The BIOS is updated only for a reason, with a file for the exact model and with secure power.</li><li>If a setting is wrong, Clear CMOS; if an update fails, Dual BIOS or USB Flashback.</li></ul></div>
+</div>
+  </div>
+</section>
+
+<section id="test" data-test="OS08" data-toc data-toc-sr="Test" data-toc-en="Test"></section>
+<nav class="pager" data-slot="pager"></nav>
+</main>
+<div id="site-footer"></div>
+<script src="../config.js"></script>
+<script src="../assets/js/lessons.js"></script>
+<script src="../assets/vendor/katex/katex.min.js"></script>
+<script src="../assets/vendor/katex/auto-render.min.js"></script>
+<script src="../assets/js/core.js"></script>
+<script src="../assets/js/lab2d.js"></script>
+<script src="../assets/js/lessons/os-labs.js"></script>
+</body>
+</html>

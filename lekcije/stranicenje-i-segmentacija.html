@@ -1,0 +1,241 @@
+<!doctype html>
+<html lang="sr-Latn">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<meta name="description" content="Stranice, okviri i tabela stranica, prevođenje logičke adrese u fizičku, segmenti sa bazom i granicom, promašaj stranice i zamena, sistem datoteka, klasteri, FAT32, exFAT, NTFS i ext4.">
+<title>Straničenje i segmentacija · lav</title>
+<script>try{var h=JSON.parse(localStorage.getItem("lav-hs"));if(h&&h.secure&&h.until>Date.now())document.documentElement.className+=" lav-locked"}catch(e){}</script>
+<script src="../assets/js/fingerprint-lock.js" data-lock></script>
+<link rel="icon" href="../assets/img/favicon.svg" type="image/svg+xml">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Archivo:wdth,wght@62..125,400..900&family=Atkinson+Hyperlegible+Next:ital,wght@0,400;0,700;1,400&family=IBM+Plex+Mono:wght@400;500;600&family=STIX+Two+Text:ital,wght@1,500;1,600&display=swap">
+<link rel="stylesheet" href="../assets/vendor/katex/katex.min.css">
+<link rel="stylesheet" href="../assets/css/lav.css">
+</head>
+<body data-nav="library">
+<div id="site-header"></div>
+
+<div class="wrap" id="lesson-top" data-slug="stranicenje-i-segmentacija">
+  <aside class="goals">
+    <p class="eyebrow"><span lang="sr">Posle ove lekcije umeš da</span><span lang="en">After this lesson you can</span></p>
+    <ul lang="sr"><li><b>Tema 1.</b> objasniš pojmove straničenja i segmentacije kod upravljanja memorijom;</li><li><b>Tema 2.</b> razumeš sistem datoteka.</li></ul>
+<ul lang="en"><li><b>Topic 1.</b> explain paging and segmentation in memory management;</li><li><b>Topic 2.</b> understand a file system.</li></ul>
+  </aside>
+</div>
+<nav class="lp-toc" data-slot="toc"></nav>
+
+<main class="wrap">
+
+<div class="tema" id="tema-1"><b><span lang="sr">Tema 1</span><span lang="en">Topic 1</span></b><p><span lang="sr">Straničenje i segmentacija kod upravljanja memorijom</span><span lang="en">Paging and segmentation in memory management</span></p></div>
+
+<section class="sec" id="stranicenje" data-toc>
+  <div class="sec-head">
+    <p class="eyebrow"><b><span lang="sr">Deo 1</span><span lang="en">Part 1</span></b> · <span lang="sr">jednaki delovi</span><span lang="en">equal pieces</span></p>
+    <h2><span lang="sr">Straničenje</span><span lang="en">Paging</span></h2>
+  </div>
+  <div class="grid nolab">
+<div class="intro">
+<p lang="sr">U prošloj lekciji je problem bio to što proces traži jedan neprekidan deo memorije. <strong>Straničenje</strong> (paging) ga rešava tako što proces isecka na male, jednake delove koji mogu da stoje bilo gde.</p>
+<p lang="en">In the last lesson the problem was that a process needs one unbroken piece of memory. <strong>Paging</strong> solves it by cutting the process into small, equal pieces that can be placed anywhere.</p>
+<ul class="plain" lang="sr"><li>Memorija procesa deli se na <strong>stranice</strong> (pages), najčešće od 4 KB.</li><li>RAM se deli na <strong>okvire</strong> (frames) iste veličine. Svaka stranica staje u bilo koji slobodan okvir.</li><li><strong>Tabela stranica</strong> pamti u kom okviru je koja stranica. Svaki proces ima svoju.</li></ul>
+<ul class="plain" lang="en"><li>The memory of a process is divided into <strong>pages</strong>, usually of 4 KB.</li><li>RAM is divided into <strong>frames</strong> of the same size. Any page fits into any free frame.</li><li>The <strong>page table</strong> remembers which page is in which frame. Every process has its own.</li></ul>
+<p lang="sr">Pošto su svi delovi jednaki, nema rupa u koje ništa ne staje: <strong>spoljna fragmentacija nestaje</strong>. Gubi se samo ostatak poslednje stranice, u proseku pola stranice po procesu.</p>
+<p lang="en">Because all pieces are equal, there are no holes that nothing fits into: <strong>external fragmentation disappears</strong>. Only the rest of the last page is lost, on average half a page per process.</p>
+<details class="think"><summary><span lang="sr">Pomisli prvo: na šta te podseća tabela stranica?</span><span lang="en">Think first: what does a page table remind you of?</span></summary><div class="ans"><p lang="sr">Na sadržaj knjige čije su stranice istrgnute i ubačene u registrator bilo kojim redom. Dok imaš sadržaj, knjigu možeš da čitaš redom.</p>
+<p lang="en">The table of contents of a book whose pages have been torn out and filed in any order. As long as you have the contents, you can read the book in order.</p></div></details>
+</div>
+  </div>
+</section>
+
+<section class="sec" id="prevodjenje" data-toc>
+  <div class="sec-head">
+    <p class="eyebrow"><b><span lang="sr">Deo 2</span><span lang="en">Part 2</span></b> · <span lang="sr">od logičke do fizičke</span><span lang="en">from logical to physical</span></p>
+    <h2><span lang="sr">Prevođenje adrese</span><span lang="en">Translating an address</span></h2>
+  </div>
+  <div class="grid">
+<div class="intro">
+<p lang="sr">Program zna samo svoju logičku adresu. Ona se deli na <strong>broj stranice</strong> \(s\) i <strong>pomeraj</strong> \(d\) (koliko bajtova od početka stranice). Stranica se u tabeli zameni okvirom \(o\), a pomeraj ostaje isti:</p>
+<p lang="en">A program knows only its logical address. It splits into a <strong>page number</strong> \(s\) and an <strong>offset</strong> \(d\) (how many bytes from the start of the page). The page is replaced by the frame \(o\) from the table, and the offset stays the same:</p>
+<div class="formula"><div class="tex">\[ s = \left\lfloor \frac{L}{v} \right\rfloor \quad d = L - s\,v \quad F = o\,v + d \]</div><dl class="legend"><div><dt>L</dt><dd><span lang="sr">logička adresa</span><span lang="en">logical address</span></dd><span class="unit">B</span></div><div><dt>v</dt><dd><span lang="sr">veličina stranice</span><span lang="en">page size</span></dd><span class="unit">B</span></div><div><dt>s, d</dt><dd><span lang="sr">broj stranice i pomeraj</span><span lang="en">page number and offset</span></dd><span class="unit"></span></div><div><dt>o</dt><dd><span lang="sr">okvir u kome je stranica (iz tabele)</span><span lang="en">frame holding the page (from the table)</span></dd><span class="unit"></span></div><div><dt>F</dt><dd><span lang="sr">fizička adresa</span><span lang="en">physical address</span></dd><span class="unit">B</span></div></dl></div>
+</div>
+<figure class="lab" id="lab-adrese">
+<div class="viewport" style="aspect-ratio:16/10"><canvas tabindex="0" aria-label="Prevođenje logičke adrese u fizičku / Translating a logical address into a physical one"></canvas></div>
+<div class="controls"><div class="btns"><span class="lbl"><span lang="sr">Način</span><span lang="en">Method</span></span><div class="seg" id="adr-mode" role="group"><button type="button" data-v="page" aria-pressed="true"><span lang="sr">straničenje</span><span lang="en">paging</span></button><button type="button" data-v="seg" aria-pressed="false"><span lang="sr">segmentacija</span><span lang="en">segmentation</span></button></div></div><div class="btns" data-adr="page"><span class="lbl"><span lang="sr">Stranica</span><span lang="en">Page</span></span><div class="seg" id="adr-size" role="group"><button type="button" data-v="1024" aria-pressed="true">1 KB</button><button type="button" data-v="2048" aria-pressed="false">2 KB</button><button type="button" data-v="4096" aria-pressed="false">4 KB</button></div></div><div class="ctl os-wide" data-adr="page"><label for="adr-la"><span lang="sr">Logička adresa L</span><span lang="en">Logical address L</span></label><output id="adr-la-out" for="adr-la"></output><input type="range" id="adr-la" min="0" max="8191" step="1" value="5300"></div><div class="btns" data-adr="page"><button type="button" class="btn" id="adr-load"><span lang="sr">Dovedi stranicu sa diska</span><span lang="en">Bring the page from disk</span></button></div><div class="btns" data-adr="seg" hidden><span class="lbl"><span lang="sr">Segment</span><span lang="en">Segment</span></span><div class="seg" id="adr-seg" role="group"><button type="button" data-v="0" aria-pressed="true"><span lang="sr">kod</span><span lang="en">code</span></button><button type="button" data-v="1" aria-pressed="false"><span lang="sr">podaci</span><span lang="en">data</span></button><button type="button" data-v="2" aria-pressed="false"><span lang="sr">hip</span><span lang="en">heap</span></button><button type="button" data-v="3" aria-pressed="false"><span lang="sr">stek</span><span lang="en">stack</span></button></div></div><div class="ctl os-wide" data-adr="seg" hidden><label for="adr-off"><span lang="sr">Pomeraj d</span><span lang="en">Offset d</span></label><output id="adr-off-out" for="adr-off"></output><input type="range" id="adr-off" min="0" max="1500" step="10" value="640"></div></div>
+<div class="readout" aria-live="polite"><div class="calc" id="lab-adrese-calc"></div><div class="result" id="lab-adrese-result"></div><div class="calc" id="lab-adrese-note"></div></div>
+<figcaption><span lang="sr">Pomeraj adresu i prati strelicu od procesa, preko tabele, do RAM-a. Kod straničenja potraži stranicu koja je na disku, a kod segmentacije pređi granicu segmenta.</span><span lang="en">Move the address and follow the arrow from the process, through the table, to RAM. With paging, look for a page that is on the disk; with segmentation, go past the limit of a segment.</span></figcaption>
+</figure>
+  </div>
+</section>
+
+<section class="sec" id="segmentacija" data-toc>
+  <div class="sec-head">
+    <p class="eyebrow"><b><span lang="sr">Deo 3</span><span lang="en">Part 3</span></b> · <span lang="sr">delovi sa smislom</span><span lang="en">pieces with a meaning</span></p>
+    <h2><span lang="sr">Segmentacija</span><span lang="en">Segmentation</span></h2>
+  </div>
+  <div class="grid nolab">
+<div class="intro">
+<p lang="sr">Straničenje seče program „na slepo”: jedna stranica može da sadrži kraj koda i početak podataka. <strong>Segmentacija</strong> ga deli po smislu, na <strong>segmente</strong> različite veličine: kod, podaci, hip, stek.</p>
+<p lang="en">Paging cuts a program "blindly": one page can hold the end of the code and the start of the data. <strong>Segmentation</strong> divides it by meaning, into <strong>segments</strong> of different sizes: code, data, heap, stack.</p>
+<p lang="sr">Tabela segmenata za svaki segment pamti <strong>bazu</strong> (gde počinje u RAM-u) i <strong>granicu</strong> (koliko je dugačak). Fizička adresa je baza + pomeraj, ali samo ako je pomeraj manji od granice. Ako nije, procesor javlja grešku i OS prekida program (<i>segmentation fault</i>).</p>
+<p lang="en">For every segment the segment table holds a <strong>base</strong> (where it starts in RAM) and a <strong>limit</strong> (how long it is). The physical address is base + offset, but only if the offset is smaller than the limit. If it is not, the processor reports an error and the OS stops the program (a <i>segmentation fault</i>).</p>
+<div class="tbl-wrap"><table class="scale free os-t"><caption><span lang="sr">Straničenje i segmentacija</span><span lang="en">Paging and segmentation</span></caption><thead><tr><th><span lang="sr">Osobina</span><span lang="en">Property</span></th><th><span lang="sr">Straničenje</span><span lang="en">Paging</span></th><th><span lang="sr">Segmentacija</span><span lang="en">Segmentation</span></th></tr></thead><tbody>
+<tr><td><span lang="sr">veličina delova</span><span lang="en">size of the pieces</span></td><td><span lang="sr">jednaka (npr. 4 KB)</span><span lang="en">equal (e.g. 4 KB)</span></td><td><span lang="sr">različita, po potrebi</span><span lang="en">different, as needed</span></td></tr>
+<tr><td><span lang="sr">deli se prema</span><span lang="en">divided by</span></td><td><span lang="sr">veličini, bez smisla</span><span lang="en">size, without meaning</span></td><td><span lang="sr">smislu: kod, podaci, stek</span><span lang="en">meaning: code, data, stack</span></td></tr>
+<tr><td><span lang="sr">tabela pamti</span><span lang="en">the table holds</span></td><td><span lang="sr">okvir</span><span lang="en">the frame</span></td><td><span lang="sr">bazu i granicu</span><span lang="en">the base and the limit</span></td></tr>
+<tr><td><span lang="sr">fragmentacija</span><span lang="en">fragmentation</span></td><td><span lang="sr">mala unutrašnja</span><span lang="en">a little internal</span></td><td><span lang="sr">spoljna</span><span lang="en">external</span></td></tr>
+<tr><td><span lang="sr">zaštita</span><span lang="en">protection</span></td><td><span lang="sr">po stranici</span><span lang="en">per page</span></td><td><span lang="sr">prirodna: kod samo za čitanje, podaci bez izvršavanja</span><span lang="en">natural: code read-only, data not executable</span></td></tr>
+<tr><td><span lang="sr">vidi li je programer</span><span lang="en">visible to the programmer</span></td><td><span lang="sr">ne</span><span lang="en">no</span></td><td><span lang="sr">da</span><span lang="en">yes</span></td></tr>
+</tbody></table></div>
+<p lang="sr">Može i zajedno: program se podeli na segmente, a svaki segment na stranice. Današnji računari (64-bitni Windows i Linux) praktično koriste samo straničenje, a prava pristupa se zadaju za svaku stranicu.</p>
+<p lang="en">They can be combined: the program is divided into segments and every segment into pages. Today's computers (64-bit Windows and Linux) in practice use only paging, with access rights set for every page.</p>
+</div>
+  </div>
+</section>
+
+<section class="sec" id="promasaj" data-toc>
+  <div class="sec-head">
+    <p class="eyebrow"><b><span lang="sr">Deo 4</span><span lang="en">Part 4</span></b> · <span lang="sr">kad stranice nema u RAM-u</span><span lang="en">when a page is not in RAM</span></p>
+    <h2><span lang="sr">Promašaj stranice</span><span lang="en">Page faults</span></h2>
+  </div>
+  <div class="grid nolab">
+<div class="intro">
+<p lang="sr">U tabeli stranica uz svaku stranicu stoji i oznaka da li je u RAM-u. Ako nije, dešava se <strong>promašaj stranice</strong> (page fault). To nije kvar, nego redovan posao:</p>
+<p lang="en">Next to every page the page table also marks whether it is in RAM. If it is not, a <strong>page fault</strong> happens. It is not a malfunction but routine work:</p>
+<ol class="steps-inline" lang="sr"><li><div>Procesor prekida program i predaje kontrolu OS-u, a proces prelazi u stanje „čeka”.</div></li><li><div>OS nalazi slobodan okvir. Ako ga nema, bira stranicu koju će izbaciti.</div></li><li><div>Tražena stranica se učitava sa diska, a tabela se ispravlja.</div></li><li><div>Proces se vraća u red spremnih i ponavlja istu naredbu, sada uspešno.</div></li></ol>
+<ol class="steps-inline" lang="en"><li><div>The processor interrupts the program and hands control to the OS, and the process goes to the "waiting" state.</div></li><li><div>The OS finds a free frame. If there is none, it chooses a page to throw out.</div></li><li><div>The requested page is loaded from the disk and the table is corrected.</div></li><li><div>The process returns to the ready queue and repeats the same instruction, this time successfully.</div></li></ol>
+<div class="tbl-wrap"><table class="scale free os-t"><caption><span lang="sr">Koju stranicu izbaciti?</span><span lang="en">Which page to throw out?</span></caption><thead><tr><th><span lang="sr">Način</span><span lang="en">Way</span></th><th><span lang="sr">Izbacuje</span><span lang="en">Throws out</span></th></tr></thead><tbody>
+<tr><td>FIFO</td><td><span lang="sr">onu koja je najduže u memoriji</span><span lang="en">the one that has been in memory longest</span></td></tr>
+<tr><td>LRU</td><td><span lang="sr">onu koja najduže nije korišćena</span><span lang="en">the one not used for the longest time</span></td></tr>
+</tbody></table></div>
+<p lang="sr">Izbačene stranice idu u posebnu datoteku na disku: <code>pagefile.sys</code> u Windowsu, a <i>swap</i> particija ili datoteka u Linuxu. Tu se memorija dodiruje sa drugom temom ove lekcije, sistemom datoteka.</p>
+<p lang="en">Pages that are thrown out go to a special file on the disk: <code>pagefile.sys</code> in Windows, and a <i>swap</i> partition or file in Linux. This is where memory meets the second topic of this lesson, the file system.</p>
+</div>
+  </div>
+</section>
+
+<div class="tema t2" id="tema-2"><b><span lang="sr">Tema 2</span><span lang="en">Topic 2</span></b><p><span lang="sr">Sistem datoteka</span><span lang="en">The file system</span></p></div>
+
+<section class="sec" id="sistem-datoteka" data-toc>
+  <div class="sec-head">
+    <p class="eyebrow"><b><span lang="sr">Deo 5</span><span lang="en">Part 5</span></b> · <span lang="sr">red na disku</span><span lang="en">order on the disk</span></p>
+    <h2><span lang="sr">Šta je sistem datoteka</span><span lang="en">What a file system is</span></h2>
+  </div>
+  <div class="grid nolab">
+<div class="intro">
+<p lang="sr">Disk je samo ogroman niz numerisanih blokova. <strong>Datoteka</strong> je imenovani skup podataka, a <strong>sistem datoteka</strong> (file system) je način na koji OS te datoteke raspoređuje, pronalazi i čuva na disku. On odgovara na tri pitanja: <em>kako se datoteka zove</em>, <em>gde se nalazi</em> i <em>koji blokovi su slobodni</em>.</p>
+<p lang="en">A disk is just a huge row of numbered blocks. A <strong>file</strong> is a named collection of data, and a <strong>file system</strong> is the way the OS arranges, finds and keeps those files on the disk. It answers three questions: <em>what is the file called</em>, <em>where is it</em> and <em>which blocks are free</em>.</p>
+<p lang="sr">Datoteke su složene u <strong>fascikle</strong> (direktorijume), koje čine drvo. Mesto datoteke opisuje <strong>putanja</strong>:</p>
+<p lang="en">Files are arranged in <strong>folders</strong> (directories), which form a tree. A <strong>path</strong> describes where a file is:</p>
+<div class="tbl-wrap"><table class="scale free os-t"><caption><span lang="sr">Putanja u dva sistema</span><span lang="en">A path in two systems</span></caption><thead><tr><th><span lang="sr">Sistem</span><span lang="en">System</span></th><th><span lang="sr">Primer</span><span lang="en">Example</span></th><th><span lang="sr">Osobenost</span><span lang="en">Feature</span></th></tr></thead><tbody>
+<tr><td>Windows</td><td><code>C:\Users\Ana\Documents\referat.docx</code></td><td><span lang="sr">svaki disk ima slovo, velika i mala slova se ne razlikuju</span><span lang="en">every drive has a letter, upper and lower case are not distinguished</span></td></tr>
+<tr><td>Linux</td><td><code>/home/ana/dokumenta/referat.odt</code></td><td><span lang="sr">jedno drvo od korena <code>/</code>, velika i mala slova se razlikuju</span><span lang="en">a single tree from the root <code>/</code>, upper and lower case differ</span></td></tr>
+</tbody></table></div>
+<div class="tbl-wrap"><table class="scale free os-t"><caption><span lang="sr">Poznati sistemi datoteka</span><span lang="en">Well-known file systems</span></caption><thead><tr><th><span lang="sr">Sistem</span><span lang="en">System</span></th><th><span lang="sr">Najveća datoteka</span><span lang="en">Largest file</span></th><th><span lang="sr">Dozvole</span><span lang="en">Permissions</span></th><th><span lang="sr">Gde se koristi</span><span lang="en">Where it is used</span></th></tr></thead><tbody>
+<tr><td>FAT32</td><td>4 GB</td><td><span lang="sr">nema</span><span lang="en">none</span></td><td><span lang="sr">stari USB diskovi, EFI particija</span><span lang="en">old USB drives, the EFI partition</span></td></tr>
+<tr><td>exFAT</td><td><span lang="sr">praktično bez granice</span><span lang="en">practically no limit</span></td><td><span lang="sr">nema</span><span lang="en">none</span></td><td><span lang="sr">USB diskovi i SD kartice</span><span lang="en">USB drives and SD cards</span></td></tr>
+<tr><td>NTFS</td><td><span lang="sr">praktično bez granice</span><span lang="en">practically no limit</span></td><td><span lang="sr">da</span><span lang="en">yes</span></td><td><span lang="sr">Windows, sistemski disk</span><span lang="en">Windows, the system drive</span></td></tr>
+<tr><td>ext4</td><td>16 TB</td><td><span lang="sr">da</span><span lang="en">yes</span></td><td>Linux</td></tr>
+<tr><td>APFS</td><td><span lang="sr">praktično bez granice</span><span lang="en">practically no limit</span></td><td><span lang="sr">da</span><span lang="en">yes</span></td><td>macOS, iOS</td></tr>
+</tbody></table></div>
+<div class="rule-box green"><p class="eyebrow"><span lang="sr">Dnevnik promena</span><span lang="en">Journal</span></p><p lang="sr">NTFS i ext4 vode <strong>dnevnik</strong> (journal): pre izmene zapišu šta nameravaju. Ako nestane struje usred upisa, posle paljenja se dnevnik pročita i sistem datoteka se vrati u ispravno stanje. FAT32 i exFAT ga nemaju, pa se zato USB disk uvek <strong>bezbedno uklanja</strong>.</p>
+<p lang="en">NTFS and ext4 keep a <strong>journal</strong>: before a change they write down what they intend to do. If the power fails in the middle of writing, the journal is read after power-on and the file system returns to a correct state. FAT32 and exFAT do not have one, which is why a USB drive is always <strong>removed safely</strong>.</p></div>
+</div>
+  </div>
+</section>
+
+<section class="sec" id="klasteri" data-toc>
+  <div class="sec-head">
+    <p class="eyebrow"><b><span lang="sr">Deo 6</span><span lang="en">Part 6</span></b> · <span lang="sr">smeštanje na disk</span><span lang="en">placing files on the disk</span></p>
+    <h2><span lang="sr">Klasteri i fragmentacija</span><span lang="en">Clusters and fragmentation</span></h2>
+  </div>
+  <div class="grid">
+<div class="intro">
+<p lang="sr">Isto kao što se RAM deli na okvire, disk se deli na <strong>klastere</strong> (kod NTFS-a obično 4 KB). Datoteka zauzima ceo broj klastera, pa ostatak poslednjeg ostaje neiskorišćen:</p>
+<p lang="en">Just as RAM is divided into frames, the disk is divided into <strong>clusters</strong> (usually 4 KB in NTFS). A file takes a whole number of clusters, so the rest of the last one stays unused:</p>
+<div class="formula"><div class="tex">\[ k = \left\lceil \frac{S}{v} \right\rceil \qquad G = k\,v - S \]</div><dl class="legend"><div><dt>S</dt><dd><span lang="sr">veličina datoteke</span><span lang="en">file size</span></dd><span class="unit">KB</span></div><div><dt>v</dt><dd><span lang="sr">veličina klastera</span><span lang="en">cluster size</span></dd><span class="unit">KB</span></div><div><dt>k</dt><dd><span lang="sr">broj klastera (zaokružen naviše)</span><span lang="en">number of clusters (rounded up)</span></dd><span class="unit"></span></div><div><dt>G</dt><dd><span lang="sr">izgubljen prostor</span><span lang="en">lost space</span></dd><span class="unit">KB</span></div></dl></div>
+</div>
+<figure class="lab" id="lab-klasteri">
+<div class="viewport" style="aspect-ratio:16/10"><canvas tabindex="0" aria-label="Mapa diska podeljenog na klastere / A map of a disk divided into clusters"></canvas></div>
+<div class="controls"><div class="btns"><span class="lbl"><span lang="sr">Klaster</span><span lang="en">Cluster</span></span><div class="seg" id="kl-size" role="group"><button type="button" data-v="4" aria-pressed="false">4 KB</button><button type="button" data-v="16" aria-pressed="true">16 KB</button><button type="button" data-v="64" aria-pressed="false">64 KB</button></div></div><div class="btns"><button type="button" class="btn primary" id="kl-add"><span lang="sr">Upiši datoteku</span><span lang="en">Write a file</span></button><button type="button" class="btn" id="kl-del"><span lang="sr">Obriši datoteku</span><span lang="en">Delete a file</span></button><button type="button" class="btn" id="kl-defrag"><span lang="sr">Defragmentiraj</span><span lang="en">Defragment</span></button><button type="button" class="btn" id="kl-reset"><span lang="sr">Ispočetka</span><span lang="en">Start over</span></button></div></div>
+<div class="readout" aria-live="polite"><div class="calc" id="lab-klasteri-calc"></div><div class="result" id="lab-klasteri-result"></div><div class="calc" id="lab-klasteri-note"></div></div>
+<figcaption><span lang="sr">Disk od 2 MB. Svaka boja je jedna datoteka. Briši i upisuj naizmenično dok se neka datoteka ne pocepa na delove, pa defragmentiraj. Uporedi izgubljen prostor sa klasterima od 4 i 64 KB.</span><span lang="en">A 2 MB disk. Every colour is one file. Delete and write in turn until some file is split into pieces, then defragment. Compare the lost space with 4 and 64 KB clusters.</span></figcaption>
+</figure>
+<div class="rest">
+<h3><span lang="sr">Kako se pamti gde je datoteka</span><span lang="en">How the place of a file is remembered</span></h3>
+<figure class="fig" style="max-width:720px"><div class="os-scroll n"><svg class="dg" viewBox="0 0 470 268" role="img" aria-label="Uzastopna, ulančana i indeksirana dodela klastera / Contiguous, linked and indexed cluster allocation">
+<defs><marker id="al" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="6" markerHeight="6" orient="auto"><path d="M0 0L10 5L0 10z" fill="var(--copper)"/></marker></defs>
+<text x="18" y="18" text-anchor="start" lang="sr">uzastopna</text><text x="18" y="18" text-anchor="start" lang="en">contiguous</text><rect x="18" y="28" width="36" height="28" class="fills" stroke="var(--rule)"/><rect x="54" y="28" width="36" height="28" class="fills" stroke="var(--rule)"/><rect x="90" y="28" width="36" height="28" class="fillcs" stroke="var(--rule)"/><text x="108" y="47" text-anchor="middle">1</text><rect x="126" y="28" width="36" height="28" class="fillcs" stroke="var(--rule)"/><text x="144" y="47" text-anchor="middle">2</text><rect x="162" y="28" width="36" height="28" class="fillcs" stroke="var(--rule)"/><text x="180" y="47" text-anchor="middle">3</text><rect x="198" y="28" width="36" height="28" class="fillcs" stroke="var(--rule)"/><text x="216" y="47" text-anchor="middle">4</text><rect x="234" y="28" width="36" height="28" class="fills" stroke="var(--rule)"/><rect x="270" y="28" width="36" height="28" class="fills" stroke="var(--rule)"/><rect x="306" y="28" width="36" height="28" class="fills" stroke="var(--rule)"/><rect x="342" y="28" width="36" height="28" class="fills" stroke="var(--rule)"/><rect x="378" y="28" width="36" height="28" class="fills" stroke="var(--rule)"/><rect x="414" y="28" width="36" height="28" class="fills" stroke="var(--rule)"/>
+<text x="18" y="88" text-anchor="start" lang="sr">ulančana (FAT)</text><text x="18" y="88" text-anchor="start" lang="en">linked (FAT)</text><rect x="18" y="118" width="36" height="28" class="fills" stroke="var(--rule)"/><rect x="54" y="118" width="36" height="28" class="fillcs" stroke="var(--rule)"/><text x="72" y="137" text-anchor="middle">1</text><rect x="90" y="118" width="36" height="28" class="fills" stroke="var(--rule)"/><rect x="126" y="118" width="36" height="28" class="fills" stroke="var(--rule)"/><rect x="162" y="118" width="36" height="28" class="fillcs" stroke="var(--rule)"/><text x="180" y="137" text-anchor="middle">2</text><rect x="198" y="118" width="36" height="28" class="fills" stroke="var(--rule)"/><rect x="234" y="118" width="36" height="28" class="fillcs" stroke="var(--rule)"/><text x="252" y="137" text-anchor="middle">3</text><rect x="270" y="118" width="36" height="28" class="fills" stroke="var(--rule)"/><rect x="306" y="118" width="36" height="28" class="fills" stroke="var(--rule)"/><rect x="342" y="118" width="36" height="28" class="fills" stroke="var(--rule)"/><rect x="378" y="118" width="36" height="28" class="fillcs" stroke="var(--rule)"/><text x="396" y="137" text-anchor="middle">4</text><rect x="414" y="118" width="36" height="28" class="fills" stroke="var(--rule)"/>
+<path class="wc" style="stroke-width:1.8" d="M78 117Q126 93 175 115" marker-end="url(#al)"/><path class="wc" style="stroke-width:1.8" d="M186 117Q216 95 247 115" marker-end="url(#al)"/><path class="wc" style="stroke-width:1.8" d="M258 117Q324 89 391 115" marker-end="url(#al)"/>
+<text x="18" y="180" text-anchor="start" lang="sr">indeksirana (i = spisak klastera)</text><text x="18" y="180" text-anchor="start" lang="en">indexed (i = the list of clusters)</text><rect x="18" y="190" width="36" height="28" class="fillfs" stroke="var(--rule)"/><text x="36" y="209" text-anchor="middle">i</text><rect x="54" y="190" width="36" height="28" class="fills" stroke="var(--rule)"/><rect x="90" y="190" width="36" height="28" class="fills" stroke="var(--rule)"/><rect x="126" y="190" width="36" height="28" class="fillcs" stroke="var(--rule)"/><text x="144" y="209" text-anchor="middle">1</text><rect x="162" y="190" width="36" height="28" class="fills" stroke="var(--rule)"/><rect x="198" y="190" width="36" height="28" class="fillcs" stroke="var(--rule)"/><text x="216" y="209" text-anchor="middle">2</text><rect x="234" y="190" width="36" height="28" class="fills" stroke="var(--rule)"/><rect x="270" y="190" width="36" height="28" class="fills" stroke="var(--rule)"/><rect x="306" y="190" width="36" height="28" class="fillcs" stroke="var(--rule)"/><text x="324" y="209" text-anchor="middle">3</text><rect x="342" y="190" width="36" height="28" class="fills" stroke="var(--rule)"/><rect x="378" y="190" width="36" height="28" class="fills" stroke="var(--rule)"/><rect x="414" y="190" width="36" height="28" class="fillcs" stroke="var(--rule)"/><text x="432" y="209" text-anchor="middle">4</text>
+<path class="wfd" d="M36 219Q90 245.5 144 220"/><path class="wfd" d="M36 219Q126 254.5 216 220"/><path class="wfd" d="M36 219Q180 268 324 220"/><path class="wfd" d="M36 219Q234 281.5 432 220"/>
+</svg></div><figcaption><span lang="sr">Ista datoteka od četiri klastera, zapisana na tri načina.</span><span lang="en">The same four-cluster file, stored in three ways.</span></figcaption></figure>
+<ul class="plain" lang="sr"><li><strong>Uzastopna</strong>: svi klasteri su zajedno. Najbrže čitanje, ali datoteka teško raste.</li><li><strong>Ulančana</strong>: svaki klaster pokazuje na sledeći. Kod FAT-a su pokazivači u jednoj tabeli.</li><li><strong>Indeksirana</strong>: poseban zapis sadrži spisak svih klastera. U Linuxu je to <i>inode</i>, a u NTFS-u zapis u tabeli MFT.</li></ul>
+<ul class="plain" lang="en"><li><strong>Contiguous</strong>: all clusters are together. Fastest to read, but the file is hard to extend.</li><li><strong>Linked</strong>: every cluster points to the next. In FAT the pointers are in one table.</li><li><strong>Indexed</strong>: a separate record holds the list of all clusters. In Linux it is the <i>inode</i>, in NTFS a record in the MFT table.</li></ul>
+<p lang="sr">Kad je datoteka u rasutim delovima, kaže se da je <strong>fragmentisana</strong>. Na HDD-u to usporava čitanje, jer glava mora da se pomera. SSD nema glavu, pa mu defragmentacija ne treba i samo ga nepotrebno troši; Windows za njega umesto toga pokreće naredbu TRIM.</p>
+<p lang="en">When a file is in scattered pieces, it is <strong>fragmented</strong>. On an HDD this slows down reading, because the head must move. An SSD has no head, so it does not need defragmenting, which only wears it out; Windows runs the TRIM command for it instead.</p>
+</div>
+  </div>
+</section>
+
+<section class="sec" id="primeri" data-toc>
+  <div class="sec-head">
+    <p class="eyebrow"><b><span lang="sr">Deo 7</span><span lang="en">Part 7</span></b> · <span lang="sr">vežbaj</span><span lang="en">practice</span></p>
+    <h2><span lang="sr">Rešeni primeri</span><span lang="en">Worked examples</span></h2>
+  </div>
+  <div class="grid nolab">
+<div class="rest">
+<div class="ex"><h4><span lang="sr">Primer 1 · fizička adresa</span><span lang="en">Example 1 · a physical address</span></h4><p class="given" lang="sr">Dato: stranica je 1 KB (1024 B), logička adresa 2500, a stranica 2 je u okviru 5. Kolika je fizička adresa?</p>
+<p class="given" lang="en">Given: a page is 1 KB (1024 B), the logical address is 2500, and page 2 is in frame 5. What is the physical address?</p><ol lang="sr"><li>\(s = \lfloor 2500/1024 \rfloor = 2\).</li><li>\(d = 2500 - 2\cdot 1024 = 452\).</li><li>\(F = 5\cdot 1024 + 452 = 5572\).</li></ol>
+<ol lang="en"><li>\(s = \lfloor 2500/1024 \rfloor = 2\).</li><li>\(d = 2500 - 2\cdot 1024 = 452\).</li><li>\(F = 5\cdot 1024 + 452 = 5572\).</li></ol><p class="answer"><span lang="sr">F = 5572</span><span lang="en">F = 5572</span></p></div><div class="ex"><h4><span lang="sr">Primer 2 · segment i granica</span><span lang="en">Example 2 · a segment and its limit</span></h4><p class="given" lang="sr">Dato: segment ima bazu 4300 i granicu 1100. Proveri pristupe sa pomerajem 852 i 1200.</p>
+<p class="given" lang="en">Given: a segment has base 4300 and limit 1100. Check accesses with offsets 852 and 1200.</p><ol lang="sr"><li>852 &lt; 1100, pa je adresa \(4300 + 852 = 5152\).</li><li>1200 ≥ 1100: van segmenta je.</li><li>Procesor ne pristupa memoriji, nego javlja grešku.</li></ol>
+<ol lang="en"><li>852 &lt; 1100, so the address is \(4300 + 852 = 5152\).</li><li>1200 ≥ 1100: it is outside the segment.</li><li>The processor does not access memory but reports an error.</li></ol><p class="answer"><span lang="sr">prvi: 5152 · drugi: greška, program se prekida</span><span lang="en">first: 5152 · second: an error, the program is stopped</span></p></div><div class="ex"><h4><span lang="sr">Primer 3 · FIFO i LRU</span><span lang="en">Example 3 · FIFO and LRU</span></h4><p class="given" lang="sr">Dato: u RAM staju 3 stranice, a program ih traži redom 1, 2, 3, 1, 4, 1. Koliko je promašaja?</p>
+<p class="given" lang="en">Given: 3 pages fit in RAM, and a program asks for them in the order 1, 2, 3, 1, 4, 1. How many page faults are there?</p><ol lang="sr"><li>Prve tri su promašaji u oba slučaja, a četvrti zahtev (1) je pogodak.</li><li>FIFO za 4 izbacuje 1 jer je najstarija, pa je i poslednji zahtev promašaj: ukupno 5.</li><li>LRU izbacuje 2 jer najduže nije korišćena, pa je poslednji zahtev pogodak: ukupno 4.</li></ol>
+<ol lang="en"><li>The first three are faults in both cases, and the fourth request (1) is a hit.</li><li>For 4, FIFO throws out 1 because it is the oldest, so the last request is also a fault: 5 in total.</li><li>LRU throws out 2 because it has not been used for longest, so the last request is a hit: 4 in total.</li></ol><p class="answer"><span lang="sr">FIFO: 5 · LRU: 4</span><span lang="en">FIFO: 5 · LRU: 4</span></p></div><div class="ex"><h4><span lang="sr">Primer 4 · izgubljen prostor</span><span lang="en">Example 4 · lost space</span></h4><p class="given" lang="sr">Dato: datoteka ima 130 KB. Koliko prostora se gubi sa klasterom od 4 KB, a koliko od 64 KB?</p>
+<p class="given" lang="en">Given: a file has 130 KB. How much space is lost with a 4 KB cluster, and how much with a 64 KB one?</p><ol lang="sr"><li>4 KB: \(k = \lceil 130/4 \rceil = 33\), \(G = 132 - 130 = 2\) KB.</li><li>64 KB: \(k = \lceil 130/64 \rceil = 3\), \(G = 192 - 130 = 62\) KB.</li></ol>
+<ol lang="en"><li>4 KB: \(k = \lceil 130/4 \rceil = 33\), \(G = 132 - 130 = 2\) KB.</li><li>64 KB: \(k = \lceil 130/64 \rceil = 3\), \(G = 192 - 130 = 62\) KB.</li></ol><p class="answer"><span lang="sr">2 KB prema 62 KB</span><span lang="en">2 KB against 62 KB</span></p></div>
+</div>
+  </div>
+</section>
+
+<section class="sec" id="greske" data-toc>
+  <div class="sec-head">
+    <p class="eyebrow"><b><span lang="sr">Deo 8</span><span lang="en">Part 8</span></b> · <span lang="sr">pazi</span><span lang="en">watch out</span></p>
+    <h2><span lang="sr">Česte greške</span><span lang="en">Common mistakes</span></h2>
+  </div>
+  <div class="grid nolab">
+<div class="rest">
+<ul class="pitfalls" lang="sr"><li><div><b>Mešanje stranice i okvira.</b> Stranica je deo procesa, okvir je mesto u RAM-u. Iste su veličine, ali nisu isto.</div></li><li><div><b>Prevođenje pomeraja.</b> Tabela menja samo broj stranice. Pomeraj se prepisuje.</div></li><li><div><b>„Page fault znači da je memorija pokvarena.”</b> To je redovan događaj: stranica je na disku i treba je učitati. Pokvaren RAM se pokazuje rušenjem i plavim ekranom.</div></li><li><div><b>Film od 6 GB na FAT32.</b> Neće da se kopira ni kad ima dovoljno mesta, jer je najveća datoteka 4 GB. Koristi exFAT ili NTFS.</div></li><li><div><b>Defragmentacija SSD-a.</b> Ne ubrzava ga, a troši mu upise.</div></li></ul>
+<ul class="pitfalls" lang="en"><li><div><b>Mixing up a page and a frame.</b> A page is a part of the process, a frame is a place in RAM. They are the same size but not the same thing.</div></li><li><div><b>Translating the offset.</b> The table changes only the page number. The offset is copied.</div></li><li><div><b>"A page fault means the memory is broken."</b> It is a normal event: the page is on the disk and must be loaded. Faulty RAM shows up as crashes and stop errors.</div></li><li><div><b>A 6 GB film on FAT32.</b> It will not copy even if there is enough space, because the largest file is 4 GB. Use exFAT or NTFS.</div></li><li><div><b>Defragmenting an SSD.</b> It does not speed it up and it uses up its writes.</div></li></ul>
+</div>
+  </div>
+</section>
+
+<section class="sec" id="sazetak" data-toc>
+  <div class="sec-head">
+    <p class="eyebrow"><b><span lang="sr">Deo 9</span><span lang="en">Part 9</span></b> · <span lang="sr">ukratko</span><span lang="en">in short</span></p>
+    <h2><span lang="sr">Sažetak</span><span lang="en">Summary</span></h2>
+  </div>
+  <div class="grid nolab">
+<div class="rest">
+<div class="summary"><ul lang="sr"><li>Straničenje: jednake stranice u jednakim okvirima, tabela stranica pamti šta je gde; nema spoljne fragmentacije.</li><li>Adresa: broj stranice se zameni okvirom, a pomeraj ostaje isti: F = o·v + d.</li><li>Segmentacija deli program po smislu; segment ima bazu i granicu, a prekoračenje granice prekida program.</li><li>Promašaj stranice: OS je učitava sa diska, a ako nema mesta, izbacuje drugu (FIFO, LRU).</li><li>Sistem datoteka određuje imena, mesto i slobodan prostor: FAT32, exFAT, NTFS, ext4, APFS.</li><li>Disk se deli na klastere; veći klaster gubi više prostora, a rasuta datoteka je fragmentisana.</li></ul>
+<ul lang="en"><li>Paging: equal pages in equal frames, and the page table remembers what is where; there is no external fragmentation.</li><li>Address: the page number is replaced by the frame and the offset stays the same: F = o·v + d.</li><li>Segmentation divides a program by meaning; a segment has a base and a limit, and going past the limit stops the program.</li><li>Page fault: the OS loads the page from the disk and, if there is no room, throws out another (FIFO, LRU).</li><li>A file system takes care of names, places and free space: FAT32, exFAT, NTFS, ext4, APFS.</li><li>A disk is divided into clusters; a larger cluster loses more space, and a scattered file is fragmented.</li></ul></div>
+</div>
+  </div>
+</section>
+
+<section id="test" data-test="OS04" data-toc data-toc-sr="Test" data-toc-en="Test"></section>
+<nav class="pager" data-slot="pager"></nav>
+</main>
+<div id="site-footer"></div>
+<script src="../config.js"></script>
+<script src="../assets/js/lessons.js"></script>
+<script src="../assets/vendor/katex/katex.min.js"></script>
+<script src="../assets/vendor/katex/auto-render.min.js"></script>
+<script src="../assets/js/core.js"></script>
+<script src="../assets/js/lab2d.js"></script>
+<script src="../assets/js/lessons/os-labs.js"></script>
+</body>
+</html>
