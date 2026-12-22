@@ -165,7 +165,8 @@ function loadData() {
       .then(function () { return loadScript('assets/js/quiz-ele.js'); })
       .then(function () { return loadScript('assets/js/quiz-per.js'); })
       .then(function () { return loadScript('assets/js/quiz-ux.js'); })
-      .then(function () { return loadScript('assets/js/quiz-mat.js'); });
+      .then(function () { return loadScript('assets/js/quiz-mat.js'); })
+      .then(function () { return loadScript('assets/js/quiz-os.js'); });
   }
   return loadData.p || Promise.resolve();
 }

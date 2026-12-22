@@ -1,0 +1,272 @@
+<!doctype html>
+<html lang="sr-Latn">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<meta name="description" content="Podešavanje dozvola nad datotekama u Linuxu (chmod) i Windowsu (NTFS), prava čitanja, upisa i izvršavanja, metapodaci o datotekama, vremena, vlasnik, veličina i kako se iščitavaju.">
+<title>Upravljanje sistemom datoteka · lav</title>
+<script>try{var h=JSON.parse(localStorage.getItem("lav-hs"));if(h&&h.secure&&h.until>Date.now())document.documentElement.className+=" lav-locked"}catch(e){}</script>
+<script src="../assets/js/fingerprint-lock.js" data-lock></script>
+<link rel="icon" href="../assets/img/favicon.svg" type="image/svg+xml">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Archivo:wdth,wght@62..125,400..900&family=Atkinson+Hyperlegible+Next:ital,wght@0,400;0,700;1,400&family=IBM+Plex+Mono:wght@400;500;600&family=STIX+Two+Text:ital,wght@1,500;1,600&display=swap">
+<link rel="stylesheet" href="../assets/vendor/katex/katex.min.css">
+<link rel="stylesheet" href="../assets/css/lav.css">
+</head>
+<body data-nav="library">
+<div id="site-header"></div>
+
+<div class="wrap" id="lesson-top" data-slug="upravljanje-sistemom-datoteka">
+  <aside class="goals">
+    <p class="eyebrow"><span lang="sr">Posle ove lekcije umeš da</span><span lang="en">After this lesson you can</span></p>
+    <ul lang="sr"><li><b>Tema 1.</b> podesiš dozvole za pravo pristupa i izvršavanja operacija nad datotekama;</li><li><b>Tema 2.</b> iščitaš različite metapodatke koji se u operativnom sistemu pamte o datotekama.</li></ul>
+<ul lang="en"><li><b>Topic 1.</b> set permissions for access to files and for operations on them;</li><li><b>Topic 2.</b> read the different metadata an operating system keeps about files.</li></ul>
+  </aside>
+</div>
+<nav class="lp-toc" data-slot="toc"></nav>
+
+<main class="wrap">
+
+<div class="tema" id="tema-1"><b><span lang="sr">Tema 1</span><span lang="en">Topic 1</span></b><p><span lang="sr">Dozvole za pristup i izvršavanje operacija nad datotekama</span><span lang="en">Permissions for access to files and operations on them</span></p></div>
+
+<section class="sec" id="operacije" data-toc>
+  <div class="sec-head">
+    <p class="eyebrow"><b><span lang="sr">Deo 1</span><span lang="en">Part 1</span></b> · <span lang="sr">ko sme šta</span><span lang="en">who may do what</span></p>
+    <h2><span lang="sr">Zašto postoje dozvole</span><span lang="en">Why there are permissions</span></h2>
+  </div>
+  <div class="grid nolab">
+<div class="intro">
+<p lang="sr">Na istom računaru ili serveru rade različiti ljudi. Učenik treba da pročita zadatak, ali ne i da ga promeni. Zato OS pre svake operacije proverava <strong>dozvole</strong>: ko traži, nad čim i šta hoće da uradi.</p>
+<p lang="en">Different people use the same computer or server. A student should be able to read an assignment but not change it. So before every operation the OS checks the <strong>permissions</strong>: who is asking, for which file, and what they want to do.</p>
+<div class="tbl-wrap"><table class="scale free os-t"><caption><span lang="sr">Operacije i pravo koje traže</span><span lang="en">Operations and the right they need</span></caption><thead><tr><th><span lang="sr">Operacija</span><span lang="en">Operation</span></th><th><span lang="sr">Šta je potrebno</span><span lang="en">What is needed</span></th></tr></thead><tbody>
+<tr><td><span lang="sr">otvoriti, pročitati, kopirati</span><span lang="en">open, read, copy</span></td><td><span lang="sr">čitanje (read)</span><span lang="en">read</span></td></tr>
+<tr><td><span lang="sr">izmeniti, dopisati</span><span lang="en">change, append</span></td><td><span lang="sr">upis (write)</span><span lang="en">write</span></td></tr>
+<tr><td><span lang="sr">pokrenuti program ili skriptu</span><span lang="en">run a program or script</span></td><td><span lang="sr">izvršavanje (execute)</span><span lang="en">execute</span></td></tr>
+<tr><td><span lang="sr">napraviti, preimenovati, obrisati</span><span lang="en">create, rename, delete</span></td><td><span lang="sr">upis u <strong>fasciklu</strong> u kojoj je datoteka</span><span lang="en">write on the <strong>folder</strong> that holds the file</span></td></tr>
+<tr><td><span lang="sr">promeniti dozvole</span><span lang="en">change permissions</span></td><td><span lang="sr">biti vlasnik ili administrator</span><span lang="en">being the owner or an administrator</span></td></tr>
+</tbody></table></div>
+<div class="rule-box blue"><p class="eyebrow"><span lang="sr">Najmanje potrebno</span><span lang="en">The least that is needed</span></p><p lang="sr">Dobro pravilo je <strong>princip najmanjih prava</strong>: svako dobija samo ono što mu je neophodno za posao. Ako neko pogreši ili mu ukradu lozinku, šteta je mala.</p>
+<p lang="en">A good rule is the <strong>principle of least privilege</strong>: everyone gets only what they need for their work. If someone makes a mistake or their password is stolen, the damage is small.</p></div>
+</div>
+  </div>
+</section>
+
+<section class="sec" id="linux" data-toc>
+  <div class="sec-head">
+    <p class="eyebrow"><b><span lang="sr">Deo 2</span><span lang="en">Part 2</span></b> · <span lang="sr">r, w i x</span><span lang="en">r, w and x</span></p>
+    <h2><span lang="sr">Dozvole u Linuxu</span><span lang="en">Permissions in Linux</span></h2>
+  </div>
+  <div class="grid">
+<div class="intro">
+<p lang="sr">U Linuxu svaka datoteka ima vlasnika i grupu, a dozvole se zadaju za tri vrste korisnika: <strong>vlasnik</strong>, <strong>grupa</strong> i <strong>ostali</strong>. Za svaku postoje tri prava:</p>
+<p lang="en">In Linux every file has an owner and a group, and permissions are set for three kinds of users: the <strong>owner</strong>, the <strong>group</strong> and <strong>others</strong>. Each has three rights:</p>
+<div class="tbl-wrap"><table class="scale free os-t"><caption><span lang="sr">Isto slovo, drugo značenje kod fascikle</span><span lang="en">The same letter means something else for a folder</span></caption><thead><tr><th><span lang="sr">Pravo</span><span lang="en">Right</span></th><th><span lang="sr">Broj</span><span lang="en">Number</span></th><th><span lang="sr">Datoteka</span><span lang="en">File</span></th><th><span lang="sr">Fascikla</span><span lang="en">Folder</span></th></tr></thead><tbody>
+<tr><td><code>r</code></td><td>4</td><td><span lang="sr">čitanje sadržaja</span><span lang="en">read the contents</span></td><td><span lang="sr">spisak imena u njoj</span><span lang="en">list the names in it</span></td></tr>
+<tr><td><code>w</code></td><td>2</td><td><span lang="sr">menjanje sadržaja</span><span lang="en">change the contents</span></td><td><span lang="sr">pravljenje i brisanje datoteka u njoj</span><span lang="en">create and delete files in it</span></td></tr>
+<tr><td><code>x</code></td><td>1</td><td><span lang="sr">pokretanje kao program</span><span lang="en">run it as a program</span></td><td><span lang="sr">ulazak u nju</span><span lang="en">enter it</span></td></tr>
+</tbody></table></div>
+<p lang="sr">Brojevi se saberu za svaku vrstu korisnika, pa se dozvole pišu sa tri cifre. Menja ih komanda <code>chmod</code>, a vlasnika <code>chown</code>.</p>
+<p lang="en">The numbers are added for each kind of user, so permissions are written with three digits. The command <code>chmod</code> changes them, and <code>chown</code> changes the owner.</p>
+</div>
+<figure class="lab" id="lab-dozvole">
+<div class="os-panel">
+<div class="os-perm">
+<span></span><span class="os-ph"><span lang="sr">vlasnik</span><span lang="en">owner</span><small>ana</small></span><span class="os-ph"><span lang="sr">grupa</span><span lang="en">group</span><small>ucenici</small></span><span class="os-ph"><span lang="sr">ostali</span><span lang="en">others</span></span>
+<span class="os-pl"><span lang="sr">čitanje</span><span lang="en">read</span></span><label class="os-chk"><input type="checkbox" id="dz-ur" aria-label="u r"><span>r</span></label><label class="os-chk"><input type="checkbox" id="dz-gr" aria-label="g r"><span>r</span></label><label class="os-chk"><input type="checkbox" id="dz-or" aria-label="o r"><span>r</span></label>
+<span class="os-pl"><span lang="sr">upis</span><span lang="en">write</span></span><label class="os-chk"><input type="checkbox" id="dz-uw" aria-label="u w"><span>w</span></label><label class="os-chk"><input type="checkbox" id="dz-gw" aria-label="g w"><span>w</span></label><label class="os-chk"><input type="checkbox" id="dz-ow" aria-label="o w"><span>w</span></label>
+<span class="os-pl"><span lang="sr">izvršavanje</span><span lang="en">execute</span></span><label class="os-chk"><input type="checkbox" id="dz-ux" aria-label="u x"><span>x</span></label><label class="os-chk"><input type="checkbox" id="dz-gx" aria-label="g x"><span>x</span></label><label class="os-chk"><input type="checkbox" id="dz-ox" aria-label="o x"><span>x</span></label>
+</div>
+<div class="os-out"><code id="dz-sym"></code><code id="dz-cmd"></code></div>
+</div>
+<div class="controls">
+<div class="btns"><span class="lbl"><span lang="sr">Vrsta</span><span lang="en">Kind</span></span><div class="seg" id="dz-kind" role="group"><button type="button" data-v="f" aria-pressed="true"><span lang="sr">datoteka</span><span lang="en">file</span></button><button type="button" data-v="d" aria-pressed="false"><span lang="sr">fascikla</span><span lang="en">folder</span></button></div></div>
+<div class="btns"><span class="lbl"><span lang="sr">Upiši broj</span><span lang="en">Type a number</span></span><input class="input os-oct" id="dz-oct" inputmode="numeric" maxlength="3" value="644" data-aria-sr="Oktalni zapis dozvola" data-aria-en="Octal permissions" aria-label="Oktalni zapis dozvola"><button type="button" class="btn" data-oct="600">600</button><button type="button" class="btn" data-oct="644">644</button><button type="button" class="btn" data-oct="755">755</button><button type="button" class="btn" data-oct="777">777</button></div>
+</div>
+<div id="dz-who"></div>
+<div class="readout" aria-live="polite"><div class="calc" id="lab-dozvole-note"></div></div>
+<figcaption><span lang="sr">Štikliraj prava ili upiši broj. Tabela pokazuje šta mogu ana (vlasnik), marko (član grupe ucenici) i gost.</span><span lang="en">Tick the rights or type a number. The table shows what ana (the owner), marko (a member of the group ucenici) and a guest can do.</span></figcaption>
+</figure>
+<div class="rest">
+<figure class="fig" style="max-width:640px"><div class="os-scroll n"><svg class="dg" viewBox="0 0 470 160" role="img" aria-label="Kako se čita zapis dozvola rwxr-xr-- / How to read the permission string rwxr-xr--">
+<rect x="10" y="42" width="44" height="42" rx="6" class="fills" stroke="var(--rule)"/><text x="32" y="68" text-anchor="middle">-</text><text x="32" y="106" text-anchor="middle" class="sm mu" lang="sr">vrsta</text><text x="32" y="106" text-anchor="middle" class="sm mu" lang="en">type</text>
+<rect x="66" y="42" width="126" height="42" rx="6" class="fillcs" stroke="var(--copper)"/><text x="129" y="68" text-anchor="middle">r w x</text><text x="129" y="28" text-anchor="middle" lang="sr">vlasnik</text><text x="129" y="28" text-anchor="middle" lang="en">owner</text><text x="129" y="106" text-anchor="middle" class="sm">4 + 2 + 1 = 7</text><rect x="200" y="42" width="126" height="42" rx="6" class="fillfs" stroke="var(--field)"/><text x="263" y="68" text-anchor="middle">r - x</text><text x="263" y="28" text-anchor="middle" lang="sr">grupa</text><text x="263" y="28" text-anchor="middle" lang="en">group</text><text x="263" y="106" text-anchor="middle" class="sm">4 + 0 + 1 = 5</text><rect x="334" y="42" width="126" height="42" rx="6" class="fillvs" stroke="var(--violet)"/><text x="397" y="68" text-anchor="middle">r - -</text><text x="397" y="28" text-anchor="middle" lang="sr">ostali</text><text x="397" y="28" text-anchor="middle" lang="en">others</text><text x="397" y="106" text-anchor="middle" class="sm">4 + 0 + 0 = 4</text>
+<text x="263" y="144" text-anchor="middle">-rwxr-xr--  =  754</text>
+</svg></div><figcaption><span lang="sr">Prvo mesto je vrsta: - datoteka, d fascikla, l prečica (link). Zatim idu tri grupe po tri slova.</span><span lang="en">The first place is the kind: - a file, d a folder, l a link. Then come three groups of three letters.</span></figcaption></figure>
+<pre lang="sr" class="os-code">ls -l skripta.sh            pogledaj trenutne dozvole
+chmod 754 skripta.sh        zadaj sve dozvole brojem
+chmod u+x skripta.sh        vlasniku (u) dodaj izvršavanje
+chmod o-r skripta.sh        ostalima (o) oduzmi čitanje
+sudo chown marko skripta.sh promeni vlasnika</pre>
+<pre lang="en" class="os-code">ls -l skripta.sh            see the current permissions
+chmod 754 skripta.sh        set all permissions with a number
+chmod u+x skripta.sh        give the owner (u) execute
+chmod o-r skripta.sh        take read away from others (o)
+sudo chown marko skripta.sh change the owner</pre>
+</div>
+  </div>
+</section>
+
+<section class="sec" id="windows" data-toc>
+  <div class="sec-head">
+    <p class="eyebrow"><b><span lang="sr">Deo 3</span><span lang="en">Part 3</span></b> · <span lang="sr">kartica Bezbednost</span><span lang="en">the Security tab</span></p>
+    <h2><span lang="sr">Dozvole u Windowsu</span><span lang="en">Permissions in Windows</span></h2>
+  </div>
+  <div class="grid nolab">
+<div class="intro">
+<p lang="sr">Na disku sa sistemom NTFS svaka datoteka i fascikla ima <strong>spisak pristupa</strong> (ACL): za svakog korisnika ili grupu piše šta je dozvoljeno (Allow), a šta zabranjeno (Deny).</p>
+<p lang="en">On an NTFS drive every file and folder has an <strong>access control list</strong> (ACL): for every user or group it says what is allowed (Allow) and what is forbidden (Deny).</p>
+<div class="tbl-wrap"><table class="scale free os-t"><caption><span lang="sr">Osnovne NTFS dozvole</span><span lang="en">Basic NTFS permissions</span></caption><thead><tr><th><span lang="sr">Dozvola</span><span lang="en">Permission</span></th><th><span lang="sr">Šta omogućava</span><span lang="en">What it allows</span></th></tr></thead><tbody>
+<tr><td>Read</td><td><span lang="sr">čitanje sadržaja i osobina</span><span lang="en">reading the contents and properties</span></td></tr>
+<tr><td>Write</td><td><span lang="sr">menjanje sadržaja, novi fajlovi u fascikli</span><span lang="en">changing the contents, new files in a folder</span></td></tr>
+<tr><td>Read &amp; execute</td><td><span lang="sr">čitanje i pokretanje programa</span><span lang="en">reading and running programs</span></td></tr>
+<tr><td>Modify</td><td><span lang="sr">sve gore navedeno i brisanje</span><span lang="en">all of the above and deleting</span></td></tr>
+<tr><td>Full control</td><td><span lang="sr">sve, uključujući promenu dozvola i vlasnika</span><span lang="en">everything, including changing permissions and the owner</span></td></tr>
+</tbody></table></div>
+<h3><span lang="sr">Kako se podešavaju</span><span lang="en">How to set them</span></h3>
+<ol class="steps-inline" lang="sr"><li><div>Desni klik na datoteku ili fasciklu, pa <strong>Svojstva</strong> (Properties).</div></li><li><div>Kartica <strong>Bezbednost</strong> (Security), dugme <strong>Uredi</strong> (Edit).</div></li><li><div><strong>Dodaj</strong> (Add), upiši ime korisnika ili grupe i potvrdi.</div></li><li><div>Štikliraj dozvole u koloni Allow i potvrdi sa OK.</div></li><li><div>Proveri: prijavi se kao taj korisnik i probaj da otvoriš i izmeniš datoteku.</div></li></ol>
+<ol class="steps-inline" lang="en"><li><div>Right-click the file or folder, then <strong>Properties</strong>.</div></li><li><div>The <strong>Security</strong> tab, then the <strong>Edit</strong> button.</div></li><li><div><strong>Add</strong>, type the name of the user or group and confirm.</div></li><li><div>Tick the permissions in the Allow column and confirm with OK.</div></li><li><div>Check: sign in as that user and try to open and change the file.</div></li></ol>
+<p lang="sr">Isto iz komandne linije: <code>icacls referat.docx /grant marko:R</code> daje Marku samo čitanje.</p>
+<p lang="en">The same from the command line: <code>icacls referat.docx /grant marko:R</code> gives Marko read only.</p>
+<div class="tbl-wrap"><table class="scale free os-t"><caption><span lang="sr">Tri pravila koja objašnjavaju skoro sve</span><span lang="en">Three rules that explain almost everything</span></caption><thead><tr><th><span lang="sr">Pravilo</span><span lang="en">Rule</span></th><th><span lang="sr">Značenje</span><span lang="en">Meaning</span></th></tr></thead><tbody>
+<tr><td><span lang="sr">nasleđivanje</span><span lang="en">inheritance</span></td><td><span lang="sr">datoteka preuzima dozvole fascikle u kojoj je</span><span lang="en">a file takes over the permissions of its folder</span></td></tr>
+<tr><td><span lang="sr">zabrana je jača</span><span lang="en">deny is stronger</span></td><td><span lang="sr">ako grupa ima Allow, a korisnik Deny, važi zabrana</span><span lang="en">if a group has Allow and the user has Deny, the denial wins</span></td></tr>
+<tr><td><span lang="sr">mreža i disk zajedno</span><span lang="en">network and disk together</span></td><td><span lang="sr">kod deljene fascikle važi stroža od mrežne i NTFS dozvole</span><span lang="en">for a shared folder the stricter of the share and NTFS permission applies</span></td></tr>
+</tbody></table></div>
+</div>
+  </div>
+</section>
+
+<div class="tema t2" id="tema-2"><b><span lang="sr">Tema 2</span><span lang="en">Topic 2</span></b><p><span lang="sr">Metapodaci koje sistem pamti o datotekama</span><span lang="en">The metadata the system keeps about files</span></p></div>
+
+<section class="sec" id="metapodaci" data-toc>
+  <div class="sec-head">
+    <p class="eyebrow"><b><span lang="sr">Deo 4</span><span lang="en">Part 4</span></b> · <span lang="sr">podaci o podacima</span><span lang="en">data about data</span></p>
+    <h2><span lang="sr">Šta su metapodaci</span><span lang="en">What metadata is</span></h2>
+  </div>
+  <div class="grid nolab">
+<div class="intro">
+<p lang="sr">Sadržaj datoteke je ono što si ti upisao. <strong>Metapodaci</strong> su ono što sistem zna <em>o</em> datoteci: kolika je, čija je, kad je menjana. Oni se ne čuvaju u samoj datoteci, nego u zapisu sistema datoteka: u Linuxu je to <strong>inode</strong>, a u NTFS-u red u tabeli <strong>MFT</strong>.</p>
+<p lang="en">The contents of a file are what you wrote. <strong>Metadata</strong> is what the system knows <em>about</em> the file: how big it is, whose it is, when it was changed. It is not kept in the file itself but in a record of the file system: in Linux this is the <strong>inode</strong>, in NTFS a row in the <strong>MFT</strong> table.</p>
+<figure class="fig" style="max-width:720px"><div class="os-scroll"><svg class="dg" viewBox="0 0 640 200" role="img" aria-label="Ime je u fascikli, metapodaci u zapisu o datoteci, a sadržaj u klasterima / The name is in the folder, the metadata in the file record and the contents in clusters">
+<defs><marker id="im" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="7" markerHeight="7" orient="auto"><path d="M0 0L10 5L0 10z" fill="var(--copper)"/></marker></defs>
+<rect x="10" y="40" width="170" height="110" rx="6" class="fills" stroke="var(--rule)"/><text x="95" y="26" text-anchor="middle" lang="sr">fascikla</text><text x="95" y="26" text-anchor="middle" lang="en">folder</text><text x="24" y="72" text-anchor="start" class="sm">referat.txt → 912</text><text x="24" y="98" text-anchor="start" class="sm mu">slika.jpg → 377</text><text x="24" y="124" text-anchor="start" class="sm mu">plan.xlsx → 540</text>
+<rect x="240" y="40" width="180" height="140" rx="6" class="fillfs" stroke="var(--field)"/><text x="330" y="26" text-anchor="middle" lang="sr">zapis br. 912 (metapodaci)</text><text x="330" y="26" text-anchor="middle" lang="en">record no. 912 (metadata)</text><text x="254" y="66" text-anchor="start" class="sm" lang="sr">veličina: 1240 B</text><text x="254" y="66" text-anchor="start" class="sm" lang="en">size: 1240 B</text><text x="254" y="88" text-anchor="start" class="sm" lang="sr">vlasnik: ana</text><text x="254" y="88" text-anchor="start" class="sm" lang="en">owner: ana</text><text x="254" y="110" text-anchor="start" class="sm" lang="sr">dozvole: rw-r--r--</text><text x="254" y="110" text-anchor="start" class="sm" lang="en">permissions: rw-r--r--</text><text x="254" y="132" text-anchor="start" class="sm" lang="sr">vremena: …</text><text x="254" y="132" text-anchor="start" class="sm" lang="en">times: …</text><text x="254" y="154" text-anchor="start" class="sm" lang="sr">klasteri: 88</text><text x="254" y="154" text-anchor="start" class="sm" lang="en">clusters: 88</text>
+<rect x="480" y="74" width="150" height="60" rx="6" class="fillcs" stroke="var(--copper)"/><text x="555" y="60" text-anchor="middle" lang="sr">sadržaj na disku</text><text x="555" y="60" text-anchor="middle" lang="en">contents on the disk</text><text x="555" y="108" text-anchor="middle" class="sm" lang="sr">klaster 88</text><text x="555" y="108" text-anchor="middle" class="sm" lang="en">cluster 88</text>
+<path class="wc" d="M180 68H236" marker-end="url(#im)"/><path class="wc" d="M420 150H450V104H476" marker-end="url(#im)"/>
+</svg></div><figcaption><span lang="sr">U Linuxu je u fascikli samo ime i broj zapisa. Metapodaci su u zapisu, a sadržaj u klasterima.</span><span lang="en">In Linux a folder holds only the name and the record number. The metadata is in the record and the contents are in clusters.</span></figcaption></figure>
+<div class="tbl-wrap"><table class="scale free os-t"><caption><span lang="sr">Najvažniji metapodaci</span><span lang="en">The most important metadata</span></caption><thead><tr><th><span lang="sr">Metapodatak</span><span lang="en">Metadata</span></th><th><span lang="sr">Šta kaže</span><span lang="en">What it says</span></th><th><span lang="sr">Čemu služi</span><span lang="en">What it is for</span></th></tr></thead><tbody>
+<tr><td><span lang="sr">ime i vrsta</span><span lang="en">name and type</span></td><td><span lang="sr"><code>referat.docx</code>, Word dokument</span><span lang="en"><code>referat.docx</code>, a Word document</span></td><td><span lang="sr">OS bira program kojim je otvara</span><span lang="en">the OS chooses the program that opens it</span></td></tr>
+<tr><td><span lang="sr">veličina</span><span lang="en">size</span></td><td><span lang="sr">1240 B; <strong>na disku</strong> 4 KB</span><span lang="en">1240 B; <strong>on disk</strong> 4 KB</span></td><td><span lang="sr">razlika je ostatak klastera</span><span lang="en">the difference is the rest of the cluster</span></td></tr>
+<tr><td><span lang="sr">vlasnik i dozvole</span><span lang="en">owner and permissions</span></td><td><span lang="sr">ana, rw-r--r--</span><span lang="en">ana, rw-r--r--</span></td><td><span lang="sr">provera pristupa</span><span lang="en">checking access</span></td></tr>
+<tr><td><span lang="sr">vreme izmene</span><span lang="en">modified time</span></td><td><span lang="sr">kad je sadržaj poslednji put promenjen</span><span lang="en">when the contents were last changed</span></td><td><span lang="sr">bekap kopira samo novije</span><span lang="en">a backup copies only the newer files</span></td></tr>
+<tr><td><span lang="sr">vreme pristupa</span><span lang="en">accessed time</span></td><td><span lang="sr">kad je poslednji put otvorena</span><span lang="en">when it was last opened</span></td><td><span lang="sr">pronalaženje nekorišćenih datoteka</span><span lang="en">finding unused files</span></td></tr>
+<tr><td><span lang="sr">atributi</span><span lang="en">attributes</span></td><td><span lang="sr">samo za čitanje, skrivena, sistemska</span><span lang="en">read-only, hidden, system</span></td><td><span lang="sr">zaštita od slučajne izmene</span><span lang="en">protection from accidental changes</span></td></tr>
+</tbody></table></div>
+</div>
+  </div>
+</section>
+
+<section class="sec" id="iscitavanje" data-toc>
+  <div class="sec-head">
+    <p class="eyebrow"><b><span lang="sr">Deo 5</span><span lang="en">Part 5</span></b> · <span lang="sr">gde se vide</span><span lang="en">where to see it</span></p>
+    <h2><span lang="sr">Kako se iščitavaju</span><span lang="en">How to read it</span></h2>
+  </div>
+  <div class="grid">
+<div class="intro">
+<div class="tbl-wrap"><table class="scale free os-t"><caption><span lang="sr">Alati za čitanje metapodataka</span><span lang="en">Tools for reading metadata</span></caption><thead><tr><th><span lang="sr">Sistem</span><span lang="en">System</span></th><th><span lang="sr">Alat</span><span lang="en">Tool</span></th><th><span lang="sr">Šta prikazuje</span><span lang="en">What it shows</span></th></tr></thead><tbody>
+<tr><td>Windows</td><td><span lang="sr">Svojstva (Alt + Enter)</span><span lang="en">Properties (Alt + Enter)</span></td><td><span lang="sr">veličinu, vremena, atribute, vlasnika</span><span lang="en">size, times, attributes, owner</span></td></tr>
+<tr><td>Windows</td><td><code>dir /q</code>, <code>attrib</code></td><td><span lang="sr">vlasnika, atribute</span><span lang="en">the owner, attributes</span></td></tr>
+<tr><td>Windows</td><td><code>Get-Item a.txt | fl *</code></td><td><span lang="sr">sve osobine u PowerShellu</span><span lang="en">all properties in PowerShell</span></td></tr>
+<tr><td>Linux</td><td><code>ls -l</code>, <code>ls -la</code></td><td><span lang="sr">dozvole, vlasnika, veličinu, vreme (i skrivene)</span><span lang="en">permissions, owner, size, time (and hidden files)</span></td></tr>
+<tr><td>Linux</td><td><code>stat a.txt</code></td><td><span lang="sr">sve, uključujući broj inode-a i sva vremena</span><span lang="en">everything, including the inode number and all times</span></td></tr>
+<tr><td>Linux</td><td><code>file a.txt</code></td><td><span lang="sr">pravu vrstu, prema sadržaju</span><span lang="en">the real type, based on the contents</span></td></tr>
+</tbody></table></div>
+<p lang="sr">U Linuxu komanda <code>stat</code> prikazuje tri vremena koja se lako pomešaju: <strong>atime</strong> (pristup), <strong>mtime</strong> (izmena sadržaja) i <strong>ctime</strong> (izmena metapodataka, a <em>ne</em> vreme nastanka).</p>
+<p lang="en">In Linux the <code>stat</code> command shows three times that are easy to confuse: <strong>atime</strong> (access), <strong>mtime</strong> (change of the contents) and <strong>ctime</strong> (change of the metadata, <em>not</em> the time of creation).</p>
+</div>
+<figure class="lab" id="lab-meta">
+<div class="os-panel"><div class="os-ls" id="mt-line"></div><div class="os-meta" id="mt-card"></div></div>
+<div class="controls"><div class="btns" id="mt-act"><button type="button" class="btn" data-act="read"><span lang="sr">Otvori i pročitaj</span><span lang="en">Open and read</span></button><button type="button" class="btn" data-act="write"><span lang="sr">Dopiši tekst</span><span lang="en">Add text</span></button><button type="button" class="btn" data-act="chmod">chmod 640</button><button type="button" class="btn" data-act="rename"><span lang="sr">Preimenuj</span><span lang="en">Rename</span></button><button type="button" class="btn" data-act="link"><span lang="sr">Napravi čvrstu vezu</span><span lang="en">Make a hard link</span></button><button type="button" class="btn" data-act="copy"><span lang="sr">Kopiraj</span><span lang="en">Copy</span></button><button type="button" class="btn" id="mt-reset"><span lang="sr">Ispočetka</span><span lang="en">Start over</span></button></div></div>
+<div class="pc-info" id="lab-meta-info" aria-live="polite"></div>
+<figcaption><span lang="sr">Klikni na bilo koji deo reda <code>ls -l</code> da vidiš šta znači. Zatim uradi nešto sa datotekom i gledaj koji se metapodaci menjaju (Linux, ext4).</span><span lang="en">Click any part of the <code>ls -l</code> line to see what it means. Then do something with the file and watch which metadata change (Linux, ext4).</span></figcaption>
+</figure>
+  </div>
+</section>
+
+<section class="sec" id="u-datoteci" data-toc>
+  <div class="sec-head">
+    <p class="eyebrow"><b><span lang="sr">Deo 6</span><span lang="en">Part 6</span></b> · <span lang="sr">i privatnost</span><span lang="en">and privacy</span></p>
+    <h2><span lang="sr">Metapodaci u samoj datoteci</span><span lang="en">Metadata inside the file</span></h2>
+  </div>
+  <div class="grid nolab">
+<div class="intro">
+<p lang="sr">Neke vrste datoteka nose i svoje metapodatke, koji putuju sa njima kad ih pošalješ:</p>
+<p lang="en">Some kinds of files also carry their own metadata, which travels with them when you send them:</p>
+<ul class="plain" lang="sr"><li><strong>fotografija</strong> (EXIF): model telefona, vreme, blenda, a često i GPS koordinate;</li><li><strong>dokument</strong>: autor, firma, ko je poslednji menjao;</li><li><strong>muzika</strong> (ID3): izvođač, album, slika omota.</li></ul>
+<ul class="plain" lang="en"><li><strong>a photo</strong> (EXIF): the phone model, time, aperture, and often GPS coordinates;</li><li><strong>a document</strong>: the author, company, who changed it last;</li><li><strong>music</strong> (ID3): the artist, album, cover image.</li></ul>
+<p lang="sr">U Windowsu ih vidiš na kartici <strong>Detalji</strong> (Details), a tu je i veza za uklanjanje ličnih podataka. Pre nego što objaviš fotografiju iz svoje kuće, proveri da li nosi lokaciju.</p>
+<p lang="en">In Windows you can see them on the <strong>Details</strong> tab, which also has a link for removing personal information. Before you publish a photo taken at home, check whether it carries the location.</p>
+<div class="rule-box warn"><p class="eyebrow"><span lang="sr">Nastavak nije dokaz</span><span lang="en">The extension is not proof</span></p><p lang="sr">Windows vrstu datoteke određuje po nastavku imena, a njega svako može da promeni. Datoteka <code>racun.pdf.exe</code> je program, ne PDF. Zato uključi prikaz nastavaka: Explorer → View → Show → File name extensions.</p>
+<p lang="en">Windows decides the type of a file by its extension, and anyone can change that. The file <code>invoice.pdf.exe</code> is a program, not a PDF. So turn on extensions: Explorer → View → Show → File name extensions.</p></div>
+</div>
+  </div>
+</section>
+
+<section class="sec" id="primeri" data-toc>
+  <div class="sec-head">
+    <p class="eyebrow"><b><span lang="sr">Deo 7</span><span lang="en">Part 7</span></b> · <span lang="sr">vežbaj</span><span lang="en">practice</span></p>
+    <h2><span lang="sr">Rešeni primeri</span><span lang="en">Worked examples</span></h2>
+  </div>
+  <div class="grid nolab">
+<div class="rest">
+<div class="ex"><h4><span lang="sr">Primer 1 · od slova do broja</span><span lang="en">Example 1 · from letters to a number</span></h4><p class="given" lang="sr">Dato: skriptu <code>backup.sh</code> vlasnik sme sve, grupa sme da čita i pokreće, a ostali ništa. Koja je komanda?</p>
+<p class="given" lang="en">Given: for the script <code>backup.sh</code> the owner may do everything, the group may read and run it, and others nothing. What is the command?</p><ol lang="sr"><li>Vlasnik: rwx = 4 + 2 + 1 = 7.</li><li>Grupa: r-x = 4 + 0 + 1 = 5.</li><li>Ostali: --- = 0.</li></ol>
+<ol lang="en"><li>Owner: rwx = 4 + 2 + 1 = 7.</li><li>Group: r-x = 4 + 0 + 1 = 5.</li><li>Others: --- = 0.</li></ol><p class="answer"><span lang="sr">chmod 750 backup.sh</span><span lang="en">chmod 750 backup.sh</span></p></div><div class="ex"><h4><span lang="sr">Primer 2 · čitanje reda ls -l</span><span lang="en">Example 2 · reading an ls -l line</span></h4><p class="given" lang="sr">Dato: <code>drwxr-x--- 2 ana nastavnici 4096 Dec 18 09:30 ocene</code>. Šta sve znaš?</p>
+<p class="given" lang="en">Given: <code>drwxr-x--- 2 ana nastavnici 4096 Dec 18 09:30 ocene</code>. What do you know?</p><ol lang="sr"><li>Prvo slovo d: „ocene” je fascikla.</li><li>Vlasnik je ana i sme sve; grupa nastavnici sme da uđe i vidi spisak.</li><li>Ostali nemaju nikakva prava. Poslednja izmena je 18. decembra u 9.30.</li></ol>
+<ol lang="en"><li>The first letter d: "ocene" is a folder.</li><li>The owner is ana and may do everything; the group nastavnici may enter and see the list.</li><li>Others have no rights. The last change was on 18 December at 9:30.</li></ol><p class="answer"><span lang="sr">fascikla, vlasnik ana, dozvole 750</span><span lang="en">a folder, owner ana, permissions 750</span></p></div><div class="ex"><h4><span lang="sr">Primer 3 · deljena fascikla u školi</span><span lang="en">Example 3 · a shared folder at school</span></h4><p class="given" lang="sr">Dato: fascikla „Zadaci” je na mreži podeljena sa pravom Change, a NTFS dozvola za grupu Učenici je Read. Može li učenik da obriše zadatak preko mreže?</p>
+<p class="given" lang="en">Given: the folder "Zadaci" is shared on the network with the Change right, and the NTFS permission for the group Students is Read. Can a student delete an assignment over the network?</p><ol lang="sr"><li>Mrežna dozvola: sme da menja.</li><li>NTFS dozvola: sme samo da čita.</li><li>Važi stroža od te dve.</li></ol>
+<ol lang="en"><li>The share permission: may change.</li><li>The NTFS permission: may only read.</li><li>The stricter of the two applies.</li></ol><p class="answer"><span lang="sr">ne može, sme samo da čita</span><span lang="en">no, only reading is allowed</span></p></div>
+</div>
+  </div>
+</section>
+
+<section class="sec" id="greske" data-toc>
+  <div class="sec-head">
+    <p class="eyebrow"><b><span lang="sr">Deo 8</span><span lang="en">Part 8</span></b> · <span lang="sr">pazi</span><span lang="en">watch out</span></p>
+    <h2><span lang="sr">Česte greške</span><span lang="en">Common mistakes</span></h2>
+  </div>
+  <div class="grid nolab">
+<div class="rest">
+<ul class="pitfalls" lang="sr"><li><div><b>„Ne radi, stavi 777.”</b> Tako svako može da izmeni ili podmetne sadržaj. Nađi ko tačno nema pravo i dodaj samo njega.</div></li><li><div><b>Traženje prava za brisanje na datoteci.</b> U Linuxu brisanje zavisi od prava <code>w</code> nad fasciklom, a ne nad datotekom.</div></li><li><div><b>Fascikla bez prava x.</b> Sa dozvolom r-- vide se imena, ali ne može da se uđe niti da se otvori ijedna datoteka.</div></li><li><div><b>ctime kao vreme nastanka.</b> Slovo c je od „change”: poslednja promena metapodataka.</div></li><li><div><b>„Skrivena datoteka je zaštićena.”</b> Atribut Hidden je samo ne prikazuje. Zaštitu daju dozvole.</div></li></ul>
+<ul class="pitfalls" lang="en"><li><div><b>"It does not work, set 777."</b> That lets anyone change or replace the contents. Find out exactly who lacks the right and add only them.</div></li><li><div><b>Looking for the right to delete on the file.</b> In Linux deleting depends on the <code>w</code> right on the folder, not on the file.</div></li><li><div><b>A folder without the x right.</b> With r-- the names are visible, but you cannot enter it or open any file.</div></li><li><div><b>ctime as the time of creation.</b> The letter c stands for "change": the last change of the metadata.</div></li><li><div><b>"A hidden file is protected."</b> The Hidden attribute only stops it from being shown. Protection comes from permissions.</div></li></ul>
+</div>
+  </div>
+</section>
+
+<section class="sec" id="sazetak" data-toc>
+  <div class="sec-head">
+    <p class="eyebrow"><b><span lang="sr">Deo 9</span><span lang="en">Part 9</span></b> · <span lang="sr">ukratko</span><span lang="en">in short</span></p>
+    <h2><span lang="sr">Sažetak</span><span lang="en">Summary</span></h2>
+  </div>
+  <div class="grid nolab">
+<div class="rest">
+<div class="summary"><ul lang="sr"><li>OS pre svake operacije proverava ko je traži i ima li pravo; daje se samo ono što je neophodno.</li><li>Linux: vlasnik, grupa i ostali; r = 4, w = 2, x = 1; komande chmod i chown.</li><li>Windows (NTFS): Svojstva → Bezbednost, dozvole od Read do Full control, nasleđivanje, a zabrana je jača od dozvole.</li><li>Metapodaci su podaci o datoteci: ime, veličina, vlasnik, dozvole, vremena i atributi.</li><li>Čuvaju se u inode-u ili MFT-u, a čitaju se kroz Svojstva, ls -l, stat i Get-Item.</li><li>Fotografije i dokumenti nose i svoje metapodatke; proveri ih pre slanja.</li></ul>
+<ul lang="en"><li>Before every operation the OS checks who is asking and whether they have the right; only what is necessary is given.</li><li>Linux: owner, group and others; r = 4, w = 2, x = 1; the commands chmod and chown.</li><li>Windows (NTFS): Properties → Security, permissions from Read to Full control, inheritance, and deny is stronger than allow.</li><li>Metadata is data about a file: name, size, owner, permissions, times and attributes.</li><li>It is kept in the inode or the MFT and read through Properties, ls -l, stat and Get-Item.</li><li>Photos and documents also carry their own metadata; check it before sending.</li></ul></div>
+</div>
+  </div>
+</section>
+
+<section id="test" data-test="OS05" data-toc data-toc-sr="Test" data-toc-en="Test"></section>
+<nav class="pager" data-slot="pager"></nav>
+</main>
+<div id="site-footer"></div>
+<script src="../config.js"></script>
+<script src="../assets/js/lessons.js"></script>
+<script src="../assets/vendor/katex/katex.min.js"></script>
+<script src="../assets/vendor/katex/auto-render.min.js"></script>
+<script src="../assets/js/core.js"></script>
+<script src="../assets/js/lab2d.js"></script>
+<script src="../assets/js/lessons/os-labs.js"></script>
+</body>
+</html>

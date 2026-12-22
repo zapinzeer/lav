@@ -1,0 +1,240 @@
+<!doctype html>
+<html lang="sr-Latn">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<meta name="description" content="Pojam, uloga i struktura operativnog sistema, režim jezgra i sistemski pozivi, monolitno jezgro i mikrojezgro, tipovi operativnih sistema i njihove implementacije: Windows, Linux, macOS, Android, FreeRTOS.">
+<title>Uvod u operativne sisteme (pojam, uloga, struktura, tipovi, funkcije i karakteristike) · lav</title>
+<script>try{var h=JSON.parse(localStorage.getItem("lav-hs"));if(h&&h.secure&&h.until>Date.now())document.documentElement.className+=" lav-locked"}catch(e){}</script>
+<script src="../assets/js/fingerprint-lock.js" data-lock></script>
+<link rel="icon" href="../assets/img/favicon.svg" type="image/svg+xml">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Archivo:wdth,wght@62..125,400..900&family=Atkinson+Hyperlegible+Next:ital,wght@0,400;0,700;1,400&family=IBM+Plex+Mono:wght@400;500;600&family=STIX+Two+Text:ital,wght@1,500;1,600&display=swap">
+<link rel="stylesheet" href="../assets/vendor/katex/katex.min.css">
+<link rel="stylesheet" href="../assets/css/lav.css">
+</head>
+<body data-nav="library">
+<div id="site-header"></div>
+
+<div class="wrap" id="lesson-top" data-slug="uvod-u-operativne-sisteme">
+  <aside class="goals">
+    <p class="eyebrow"><span lang="sr">Posle ove lekcije umeš da</span><span lang="en">After this lesson you can</span></p>
+    <ul lang="sr"><li><b>Tema 1.</b> objasniš pojam, ulogu i strukturu operativnog sistema;</li><li><b>Tema 2.</b> navedeš različite tipove operativnih sistema, kao i njihove implementacije.</li></ul>
+<ul lang="en"><li><b>Topic 1.</b> explain the concept, role and structure of an operating system;</li><li><b>Topic 2.</b> name different types of operating systems and their implementations.</li></ul>
+  </aside>
+</div>
+<nav class="lp-toc" data-slot="toc"></nav>
+
+<main class="wrap">
+
+<div class="tema" id="tema-1"><b><span lang="sr">Tema 1</span><span lang="en">Topic 1</span></b><p><span lang="sr">Pojam, uloga i struktura operativnog sistema</span><span lang="en">The concept, role and structure of an operating system</span></p></div>
+
+<section class="sec" id="pojam" data-toc>
+  <div class="sec-head">
+    <p class="eyebrow"><b><span lang="sr">Deo 1</span><span lang="en">Part 1</span></b> · <span lang="sr">šta je to</span><span lang="en">what it is</span></p>
+    <h2><span lang="sr">Pojam operativnog sistema</span><span lang="en">The concept of an operating system</span></h2>
+  </div>
+  <div class="grid nolab">
+<div class="intro">
+<p lang="sr"><strong>Operativni sistem</strong> (OS) je skup programa koji upravlja hardverom računara i omogućava ostalim programima da rade. Učitava se prvi posle uključivanja, ostaje u memoriji dok se računar ne ugasi i stoji <strong>između aplikacija i hardvera</strong>.</p>
+<p lang="en">An <strong>operating system</strong> (OS) is a set of programs that manages the computer hardware and lets the other programs run. It is loaded first after power-on, stays in memory until the computer is switched off, and stands <strong>between the applications and the hardware</strong>.</p>
+<p lang="sr">Zamisli računar bez njega: svaki program bi morao sam da zna kako se pokreće baš tvoj SSD, kako se crta na baš tvom ekranu i šta da radi ako još neki program traži isti deo memorije. Operativni sistem to rešava jednom, za sve programe.</p>
+<p lang="en">Imagine a computer without one: every program would have to know by itself how to run your particular SSD, how to draw on your particular screen, and what to do when another program wants the same piece of memory. The operating system solves this once, for all programs.</p>
+<div class="cases"><div><p class="h"><span lang="sr">Sistemski softver</span><span lang="en">System software</span></p><p lang="sr">Služi računaru: operativni sistem, drajveri, uslužni programi za disk i mrežu.</p>
+<p lang="en">Serves the computer: the operating system, drivers, disk and network utilities.</p></div><div><p class="h"><span lang="sr">Aplikativni softver</span><span lang="en">Application software</span></p><p lang="sr">Služi korisniku: pregledač, Word, igra, program za crtanje. Radi samo uz operativni sistem.</p>
+<p lang="en">Serves the user: a browser, Word, a game, a drawing program. It runs only on top of an operating system.</p></div></div>
+<details class="think"><summary><span lang="sr">Pomisli prvo: da li je Kalkulator koji dolazi uz Windows deo operativnog sistema?</span><span lang="en">Think first: is the Calculator that comes with Windows part of the operating system?</span></summary><div class="ans"><p lang="sr">Isporučuje se uz njega, ali je obična aplikacija: možeš da ga obrišeš i računar radi dalje. Deo OS-a je ono bez čega drugi programi ne mogu da rade.</p>
+<p lang="en">It is delivered with it, but it is an ordinary application: you can delete it and the computer keeps working. Part of the OS is what other programs cannot run without.</p></div></details>
+</div>
+  </div>
+</section>
+
+<section class="sec" id="uloga" data-toc>
+  <div class="sec-head">
+    <p class="eyebrow"><b><span lang="sr">Deo 2</span><span lang="en">Part 2</span></b> · <span lang="sr">čemu služi</span><span lang="en">what it is for</span></p>
+    <h2><span lang="sr">Uloga: posrednik i upravnik</span><span lang="en">The role: go-between and manager</span></h2>
+  </div>
+  <div class="grid">
+<div class="intro">
+<p lang="sr">Operativni sistem ima dve uloge:</p>
+<p lang="en">An operating system has two roles:</p>
+<ul class="plain" lang="sr"><li><strong>Posrednik.</strong> Sakriva složen hardver i nudi jednostavne pojmove: umesto „upiši 512 bajtova u blok 8124” program kaže „sačuvaj <code>seminarski.docx</code>”.</li><li><strong>Upravnik resursa.</strong> Deli procesor, memoriju, disk i uređaje između programa, tako da svaki dobije svoj deo i da jedan ne smeta drugom.</li></ul>
+<ul class="plain" lang="en"><li><strong>Go-between.</strong> It hides the complicated hardware and offers simple ideas: instead of "write 512 bytes to block 8124" a program says "save <code>essay.docx</code>".</li><li><strong>Resource manager.</strong> It shares the processor, memory, disk and devices among programs, so that each gets its part and none disturbs another.</li></ul>
+<p lang="sr">Aplikacija nikad ne pristupa hardveru direktno. Kad joj nešto treba, upućuje <strong>sistemski poziv</strong>: zahtev jezgru operativnog sistema. Zato procesor ima dva režima rada:</p>
+<p lang="en">An application never touches the hardware directly. When it needs something, it makes a <strong>system call</strong>: a request to the kernel of the operating system. That is why the processor has two modes:</p>
+<ul class="plain" lang="sr"><li><strong>korisnički režim</strong>: u njemu rade aplikacije, sa ograničenim pravima. Greška ruši samo tu aplikaciju;</li><li><strong>režim jezgra</strong>: u njemu radi jezgro, sa svim pravima. Greška ovde može da obori ceo sistem.</li></ul>
+<ul class="plain" lang="en"><li><strong>user mode</strong>: applications run here, with limited rights. An error crashes only that application;</li><li><strong>kernel mode</strong>: the kernel runs here, with full rights. An error here can bring down the whole system.</li></ul>
+</div>
+<figure class="lab" id="lab-put">
+<div class="viewport" style="aspect-ratio:16/10"><canvas tabindex="0" aria-label="Put zahteva kroz slojeve operativnog sistema / The path of a request through the layers of the operating system"></canvas></div>
+<div class="controls"><div class="btns"><span class="lbl"><span lang="sr">Radnja</span><span lang="en">Action</span></span><div class="seg" id="put-act" role="group"><button type="button" data-v="save" aria-pressed="true"><span lang="sr">sačuvaj datoteku</span><span lang="en">save a file</span></button><button type="button" data-v="music" aria-pressed="false"><span lang="sr">pusti pesmu</span><span lang="en">play a song</span></button><button type="button" data-v="key" aria-pressed="false"><span lang="sr">pritisni taster</span><span lang="en">press a key</span></button></div></div><div class="btns"><button type="button" class="btn primary" id="put-step"><span lang="sr">Sledeći korak</span><span lang="en">Next step</span></button><button type="button" class="btn" id="put-auto"><span lang="sr">Pusti ceo put</span><span lang="en">Play the whole path</span></button><button type="button" class="btn" id="put-reset"><span lang="sr">Ispočetka</span><span lang="en">Start over</span></button></div></div>
+<div class="pc-info" id="lab-put-info" aria-live="polite"></div>
+<figcaption><span lang="sr">Prati jedan zahtev od aplikacije do hardvera i nazad. Isprekidana linija je granica između korisničkog režima i režima jezgra. Kod pritiska na taster put kreće odozdo, od hardvera.</span><span lang="en">Follow one request from the application to the hardware and back. The dashed line is the border between user mode and kernel mode. When a key is pressed, the path starts at the bottom, from the hardware.</span></figcaption>
+</figure>
+  </div>
+</section>
+
+<section class="sec" id="struktura" data-toc>
+  <div class="sec-head">
+    <p class="eyebrow"><b><span lang="sr">Deo 3</span><span lang="en">Part 3</span></b> · <span lang="sr">od čega se sastoji</span><span lang="en">what it is made of</span></p>
+    <h2><span lang="sr">Struktura operativnog sistema</span><span lang="en">The structure of an operating system</span></h2>
+  </div>
+  <div class="grid nolab">
+<div class="intro">
+<p lang="sr">Operativni sistem je građen u slojevima. Svaki sloj koristi usluge sloja ispod sebe, a detalje skriva od sloja iznad:</p>
+<p lang="en">An operating system is built in layers. Each layer uses the services of the layer below and hides the details from the layer above:</p>
+<div class="tbl-wrap"><table class="scale free os-t"><caption><span lang="sr">Glavni delovi operativnog sistema</span><span lang="en">The main parts of an operating system</span></caption><thead><tr><th><span lang="sr">Deo</span><span lang="en">Part</span></th><th><span lang="sr">Šta radi</span><span lang="en">What it does</span></th><th><span lang="sr">Primer</span><span lang="en">Example</span></th></tr></thead><tbody>
+<tr><td><span lang="sr">korisnički interfejs (ljuska)</span><span lang="en">user interface (shell)</span></td><td><span lang="sr">prima naredbe korisnika: prozori i miš (GUI) ili kucane komande (CLI)</span><span lang="en">takes the user's commands: windows and a mouse (GUI) or typed commands (CLI)</span></td><td>Explorer, GNOME, PowerShell, Bash</td></tr>
+<tr><td><span lang="sr">sistemske biblioteke (API)</span><span lang="en">system libraries (API)</span></td><td><span lang="sr">gotove funkcije kojima programi traže usluge OS-a</span><span lang="en">ready-made functions programs use to ask for OS services</span></td><td>Win32 API, glibc</td></tr>
+<tr><td><span lang="sr">jezgro (kernel)</span><span lang="en">kernel</span></td><td><span lang="sr">upravlja procesima, memorijom, datotekama i uređajima; uvek je u memoriji</span><span lang="en">manages processes, memory, files and devices; it is always in memory</span></td><td><span lang="sr">ntoskrnl.exe, Linux jezgro</span><span lang="en">ntoskrnl.exe, the Linux kernel</span></td></tr>
+<tr><td><span lang="sr">drajveri</span><span lang="en">drivers</span></td><td><span lang="sr">prevode opšte naloge jezgra u komande određenog uređaja</span><span lang="en">translate the kernel's general orders into commands for a particular device</span></td><td><span lang="sr">drajver grafičke, štampača</span><span lang="en">graphics driver, printer driver</span></td></tr>
+</tbody></table></div>
+</div>
+<div class="rest">
+<h3><span lang="sr">Kako može da bude građeno jezgro</span><span lang="en">How a kernel can be built</span></h3>
+<p lang="sr">Razlika je u tome šta radi <strong>u režimu jezgra</strong> (ispod isprekidane linije), a šta van njega.</p>
+<p lang="en">The difference is what runs <strong>in kernel mode</strong> (below the dashed line) and what runs outside it.</p>
+<figure class="fig" style="max-width:820px"><div class="os-scroll"><svg class="dg" viewBox="0 0 640 250" role="img" aria-label="Monolitno jezgro, mikrojezgro i hibridno jezgro / Monolithic, micro and hybrid kernel">
+<line class="dash" x1="0" y1="92" x2="640" y2="92"/>
+<g transform="translate(5 0)"><text x="100" y="18" text-anchor="middle" lang="sr">monolitno</text><text x="100" y="18" text-anchor="middle" lang="en">monolithic</text><rect x="12" y="34" width="176" height="44" rx="6" class="fills" stroke="var(--rule)"/><text x="100" y="60" text-anchor="middle" class="sm" lang="sr">aplikacije</text><text x="100" y="60" text-anchor="middle" class="sm" lang="en">applications</text><rect x="12" y="104" width="176" height="84" rx="6" class="fillcs" stroke="var(--copper)"/><text x="100" y="126" text-anchor="middle" class="sm" lang="sr">procesi · memorija</text><text x="100" y="126" text-anchor="middle" class="sm" lang="en">processes · memory</text><text x="100" y="146" text-anchor="middle" class="sm" lang="sr">datoteke · mreža</text><text x="100" y="146" text-anchor="middle" class="sm" lang="en">files · network</text><text x="100" y="166" text-anchor="middle" class="sm cu" lang="sr">drajveri</text><text x="100" y="166" text-anchor="middle" class="sm cu" lang="en">drivers</text><text x="100" y="226" text-anchor="middle" class="sm mu" lang="sr">sve u jednom</text><text x="100" y="226" text-anchor="middle" class="sm mu" lang="en">everything in</text><text x="100" y="241" text-anchor="middle" class="sm mu" lang="sr">velikom jezgru</text><text x="100" y="241" text-anchor="middle" class="sm mu" lang="en">one big kernel</text></g>
+<g transform="translate(220 0)"><text x="100" y="18" text-anchor="middle" lang="sr">mikrojezgro</text><text x="100" y="18" text-anchor="middle" lang="en">microkernel</text><rect x="12" y="30" width="54" height="50" rx="6" class="fills" stroke="var(--rule)"/><text x="39" y="59" text-anchor="middle" class="sm" lang="sr">aplik.</text><text x="39" y="59" text-anchor="middle" class="sm" lang="en">apps</text><rect x="72" y="30" width="54" height="50" rx="6" class="fillfs" stroke="var(--field)"/><text x="99" y="52" text-anchor="middle" class="sm" lang="sr">datot.</text><text x="99" y="52" text-anchor="middle" class="sm" lang="en">files</text><text x="99" y="67" text-anchor="middle" class="sm" lang="sr">servis</text><text x="99" y="67" text-anchor="middle" class="sm" lang="en">service</text><rect x="132" y="30" width="56" height="50" rx="6" class="fillcs" stroke="var(--copper)"/><text x="160" y="59" text-anchor="middle" class="sm cu" lang="sr">drajveri</text><text x="160" y="59" text-anchor="middle" class="sm cu" lang="en">drivers</text><rect x="48" y="118" width="104" height="56" rx="6" class="fillfs" stroke="var(--field)"/><text x="100" y="141" text-anchor="middle" class="sm" lang="sr">poruke</text><text x="100" y="141" text-anchor="middle" class="sm" lang="en">messages</text><text x="100" y="157" text-anchor="middle" class="sm" lang="sr">procesi</text><text x="100" y="157" text-anchor="middle" class="sm" lang="en">processes</text><text x="100" y="226" text-anchor="middle" class="sm mu" lang="sr">u jezgru je samo</text><text x="100" y="226" text-anchor="middle" class="sm mu" lang="en">the kernel holds</text><text x="100" y="241" text-anchor="middle" class="sm mu" lang="sr">najnužnije</text><text x="100" y="241" text-anchor="middle" class="sm mu" lang="en">only the essentials</text></g>
+<g transform="translate(435 0)"><text x="100" y="18" text-anchor="middle" lang="sr">hibridno</text><text x="100" y="18" text-anchor="middle" lang="en">hybrid</text><rect x="12" y="34" width="104" height="44" rx="6" class="fills" stroke="var(--rule)"/><text x="64" y="60" text-anchor="middle" class="sm" lang="sr">aplikacije</text><text x="64" y="60" text-anchor="middle" class="sm" lang="en">applications</text><rect x="122" y="34" width="66" height="44" rx="6" class="fillvs" stroke="var(--violet)"/><text x="155" y="53" text-anchor="middle" class="sm" lang="sr">neki</text><text x="155" y="53" text-anchor="middle" class="sm" lang="en">some</text><text x="155" y="68" text-anchor="middle" class="sm" lang="sr">servisi</text><text x="155" y="68" text-anchor="middle" class="sm" lang="en">services</text><rect x="12" y="104" width="176" height="84" rx="6" class="fillvs" stroke="var(--violet)"/><text x="100" y="126" text-anchor="middle" class="sm" lang="sr">procesi · memorija</text><text x="100" y="126" text-anchor="middle" class="sm" lang="en">processes · memory</text><text x="100" y="146" text-anchor="middle" class="sm" lang="sr">datoteke · grafika</text><text x="100" y="146" text-anchor="middle" class="sm" lang="en">files · graphics</text><text x="100" y="166" text-anchor="middle" class="sm cu" lang="sr">većina drajvera</text><text x="100" y="166" text-anchor="middle" class="sm cu" lang="en">most drivers</text><text x="100" y="226" text-anchor="middle" class="sm mu" lang="sr">kombinacija</text><text x="100" y="226" text-anchor="middle" class="sm mu" lang="en">a mix of</text><text x="100" y="241" text-anchor="middle" class="sm mu" lang="sr">ova dva</text><text x="100" y="241" text-anchor="middle" class="sm mu" lang="en">the two</text></g>
+</svg></div><figcaption><span lang="sr">Iznad linije je korisnički režim, ispod nje režim jezgra. Obrati pažnju gde su drajveri.</span><span lang="en">Above the line is user mode, below it kernel mode. Notice where the drivers are.</span></figcaption></figure>
+<div class="tbl-wrap"><table class="scale free os-t"><caption><span lang="sr">Tri građe jezgra</span><span lang="en">Three kernel designs</span></caption><thead><tr><th><span lang="sr">Jezgro</span><span lang="en">Kernel</span></th><th><span lang="sr">Dobra strana</span><span lang="en">Good side</span></th><th><span lang="sr">Loša strana</span><span lang="en">Bad side</span></th><th><span lang="sr">Primeri</span><span lang="en">Examples</span></th></tr></thead><tbody>
+<tr><td><span lang="sr">monolitno</span><span lang="en">monolithic</span></td><td><span lang="sr">brzo, jer su svi delovi zajedno</span><span lang="en">fast, because all parts are together</span></td><td><span lang="sr">greška u jednom drajveru može da sruši sve</span><span lang="en">an error in one driver can crash everything</span></td><td>Linux, MS-DOS</td></tr>
+<tr><td><span lang="sr">mikrojezgro</span><span lang="en">microkernel</span></td><td><span lang="sr">pouzdano: servis koji padne samo se ponovo pokrene</span><span lang="en">reliable: a service that crashes is simply restarted</span></td><td><span lang="sr">sporije zbog slanja poruka</span><span lang="en">slower because of message passing</span></td><td>QNX, MINIX 3</td></tr>
+<tr><td><span lang="sr">hibridno</span><span lang="en">hybrid</span></td><td><span lang="sr">spaja brzinu i bolju podelu na delove</span><span lang="en">combines speed with a better division into parts</span></td><td><span lang="sr">složeno je, a većina drajvera je i dalje u jezgru</span><span lang="en">it is complex, and most drivers are still in the kernel</span></td><td>Windows, macOS, iOS</td></tr>
+</tbody></table></div>
+<div class="rule-box blue"><p class="eyebrow"><span lang="sr">Linux ipak ima module</span><span lang="en">Linux still has modules</span></p><p lang="sr">Linux je monolitan, ali <strong>modularan</strong>: drajver može da se učita u jezgro i izbaci iz njega dok sistem radi, bez ponovnog pokretanja.</p>
+<p lang="en">Linux is monolithic but <strong>modular</strong>: a driver can be loaded into the kernel and removed from it while the system is running, without a restart.</p></div>
+</div>
+  </div>
+</section>
+
+<div class="tema t2" id="tema-2"><b><span lang="sr">Tema 2</span><span lang="en">Topic 2</span></b><p><span lang="sr">Tipovi operativnih sistema i njihove implementacije</span><span lang="en">Types of operating systems and their implementations</span></p></div>
+
+<section class="sec" id="tipovi" data-toc>
+  <div class="sec-head">
+    <p class="eyebrow"><b><span lang="sr">Deo 4</span><span lang="en">Part 4</span></b> · <span lang="sr">kako obrađuju poslove</span><span lang="en">how they process jobs</span></p>
+    <h2><span lang="sr">Tipovi prema načinu rada</span><span lang="en">Types by the way they work</span></h2>
+  </div>
+  <div class="grid">
+<div class="intro">
+<p lang="sr">Najvažnija podela je prema tome kako OS deli procesor između poslova:</p>
+<p lang="en">The most important division is by how the OS shares the processor among jobs:</p>
+<ul class="plain" lang="sr"><li><strong>Paketna obrada</strong> (batch): poslovi se skupe i izvršavaju jedan za drugim, bez korisnika. Danas: noćni obračun plata ili računa.</li><li><strong>Multiprogramiranje</strong>: u memoriji je više programa. Dok jedan čeka disk, procesor radi drugi.</li><li><strong>Deljenje vremena</strong> (time-sharing): svaki program dobija kratak deo vremena, pa se čini da svi rade odjednom. Tako rade Windows, Linux i telefoni.</li><li><strong>Rad u realnom vremenu</strong> (RTOS): važno je da odgovor stigne <strong>do zadatog roka</strong>. Tvrdi sistemi rok ne smeju da promaše (vazdušni jastuk), meki ponekad smeju (video poziv).</li></ul>
+<ul class="plain" lang="en"><li><strong>Batch processing</strong>: jobs are collected and run one after another, without a user. Today: overnight payroll or billing.</li><li><strong>Multiprogramming</strong>: several programs are in memory. While one waits for the disk, the processor runs another.</li><li><strong>Time-sharing</strong>: each program gets a short slice of time, so all of them seem to run at once. Windows, Linux and phones work this way.</li><li><strong>Real time</strong> (RTOS): what matters is that the answer arrives <strong>by a set deadline</strong>. Hard systems must never miss it (an airbag), soft ones sometimes may (a video call).</li></ul>
+</div>
+<figure class="lab" id="lab-rezim">
+<div class="viewport" style="aspect-ratio:16/10"><canvas tabindex="0" aria-label="Vremenski dijagram izvršavanja tri programa / A timeline of three programs running"></canvas></div>
+<div class="controls"><div class="btns"><span class="lbl"><span lang="sr">Način rada</span><span lang="en">Way of working</span></span><div class="seg" id="rez-mode" role="group"><button type="button" data-v="batch" aria-pressed="true"><span lang="sr">paketna</span><span lang="en">batch</span></button><button type="button" data-v="multi" aria-pressed="false"><span lang="sr">multiprog.</span><span lang="en">multiprog.</span></button><button type="button" data-v="share" aria-pressed="false"><span lang="sr">deljenje vremena</span><span lang="en">time-sharing</span></button><button type="button" data-v="real" aria-pressed="false"><span lang="sr">realno vreme</span><span lang="en">real time</span></button></div></div><div class="btns"><button type="button" class="btn" id="rez-run"><span lang="sr">Pusti ponovo</span><span lang="en">Play again</span></button></div></div>
+<div class="readout" aria-live="polite"><div class="calc" id="lab-rezim-calc"></div><div class="result" id="lab-rezim-result"></div><div class="calc" id="lab-rezim-note"></div></div>
+<figcaption><span lang="sr">Ista tri programa, četiri načina rada. Puno polje znači da program koristi procesor, prazno sa okvirom da čeka disk ili mrežu. Donji red pokazuje da li je procesor zauzet. U realnom vremenu dolazi i zadatak S (senzor), koji mora da se obavi čim stigne.</span><span lang="en">The same three programs, four ways of working. A filled box means the program is using the processor, an outlined one that it is waiting for the disk or network. The bottom row shows whether the processor is busy. In real time there is also task S (a sensor), which must run as soon as it arrives.</span></figcaption>
+</figure>
+  </div>
+</section>
+
+<section class="sec" id="podele" data-toc>
+  <div class="sec-head">
+    <p class="eyebrow"><b><span lang="sr">Deo 5</span><span lang="en">Part 5</span></b> · <span lang="sr">ostale podele</span><span lang="en">other divisions</span></p>
+    <h2><span lang="sr">Tipovi prema korisnicima i uređaju</span><span lang="en">Types by users and device</span></h2>
+  </div>
+  <div class="grid nolab">
+<div class="intro">
+<div class="tbl-wrap"><table class="scale free os-t"><caption><span lang="sr">Isti OS može da pripada u više grupa</span><span lang="en">The same OS can belong to several groups</span></caption><thead><tr><th><span lang="sr">Prema</span><span lang="en">By</span></th><th><span lang="sr">Tipovi</span><span lang="en">Types</span></th><th><span lang="sr">Primeri</span><span lang="en">Examples</span></th></tr></thead><tbody>
+<tr><td><span lang="sr">broju korisnika</span><span lang="en">number of users</span></td><td><span lang="sr">jednokorisnički i višekorisnički (više ljudi istovremeno, svako sa svojim nalogom i pravima)</span><span lang="en">single-user and multi-user (several people at the same time, each with their own account and rights)</span></td><td><span lang="sr">MS-DOS; Linux server</span><span lang="en">MS-DOS; a Linux server</span></td></tr>
+<tr><td><span lang="sr">broju poslova</span><span lang="en">number of tasks</span></td><td><span lang="sr">monoprogramski (jedan program) i multiprogramski (više programa)</span><span lang="en">single-tasking (one program) and multitasking (several programs)</span></td><td>MS-DOS; Windows 11</td></tr>
+<tr><td><span lang="sr">uređaju</span><span lang="en">device</span></td><td><span lang="sr">desktop, serverski, mobilni, ugrađeni (embedded)</span><span lang="en">desktop, server, mobile, embedded</span></td><td>macOS; Windows Server; Android; FreeRTOS</td></tr>
+<tr><td><span lang="sr">povezanosti</span><span lang="en">connection</span></td><td><span lang="sr">mrežni (deli datoteke i štampače) i distribuirani (više računara izgleda kao jedan)</span><span lang="en">network (shares files and printers) and distributed (several computers look like one)</span></td><td><span lang="sr">Windows Server; Plan 9</span><span lang="en">Windows Server; Plan 9</span></td></tr>
+<tr><td><span lang="sr">licenci</span><span lang="en">licence</span></td><td><span lang="sr">otvorenog koda (svako može da vidi i menja kod) i vlasnički (zatvoreni)</span><span lang="en">open source (anyone can see and change the code) and proprietary (closed)</span></td><td>Linux; Windows</td></tr>
+<tr><td><span lang="sr">interfejsu</span><span lang="en">interface</span></td><td><span lang="sr">tekstualni (CLI) i grafički (GUI)</span><span lang="en">text-based (CLI) and graphical (GUI)</span></td><td><span lang="sr">Ubuntu Server; Windows</span><span lang="en">Ubuntu Server; Windows</span></td></tr>
+</tbody></table></div>
+</div>
+  </div>
+</section>
+
+<section class="sec" id="implementacije" data-toc>
+  <div class="sec-head">
+    <p class="eyebrow"><b><span lang="sr">Deo 6</span><span lang="en">Part 6</span></b> · <span lang="sr">stvarni sistemi</span><span lang="en">real systems</span></p>
+    <h2><span lang="sr">Implementacije: konkretni sistemi</span><span lang="en">Implementations: actual systems</span></h2>
+  </div>
+  <div class="grid nolab">
+<div class="intro">
+<p lang="sr"><strong>Tip</strong> kaže kako sistem radi, a <strong>implementacija</strong> je konkretan proizvod koji možeš da instaliraš. Jedan tip ima mnogo implementacija.</p>
+<p lang="en">A <strong>type</strong> says how a system works, and an <strong>implementation</strong> is an actual product you can install. One type has many implementations.</p>
+<div class="tbl-wrap"><table class="scale free os-t"><caption><span lang="sr">Poznate implementacije</span><span lang="en">Well-known implementations</span></caption><thead><tr><th><span lang="sr">Sistem</span><span lang="en">System</span></th><th><span lang="sr">Tip</span><span lang="en">Type</span></th><th><span lang="sr">Jezgro</span><span lang="en">Kernel</span></th><th><span lang="sr">Gde se koristi</span><span lang="en">Where it is used</span></th></tr></thead><tbody>
+<tr><td>Windows 11</td><td><span lang="sr">desktop, višekorisnički, deljenje vremena</span><span lang="en">desktop, multi-user, time-sharing</span></td><td><span lang="sr">NT, hibridno</span><span lang="en">NT, hybrid</span></td><td><span lang="sr">kućni i školski računari, firme</span><span lang="en">home and school computers, companies</span></td></tr>
+<tr><td>Ubuntu, Debian, Fedora</td><td><span lang="sr">desktop i server, otvoren kod</span><span lang="en">desktop and server, open source</span></td><td><span lang="sr">Linux, monolitno</span><span lang="en">Linux, monolithic</span></td><td><span lang="sr">serveri, programeri, škole</span><span lang="en">servers, developers, schools</span></td></tr>
+<tr><td>macOS</td><td><span lang="sr">desktop</span><span lang="en">desktop</span></td><td><span lang="sr">XNU, hibridno</span><span lang="en">XNU, hybrid</span></td><td><span lang="sr">Apple računari</span><span lang="en">Apple computers</span></td></tr>
+<tr><td>Android</td><td><span lang="sr">mobilni, otvoren kod u osnovi</span><span lang="en">mobile, open source at its base</span></td><td><span lang="sr">Linux</span><span lang="en">Linux</span></td><td><span lang="sr">telefoni, tableti, televizori</span><span lang="en">phones, tablets, TVs</span></td></tr>
+<tr><td>iOS</td><td><span lang="sr">mobilni</span><span lang="en">mobile</span></td><td><span lang="sr">XNU, hibridno</span><span lang="en">XNU, hybrid</span></td><td><span lang="sr">iPhone</span><span lang="en">iPhone</span></td></tr>
+<tr><td>Windows Server</td><td><span lang="sr">serverski, mrežni</span><span lang="en">server, network</span></td><td><span lang="sr">NT, hibridno</span><span lang="en">NT, hybrid</span></td><td><span lang="sr">mreže firmi i škola</span><span lang="en">company and school networks</span></td></tr>
+<tr><td>QNX, VxWorks, FreeRTOS</td><td><span lang="sr">realno vreme, ugrađeni</span><span lang="en">real time, embedded</span></td><td><span lang="sr">malo jezgro</span><span lang="en">small kernel</span></td><td><span lang="sr">automobili, roboti, medicinski uređaji, pametni satovi</span><span lang="en">cars, robots, medical devices, smart watches</span></td></tr>
+<tr><td>IBM z/OS</td><td><span lang="sr">paketna i transakciona obrada</span><span lang="en">batch and transaction processing</span></td><td><span lang="sr">IBM-ovo, sopstveno</span><span lang="en">IBM's own</span></td><td><span lang="sr">velike banke i osiguranja</span><span lang="en">large banks and insurers</span></td></tr>
+</tbody></table></div>
+<div class="rule-box violet"><p class="eyebrow"><span lang="sr">Distribucija</span><span lang="en">Distribution</span></p><p lang="sr">Linux je zapravo samo <strong>jezgro</strong>. Kad se uz njega spakuju biblioteke, ljuska i programi, nastaje <strong>distribucija</strong>: Ubuntu, Debian, Fedora. Zato postoji mnogo „Linuxa”, a jezgro im je zajedničko.</p>
+<p lang="en">Linux is really only a <strong>kernel</strong>. When libraries, a shell and programs are packed with it, you get a <strong>distribution</strong>: Ubuntu, Debian, Fedora. That is why there are many "Linuxes" that share the same kernel.</p></div>
+<details class="think"><summary><span lang="sr">Pomisli prvo: koliko računara sa operativnim sistemom imaš kod kuće?</span><span lang="en">Think first: how many computers with an operating system do you have at home?</span></summary><div class="ans"><p lang="sr">Verovatno više nego što misliš: telefon, laptop, ruter (najčešće Linux), televizor (Android TV, Tizen, webOS), pametni sat, konzola, a u novijem autu ih ima i više.</p>
+<p lang="en">Probably more than you think: a phone, a laptop, a router (usually Linux), a TV (Android TV, Tizen, webOS), a smart watch, a console, and a newer car has several.</p></div></details>
+</div>
+  </div>
+</section>
+
+<section class="sec" id="primeri" data-toc>
+  <div class="sec-head">
+    <p class="eyebrow"><b><span lang="sr">Deo 7</span><span lang="en">Part 7</span></b> · <span lang="sr">vežbaj</span><span lang="en">practice</span></p>
+    <h2><span lang="sr">Rešeni primeri</span><span lang="en">Worked examples</span></h2>
+  </div>
+  <div class="grid nolab">
+<div class="rest">
+<div class="ex"><h4><span lang="sr">Primer 1 · ko je ovde OS</span><span lang="en">Example 1 · which one is the OS</span></h4><p class="given" lang="sr">Dato: Chrome, Windows 11, drajver za štampač, PowerPoint, Android. Razvrstaj ih na sistemski i aplikativni softver.</p>
+<p class="given" lang="en">Given: Chrome, Windows 11, a printer driver, PowerPoint, Android. Sort them into system and application software.</p><ol lang="sr"><li>Pitaj se: da li služi računaru ili korisniku?</li><li>Windows 11 i Android su operativni sistemi, a drajver je njihov deo.</li><li>Chrome i PowerPoint koristi korisnik za svoj posao.</li></ol>
+<ol lang="en"><li>Ask: does it serve the computer or the user?</li><li>Windows 11 and Android are operating systems, and the driver is a part of one.</li><li>Chrome and PowerPoint are used by the user for their own work.</li></ol><p class="answer"><span lang="sr">sistemski: Windows 11, Android, drajver · aplikativni: Chrome, PowerPoint</span><span lang="en">system: Windows 11, Android, the driver · application: Chrome, PowerPoint</span></p></div><div class="ex"><h4><span lang="sr">Primer 2 · pad drajvera</span><span lang="en">Example 2 · a driver crash</span></h4><p class="given" lang="sr">Dato: isti neispravan drajver zvučne kartice radi na sistemu sa monolitnim jezgrom i na sistemu sa mikrojezgrom. Šta se dešava kad padne?</p>
+<p class="given" lang="en">Given: the same faulty sound driver runs on a system with a monolithic kernel and on one with a microkernel. What happens when it crashes?</p><ol lang="sr"><li>Monolitno: drajver je u režimu jezgra, pa greška može da obori ceo sistem.</li><li>Mikrojezgro: drajver je običan proces van jezgra.</li><li>Sistem ga ponovo pokrene, a ostalo radi dalje.</li></ol>
+<ol lang="en"><li>Monolithic: the driver is in kernel mode, so the error can bring down the whole system.</li><li>Microkernel: the driver is an ordinary process outside the kernel.</li><li>The system restarts it and everything else keeps working.</li></ol><p class="answer"><span lang="sr">monolitno: pad sistema · mikrojezgro: kratak prekid zvuka</span><span lang="en">monolithic: a system crash · microkernel: a short break in the sound</span></p></div><div class="ex"><h4><span lang="sr">Primer 3 · izbor tipa</span><span lang="en">Example 3 · choosing the type</span></h4><p class="given" lang="sr">Dato: biraš tip OS-a za (a) kočnice sa ABS-om, (b) školski kabinet, (c) noćno štampanje 10 000 računa.</p>
+<p class="given" lang="en">Given: choose the type of OS for (a) ABS brakes, (b) a school computer room, (c) printing 10,000 bills overnight.</p><ol lang="sr"><li>ABS mora da reaguje u roku od nekoliko milisekundi: tvrdo realno vreme.</li><li>Učenici rade sa više programa i svako ima nalog: desktop sa deljenjem vremena.</li><li>Za štampanje niko ne čeka ispred ekrana: paketna obrada.</li></ol>
+<ol lang="en"><li>ABS must react within a few milliseconds: hard real time.</li><li>Students use several programs and each has an account: a time-sharing desktop.</li><li>Nobody waits at the screen for the printing: batch processing.</li></ol><p class="answer"><span lang="sr">(a) RTOS · (b) deljenje vremena · (c) paketna obrada</span><span lang="en">(a) RTOS · (b) time-sharing · (c) batch</span></p></div>
+</div>
+  </div>
+</section>
+
+<section class="sec" id="greske" data-toc>
+  <div class="sec-head">
+    <p class="eyebrow"><b><span lang="sr">Deo 8</span><span lang="en">Part 8</span></b> · <span lang="sr">pazi</span><span lang="en">watch out</span></p>
+    <h2><span lang="sr">Česte greške</span><span lang="en">Common mistakes</span></h2>
+  </div>
+  <div class="grid nolab">
+<div class="rest">
+<ul class="pitfalls" lang="sr"><li><div><b>„Operativni sistem je ono što vidim na ekranu.”</b> Radna površina je samo ljuska. Najvažniji deo, jezgro, ne vidi se.</div></li><li><div><b>Mešanje jezgra i ljuske.</b> Jezgro upravlja hardverom, a ljuska prima naredbe korisnika. Ljuska može da se zameni, a jezgro ostaje isto.</div></li><li><div><b>„Realno vreme znači veoma brzo.”</b> Znači na vreme. Sistem koji uvek odgovori za 50 ms bolji je od onog koji obično odgovori za 1 ms, a ponekad za 500 ms.</div></li><li><div><b>„Android i Linux nemaju veze.”</b> Android koristi Linux jezgro, samo su biblioteke i interfejs drugačiji.</div></li><li><div><b>Tip i implementacija kao ista stvar.</b> „Mobilni OS” je tip, a Android i iOS su implementacije.</div></li></ul>
+<ul class="pitfalls" lang="en"><li><div><b>"The operating system is what I see on the screen."</b> The desktop is only the shell. The most important part, the kernel, cannot be seen.</div></li><li><div><b>Mixing up the kernel and the shell.</b> The kernel manages the hardware and the shell takes the user's commands. The shell can be replaced while the kernel stays the same.</div></li><li><div><b>"Real time means very fast."</b> It means on time. A system that always answers in 50 ms is better than one that usually answers in 1 ms and sometimes in 500 ms.</div></li><li><div><b>"Android and Linux have nothing in common."</b> Android uses the Linux kernel; only the libraries and the interface are different.</div></li><li><div><b>Type and implementation as the same thing.</b> "Mobile OS" is a type, while Android and iOS are implementations.</div></li></ul>
+</div>
+  </div>
+</section>
+
+<section class="sec" id="sazetak" data-toc>
+  <div class="sec-head">
+    <p class="eyebrow"><b><span lang="sr">Deo 9</span><span lang="en">Part 9</span></b> · <span lang="sr">ukratko</span><span lang="en">in short</span></p>
+    <h2><span lang="sr">Sažetak</span><span lang="en">Summary</span></h2>
+  </div>
+  <div class="grid nolab">
+<div class="rest">
+<div class="summary"><ul lang="sr"><li>Operativni sistem je sistemski softver između aplikacija i hardvera; učitava se prvi i radi dok radi računar.</li><li>Uloge: posrednik koji sakriva složen hardver i upravnik koji deli procesor, memoriju, disk i uređaje.</li><li>Aplikacije rade u korisničkom režimu, jezgro u režimu jezgra, a veza između njih su sistemski pozivi.</li><li>Struktura: ljuska, biblioteke, jezgro, drajveri. Jezgro može biti monolitno, mikrojezgro ili hibridno.</li><li>Tipovi prema načinu rada: paketna obrada, multiprogramiranje, deljenje vremena i realno vreme.</li><li>Implementacije su konkretni sistemi: Windows, Linux distribucije, macOS, Android, iOS, QNX, FreeRTOS, z/OS.</li></ul>
+<ul lang="en"><li>An operating system is system software between the applications and the hardware; it is loaded first and runs as long as the computer does.</li><li>Roles: a go-between that hides the complicated hardware and a manager that shares the processor, memory, disk and devices.</li><li>Applications run in user mode, the kernel in kernel mode, and system calls connect them.</li><li>Structure: shell, libraries, kernel, drivers. The kernel can be monolithic, a microkernel or hybrid.</li><li>Types by the way of working: batch, multiprogramming, time-sharing and real time.</li><li>Implementations are actual systems: Windows, Linux distributions, macOS, Android, iOS, QNX, FreeRTOS, z/OS.</li></ul></div>
+</div>
+  </div>
+</section>
+
+<section id="test" data-test="OS01" data-toc data-toc-sr="Test" data-toc-en="Test"></section>
+<nav class="pager" data-slot="pager"></nav>
+</main>
+<div id="site-footer"></div>
+<script src="../config.js"></script>
+<script src="../assets/js/lessons.js"></script>
+<script src="../assets/vendor/katex/katex.min.js"></script>
+<script src="../assets/vendor/katex/auto-render.min.js"></script>
+<script src="../assets/js/core.js"></script>
+<script src="../assets/js/lab2d.js"></script>
+<script src="../assets/js/lessons/os-labs.js"></script>
+</body>
+</html>

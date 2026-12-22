@@ -1,0 +1,268 @@
+<!doctype html>
+<html lang="sr-Latn">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<meta name="description" content="Osnovne funkcije i karakteristike operativnih sistema, konkurentnost i kvant vremena, proces i nit, trka oko podatka, katanac, semafor, zastoj i komunikacija između procesa.">
+<title>Upravljanje procesima, sinhronizacija i komunikacija procesa · lav</title>
+<script>try{var h=JSON.parse(localStorage.getItem("lav-hs"));if(h&&h.secure&&h.until>Date.now())document.documentElement.className+=" lav-locked"}catch(e){}</script>
+<script src="../assets/js/fingerprint-lock.js" data-lock></script>
+<link rel="icon" href="../assets/img/favicon.svg" type="image/svg+xml">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Archivo:wdth,wght@62..125,400..900&family=Atkinson+Hyperlegible+Next:ital,wght@0,400;0,700;1,400&family=IBM+Plex+Mono:wght@400;500;600&family=STIX+Two+Text:ital,wght@1,500;1,600&display=swap">
+<link rel="stylesheet" href="../assets/vendor/katex/katex.min.css">
+<link rel="stylesheet" href="../assets/css/lav.css">
+</head>
+<body data-nav="library">
+<div id="site-header"></div>
+
+<div class="wrap" id="lesson-top" data-slug="upravljanje-procesima">
+  <aside class="goals">
+    <p class="eyebrow"><span lang="sr">Posle ove lekcije umeš da</span><span lang="en">After this lesson you can</span></p>
+    <ul lang="sr"><li><b>Tema 1.</b> opišeš osnovne funkcije i karakteristike operativnih sistema;</li><li><b>Tema 2.</b> razumeš pojmove procesa i niti, njihovu sinhronizaciju i komunikaciju.</li></ul>
+<ul lang="en"><li><b>Topic 1.</b> describe the basic functions and characteristics of operating systems;</li><li><b>Topic 2.</b> understand the concepts of a process and a thread, their synchronization and communication.</li></ul>
+  </aside>
+</div>
+<nav class="lp-toc" data-slot="toc"></nav>
+
+<main class="wrap">
+
+<div class="tema" id="tema-1"><b><span lang="sr">Tema 1</span><span lang="en">Topic 1</span></b><p><span lang="sr">Osnovne funkcije i karakteristike operativnih sistema</span><span lang="en">Basic functions and characteristics of operating systems</span></p></div>
+
+<section class="sec" id="funkcije" data-toc>
+  <div class="sec-head">
+    <p class="eyebrow"><b><span lang="sr">Deo 1</span><span lang="en">Part 1</span></b> · <span lang="sr">šta OS radi</span><span lang="en">what the OS does</span></p>
+    <h2><span lang="sr">Osnovne funkcije</span><span lang="en">Basic functions</span></h2>
+  </div>
+  <div class="grid nolab">
+<div class="intro">
+<p lang="sr">Sve što operativni sistem radi može da se svrsta u nekoliko funkcija. Prve četiri su vezane za četiri resursa računara: procesor, memoriju, disk i uređaje.</p>
+<p lang="en">Everything an operating system does fits into a few functions. The first four belong to the four resources of a computer: the processor, memory, the disk and the devices.</p>
+<div class="tbl-wrap"><table class="scale free os-t"><caption><span lang="sr">Funkcije operativnog sistema</span><span lang="en">Functions of an operating system</span></caption><thead><tr><th><span lang="sr">Funkcija</span><span lang="en">Function</span></th><th><span lang="sr">Šta OS radi</span><span lang="en">What the OS does</span></th><th><span lang="sr">Primer iz prakse</span><span lang="en">Everyday example</span></th></tr></thead><tbody>
+<tr><td><span lang="sr">upravljanje procesima</span><span lang="en">process management</span></td><td><span lang="sr">pokreće i gasi programe, odlučuje ko dobija procesor</span><span lang="en">starts and ends programs, decides who gets the processor</span></td><td><span lang="sr">muzika svira dok pišeš referat</span><span lang="en">music plays while you write an essay</span></td></tr>
+<tr><td><span lang="sr">upravljanje memorijom</span><span lang="en">memory management</span></td><td><span lang="sr">daje programima RAM i čuva ih jedne od drugih</span><span lang="en">gives programs RAM and protects them from each other</span></td><td><span lang="sr">otvoreno je 30 kartica u pregledaču</span><span lang="en">30 browser tabs are open</span></td></tr>
+<tr><td><span lang="sr">upravljanje datotekama</span><span lang="en">file management</span></td><td><span lang="sr">organizuje podatke na disku u datoteke i fascikle</span><span lang="en">organises data on the disk into files and folders</span></td><td><span lang="sr">„Sačuvaj kao” u fasciklu Dokumenta</span><span lang="en">"Save as" into the Documents folder</span></td></tr>
+<tr><td><span lang="sr">upravljanje uređajima</span><span lang="en">device management</span></td><td><span lang="sr">komunicira sa uređajima preko drajvera</span><span lang="en">talks to the devices through drivers</span></td><td><span lang="sr">štampač radi čim ga priključiš</span><span lang="en">the printer works as soon as you plug it in</span></td></tr>
+<tr><td><span lang="sr">zaštita i bezbednost</span><span lang="en">protection and security</span></td><td><span lang="sr">nalozi, lozinke, prava pristupa</span><span lang="en">accounts, passwords, access rights</span></td><td><span lang="sr">ne možeš da otvoriš tuđu fasciklu</span><span lang="en">you cannot open someone else's folder</span></td></tr>
+<tr><td><span lang="sr">umrežavanje</span><span lang="en">networking</span></td><td><span lang="sr">povezuje računar sa mrežom i internetom</span><span lang="en">connects the computer to the network and the internet</span></td><td>Wi‑Fi</td></tr>
+<tr><td><span lang="sr">korisnički interfejs</span><span lang="en">user interface</span></td><td><span lang="sr">prima naredbe i prikazuje rezultate</span><span lang="en">takes commands and shows results</span></td><td><span lang="sr">prozori, meniji, terminal</span><span lang="en">windows, menus, a terminal</span></td></tr>
+</tbody></table></div>
+</div>
+  </div>
+</section>
+
+<section class="sec" id="karakteristike" data-toc>
+  <div class="sec-head">
+    <p class="eyebrow"><b><span lang="sr">Deo 2</span><span lang="en">Part 2</span></b> · <span lang="sr">kakav je OS</span><span lang="en">what an OS is like</span></p>
+    <h2><span lang="sr">Karakteristike</span><span lang="en">Characteristics</span></h2>
+  </div>
+  <div class="grid">
+<div class="intro">
+<p lang="sr">Četiri osobine imaju skoro svi savremeni operativni sistemi:</p>
+<p lang="en">Almost all modern operating systems have four characteristics:</p>
+<ul class="plain" lang="sr"><li><strong>Konkurentnost</strong>: više poslova je započeto i napreduje u isto vreme, čak i na jednom jezgru procesora.</li><li><strong>Deljenje resursa</strong>: programi zajedno koriste procesor, memoriju, disk i štampač, a OS pazi da se ne sudare.</li><li><strong>Dugotrajno čuvanje podataka</strong>: datoteke ostaju i kad se računar ugasi.</li><li><strong>Nedeterminizam</strong>: ne zna se unapred kojim redom će stići događaji (klik, paket sa mreže, kraj štampe), pa OS mora da bude spreman na svaki redosled.</li></ul>
+<ul class="plain" lang="en"><li><strong>Concurrency</strong>: several jobs are started and making progress at the same time, even on a single processor core.</li><li><strong>Resource sharing</strong>: programs share the processor, memory, disk and printer, and the OS makes sure they do not collide.</li><li><strong>Long-term storage</strong>: files remain when the computer is switched off.</li><li><strong>Nondeterminism</strong>: the order of events (a click, a network packet, the end of printing) is not known in advance, so the OS must be ready for any order.</li></ul>
+<p lang="sr">Uz njih, od dobrog OS-a se očekuje i da bude <strong>pouzdan</strong>, <strong>efikasan</strong>, <strong>bezbedan</strong> i <strong>lak za održavanje</strong>.</p>
+<p lang="en">Besides these, a good OS is expected to be <strong>reliable</strong>, <strong>efficient</strong>, <strong>secure</strong> and <strong>easy to maintain</strong>.</p>
+</div>
+<figure class="lab" id="lab-kvant">
+<div class="viewport" style="aspect-ratio:16/10"><canvas tabindex="0" aria-label="Podela vremena procesora između više programa / Sharing processor time among several programs"></canvas></div>
+<div class="controls"><div class="ctl"><label for="kv-n"><span lang="sr">Broj programa n</span><span lang="en">Number of programs n</span></label><output id="kv-n-out" for="kv-n"></output><input type="range" id="kv-n" min="2" max="12" step="1" value="4"></div><div class="ctl"><label for="kv-q"><span lang="sr">Kvant q</span><span lang="en">Time slice q</span></label><output id="kv-q-out" for="kv-q"></output><input type="range" id="kv-q" min="1" max="100" step="1" value="20"></div><div class="ctl"><label for="kv-s"><span lang="sr">Prebacivanje s</span><span lang="en">Switching s</span></label><output id="kv-s-out" for="kv-s"></output><input type="range" id="kv-s" min="0.1" max="5" step="0.1" value="1"></div></div>
+<div class="readout" aria-live="polite"><div class="calc" id="lab-kvant-calc"></div><div class="result" id="lab-kvant-result"></div><div class="calc" id="lab-kvant-note"></div></div>
+<figcaption><span lang="sr">Jedno jezgro radi za n programa redom (usporeno). Obojeno je koristan rad, sivo je prebacivanje sa programa na program. Probaj vrlo mali, pa vrlo veliki kvant.</span><span lang="en">One core works for n programs in turn (slowed down). Coloured is useful work, grey is switching from one program to the next. Try a very small and then a very large time slice.</span></figcaption>
+</figure>
+<div class="rest">
+<h3><span lang="sr">Kako jedno jezgro radi više poslova</span><span lang="en">How one core does several jobs</span></h3>
+<p lang="sr">Svaki program dobije kratak <strong>kvant</strong> vremena, pa procesor pređe na sledeći. To prebacivanje se zove <strong>promena konteksta</strong> i u njemu se ne radi ništa korisno.</p>
+<p lang="en">Each program gets a short <strong>time slice</strong> (quantum), then the processor moves on to the next one. This change is called a <strong>context switch</strong>, and nothing useful is done during it.</p>
+<div class="formula"><div class="tex">\[ t_{\text{č}} = n\,(q+s) - q \qquad \eta = \frac{q}{q+s} \]</div><dl class="legend"><div><dt>t<sub>č</sub></dt><dd><span lang="sr">koliko program čeka do sledećeg reda</span><span lang="en">how long a program waits for its next turn</span></dd><span class="unit">ms</span></div><div><dt>n</dt><dd><span lang="sr">broj programa</span><span lang="en">number of programs</span></dd><span class="unit"></span></div><div><dt>q</dt><dd><span lang="sr">kvant vremena</span><span lang="en">time slice</span></dd><span class="unit">ms</span></div><div><dt>s</dt><dd><span lang="sr">vreme prebacivanja</span><span lang="en">switching time</span></dd><span class="unit">ms</span></div><div><dt>η</dt><dd><span lang="sr">deo vremena utrošen na koristan rad</span><span lang="en">share of time spent on useful work</span></dd><span class="unit">%</span></div></dl></div>
+<p lang="sr">Mali kvant daje brz odziv, ali se više vremena gubi na prebacivanje. Veliki kvant štedi vreme, ali programi „seku”. Zato se u praksi bira kvant od nekoliko do nekoliko desetina milisekundi.</p>
+<p lang="en">A small slice gives a quick response but more time is lost on switching. A large slice saves time, but the programs stutter. That is why real systems use a slice of a few to a few tens of milliseconds.</p>
+</div>
+  </div>
+</section>
+
+<div class="tema t2" id="tema-2"><b><span lang="sr">Tema 2</span><span lang="en">Topic 2</span></b><p><span lang="sr">Pojmovi procesa i niti</span><span lang="en">The concepts of a process and a thread</span></p></div>
+
+<section class="sec" id="proces" data-toc>
+  <div class="sec-head">
+    <p class="eyebrow"><b><span lang="sr">Deo 3</span><span lang="en">Part 3</span></b> · <span lang="sr">program u radu</span><span lang="en">a program at work</span></p>
+    <h2><span lang="sr">Šta je proces</span><span lang="en">What a process is</span></h2>
+  </div>
+  <div class="grid nolab">
+<div class="intro">
+<p lang="sr"><strong>Program</strong> je datoteka na disku: spisak naredbi koji sam po sebi ne radi ništa. <strong>Proces</strong> je program koji se izvršava, zajedno sa svim što mu za to treba. Kad dvaput pokreneš Notepad, imaš jedan program i <strong>dva procesa</strong>.</p>
+<p lang="en">A <strong>program</strong> is a file on the disk: a list of instructions that does nothing by itself. A <strong>process</strong> is a program that is running, together with everything it needs for that. If you start Notepad twice, you have one program and <strong>two processes</strong>.</p>
+<p lang="sr">O svakom procesu OS vodi karton koji se zove <strong>upravljački blok procesa</strong> (PCB). Kad procesor prelazi sa jednog procesa na drugi, stanje prvog se upiše u njegov PCB, a stanje drugog pročita iz njegovog.</p>
+<p lang="en">For every process the OS keeps a record called the <strong>process control block</strong> (PCB). When the processor moves from one process to another, the state of the first is written into its PCB and the state of the second is read from its own.</p>
+<div class="cols2"><div><div class="tbl-wrap"><table class="scale free os-t"><caption><span lang="sr">Šta proces ima u memoriji</span><span lang="en">What a process has in memory</span></caption><thead><tr><th><span lang="sr">Deo</span><span lang="en">Part</span></th><th><span lang="sr">Sadržaj</span><span lang="en">Contents</span></th></tr></thead><tbody>
+<tr><td><span lang="sr">kod</span><span lang="en">code</span></td><td><span lang="sr">naredbe programa</span><span lang="en">the program's instructions</span></td></tr>
+<tr><td><span lang="sr">podaci</span><span lang="en">data</span></td><td><span lang="sr">globalne promenljive</span><span lang="en">global variables</span></td></tr>
+<tr><td><span lang="sr">hip (heap)</span><span lang="en">heap</span></td><td><span lang="sr">memorija koju program traži dok radi</span><span lang="en">memory requested while running</span></td></tr>
+<tr><td><span lang="sr">stek (stack)</span><span lang="en">stack</span></td><td><span lang="sr">lokalne promenljive i pozivi funkcija</span><span lang="en">local variables and function calls</span></td></tr>
+</tbody></table></div></div><div><div class="tbl-wrap"><table class="scale free os-t"><caption><span lang="sr">Šta piše u PCB-u</span><span lang="en">What the PCB holds</span></caption><thead><tr><th><span lang="sr">Podatak</span><span lang="en">Item</span></th><th><span lang="sr">Primer</span><span lang="en">Example</span></th></tr></thead><tbody>
+<tr><td><span lang="sr">broj procesa (PID)</span><span lang="en">process number (PID)</span></td><td>4812</td></tr>
+<tr><td><span lang="sr">stanje</span><span lang="en">state</span></td><td><span lang="sr">spreman</span><span lang="en">ready</span></td></tr>
+<tr><td><span lang="sr">registri i sledeća naredba</span><span lang="en">registers and the next instruction</span></td><td><span lang="sr">adresa 0x7FF6…</span><span lang="en">address 0x7FF6…</span></td></tr>
+<tr><td><span lang="sr">prioritet i vlasnik</span><span lang="en">priority and owner</span></td><td><span lang="sr">normalan, ana</span><span lang="en">normal, ana</span></td></tr>
+<tr><td><span lang="sr">otvorene datoteke</span><span lang="en">open files</span></td><td>seminarski.docx</td></tr>
+</tbody></table></div></div></div>
+<p lang="sr">Procese vidiš u <strong>Upravljaču zadataka</strong> (Ctrl + Shift + Esc), a u Linuxu komandama <code>ps</code> i <code>top</code>. Kroz koja stanja proces prolazi učiš u sledećoj lekciji.</p>
+<p lang="en">You can see processes in the <strong>Task Manager</strong> (Ctrl + Shift + Esc), and in Linux with the commands <code>ps</code> and <code>top</code>. The states a process goes through are in the next lesson.</p>
+</div>
+  </div>
+</section>
+
+<section class="sec" id="nit" data-toc>
+  <div class="sec-head">
+    <p class="eyebrow"><b><span lang="sr">Deo 4</span><span lang="en">Part 4</span></b> · <span lang="sr">posao unutar procesa</span><span lang="en">work inside a process</span></p>
+    <h2><span lang="sr">Šta je nit</span><span lang="en">What a thread is</span></h2>
+  </div>
+  <div class="grid nolab">
+<div class="intro">
+<p lang="sr"><strong>Nit</strong> (thread) je tok izvršavanja unutar procesa. Svaki proces ima bar jednu nit, a može da ih ima mnogo. Primer: u programu za pisanje jedna nit prima slova sa tastature, druga proverava pravopis, a treća povremeno čuva dokument.</p>
+<p lang="en">A <strong>thread</strong> is a flow of execution inside a process. Every process has at least one thread and can have many. For example, in a word processor one thread takes letters from the keyboard, another checks spelling, and a third saves the document now and then.</p>
+<figure class="fig" style="max-width:820px"><div class="os-scroll"><svg class="dg" viewBox="0 0 640 250" role="img" aria-label="Proces sa jednom i proces sa tri niti / A process with one thread and a process with three threads">
+<rect x="8" y="8" width="290" height="234" rx="6" class="fills" stroke="var(--rule)"/><text x="153" y="30" text-anchor="middle" lang="sr">proces sa jednom niti</text><text x="153" y="30" text-anchor="middle" lang="en">process with one thread</text>
+<rect x="24" y="46" width="258" height="44" rx="6" class="fillfs" stroke="var(--field)"/><text x="153" y="73" text-anchor="middle" class="sm" lang="sr">kod · podaci · datoteke</text><text x="153" y="73" text-anchor="middle" class="sm" lang="en">code · data · files</text>
+<rect x="98" y="104" width="110" height="122" rx="6" class="fillcs" stroke="var(--copper)"/><text x="153" y="126" text-anchor="middle" class="cu" lang="sr">nit</text><text x="153" y="126" text-anchor="middle" class="cu" lang="en">thread</text><text x="153" y="152" text-anchor="middle" class="sm" lang="sr">registri</text><text x="153" y="152" text-anchor="middle" class="sm" lang="en">registers</text><text x="153" y="172" text-anchor="middle" class="sm" lang="sr">stek</text><text x="153" y="172" text-anchor="middle" class="sm" lang="en">stack</text>
+<path class="wc" d="M138 190q8 -8 15 0t15 0"/><path class="wc" d="M138 206q8 -8 15 0t15 0"/>
+<rect x="342" y="8" width="290" height="234" rx="6" class="fills" stroke="var(--rule)"/><text x="487" y="30" text-anchor="middle" lang="sr">proces sa tri niti</text><text x="487" y="30" text-anchor="middle" lang="en">process with three threads</text>
+<rect x="358" y="46" width="258" height="44" rx="6" class="fillfs" stroke="var(--field)"/><text x="487" y="73" text-anchor="middle" class="sm" lang="sr">kod · podaci · datoteke (zajedničko)</text><text x="487" y="73" text-anchor="middle" class="sm" lang="en">code · data · files (shared)</text>
+<rect x="358" y="104" width="82" height="122" rx="6" class="fillcs" stroke="var(--copper)"/><text x="399" y="126" text-anchor="middle" class="sm cu" lang="sr">nit 1</text><text x="399" y="126" text-anchor="middle" class="sm cu" lang="en">thread 1</text><text x="399" y="152" text-anchor="middle" class="sm" lang="sr">registri</text><text x="399" y="152" text-anchor="middle" class="sm" lang="en">registers</text><text x="399" y="172" text-anchor="middle" class="sm" lang="sr">stek</text><text x="399" y="172" text-anchor="middle" class="sm" lang="en">stack</text><path class="wc" d="M384 190q8 -8 15 0t15 0"/><path class="wc" d="M384 206q8 -8 15 0t15 0"/><rect x="446" y="104" width="82" height="122" rx="6" class="fillcs" stroke="var(--copper)"/><text x="487" y="126" text-anchor="middle" class="sm cu" lang="sr">nit 2</text><text x="487" y="126" text-anchor="middle" class="sm cu" lang="en">thread 2</text><text x="487" y="152" text-anchor="middle" class="sm" lang="sr">registri</text><text x="487" y="152" text-anchor="middle" class="sm" lang="en">registers</text><text x="487" y="172" text-anchor="middle" class="sm" lang="sr">stek</text><text x="487" y="172" text-anchor="middle" class="sm" lang="en">stack</text><path class="wc" d="M472 190q8 -8 15 0t15 0"/><path class="wc" d="M472 206q8 -8 15 0t15 0"/><rect x="534" y="104" width="82" height="122" rx="6" class="fillcs" stroke="var(--copper)"/><text x="575" y="126" text-anchor="middle" class="sm cu" lang="sr">nit 3</text><text x="575" y="126" text-anchor="middle" class="sm cu" lang="en">thread 3</text><text x="575" y="152" text-anchor="middle" class="sm" lang="sr">registri</text><text x="575" y="152" text-anchor="middle" class="sm" lang="en">registers</text><text x="575" y="172" text-anchor="middle" class="sm" lang="sr">stek</text><text x="575" y="172" text-anchor="middle" class="sm" lang="en">stack</text><path class="wc" d="M560 190q8 -8 15 0t15 0"/><path class="wc" d="M560 206q8 -8 15 0t15 0"/>
+</svg></div><figcaption><span lang="sr">Niti istog procesa dele kod, podatke i otvorene datoteke, a svaka ima svoje registre i svoj stek.</span><span lang="en">Threads of the same process share the code, data and open files, but each has its own registers and its own stack.</span></figcaption></figure>
+<div class="tbl-wrap"><table class="scale free os-t"><caption><span lang="sr">Proces i nit</span><span lang="en">A process and a thread</span></caption><thead><tr><th><span lang="sr">Osobina</span><span lang="en">Property</span></th><th><span lang="sr">Proces</span><span lang="en">Process</span></th><th><span lang="sr">Nit</span><span lang="en">Thread</span></th></tr></thead><tbody>
+<tr><td><span lang="sr">memorija</span><span lang="en">memory</span></td><td><span lang="sr">svoja, odvojena od drugih</span><span lang="en">its own, separate from others</span></td><td><span lang="sr">zajednička sa ostalim nitima procesa</span><span lang="en">shared with the other threads of the process</span></td></tr>
+<tr><td><span lang="sr">pravljenje i prebacivanje</span><span lang="en">creating and switching</span></td><td><span lang="sr">sporije</span><span lang="en">slower</span></td><td><span lang="sr">brže</span><span lang="en">faster</span></td></tr>
+<tr><td><span lang="sr">razmena podataka</span><span lang="en">exchanging data</span></td><td><span lang="sr">samo uz pomoć OS-a (IPC)</span><span lang="en">only with the help of the OS (IPC)</span></td><td><span lang="sr">direktno, preko zajedničkih promenljivih</span><span lang="en">directly, through shared variables</span></td></tr>
+<tr><td><span lang="sr">ako dođe do greške</span><span lang="en">if an error happens</span></td><td><span lang="sr">pada samo taj proces</span><span lang="en">only that process crashes</span></td><td><span lang="sr">obično pada ceo proces</span><span lang="en">usually the whole process crashes</span></td></tr>
+</tbody></table></div>
+</div>
+  </div>
+</section>
+
+<section class="sec" id="sinhronizacija" data-toc>
+  <div class="sec-head">
+    <p class="eyebrow"><b><span lang="sr">Deo 5</span><span lang="en">Part 5</span></b> · <span lang="sr">red kod zajedničkih podataka</span><span lang="en">order around shared data</span></p>
+    <h2><span lang="sr">Sinhronizacija</span><span lang="en">Synchronization</span></h2>
+  </div>
+  <div class="grid">
+<div class="intro">
+<p lang="sr">Zajednička memorija niti je brza, ali opasna. Naredba <code>brojač = brojač + 1</code> se zapravo sastoji od tri koraka: pročitaj, saberi, upiši. Ako se dve niti umešaju jedna drugoj između tih koraka, jedno uvećanje se izgubi. To je <strong>trka</strong> (race condition).</p>
+<p lang="en">Memory shared by threads is fast but dangerous. The statement <code>counter = counter + 1</code> really has three steps: read, add, write. If two threads get in each other's way between those steps, one increment is lost. This is a <strong>race condition</strong>.</p>
+<p lang="sr">Deo programa koji koristi zajednički podatak zove se <strong>kritična sekcija</strong>. Pravilo je <strong>međusobno isključenje</strong>: u kritičnoj sekciji sme da bude samo jedna nit.</p>
+<p lang="en">The part of a program that uses the shared data is called the <strong>critical section</strong>. The rule is <strong>mutual exclusion</strong>: only one thread may be in the critical section.</p>
+<ul class="plain" lang="sr"><li><strong>Katanac</strong> (mutex): ko ga prvi zaključa, ulazi. Ostali čekaju dok se ne otključa.</li><li><strong>Semafor</strong>: brojač slobodnih mesta. Vrednost 3 znači da mogu da uđu još tri niti, a 0 da se čeka.</li></ul>
+<ul class="plain" lang="en"><li><strong>Lock</strong> (mutex): whoever locks it first goes in. The others wait until it is unlocked.</li><li><strong>Semaphore</strong>: a counter of free places. The value 3 means three more threads can enter, and 0 means wait.</li></ul>
+</div>
+<figure class="lab" id="lab-niti">
+<div class="os-race">
+<div class="os-th" id="nt-t1"></div>
+<div class="os-shared"><span class="eyebrow"><span lang="sr">zajednički brojač</span><span lang="en">shared counter</span></span><b id="nt-count">0</b><span class="os-lock" id="nt-lockst"></span></div>
+<div class="os-th" id="nt-t2"></div>
+</div>
+<div class="controls">
+<div class="btns"><button type="button" class="btn primary" id="nt-1"><span lang="sr">Nit 1: sledeći korak</span><span lang="en">Thread 1: next step</span></button><button type="button" class="btn primary" id="nt-2"><span lang="sr">Nit 2: sledeći korak</span><span lang="en">Thread 2: next step</span></button></div>
+<div class="btns"><label class="switch"><input type="checkbox" id="nt-lock"> <span lang="sr">Koristi katanac</span><span lang="en">Use a lock</span></label><button type="button" class="btn" id="nt-rand"><span lang="sr">Pusti nasumično</span><span lang="en">Run at random</span></button><button type="button" class="btn" id="nt-reset"><span lang="sr">Ispočetka</span><span lang="en">Start over</span></button></div>
+</div>
+<div class="readout" aria-live="polite"><div class="calc" id="lab-niti-calc"></div><div class="result" id="lab-niti-result"></div><div class="calc" id="lab-niti-note"></div></div>
+<figcaption><span lang="sr">Ti si raspoređivač: biraš koja nit radi sledeći korak. Svaka nit dva puta uvećava brojač, pa na kraju treba da bude 4. Pokušaj da „izgubiš” jedno uvećanje, a onda uključi katanac.</span><span lang="en">You are the scheduler: you choose which thread does the next step. Each thread increments the counter twice, so the final value should be 4. Try to "lose" an increment, then turn on the lock.</span></figcaption>
+</figure>
+<div class="rest">
+<h3><span lang="sr">Zastoj (deadlock)</span><span lang="en">Deadlock</span></h3>
+<p lang="sr">Katanci donose i novu opasnost. Nit A drži štampač i čeka skener, a nit B drži skener i čeka štampač. Nijedna ne popušta, pa obe čekaju zauvek: to je <strong>zastoj</strong>. Do njega dolazi samo ako su ispunjena sva četiri uslova:</p>
+<p lang="en">Locks bring a new danger. Thread A holds the printer and waits for the scanner, while thread B holds the scanner and waits for the printer. Neither gives way, so both wait forever: this is a <strong>deadlock</strong>. It happens only when all four conditions are met:</p>
+<ol class="plain" lang="sr"><li>resurs može da koristi samo jedan (međusobno isključenje);</li><li>ko drži jedan resurs, čeka i drugi (držanje i čekanje);</li><li>resurs ne može nasilno da se oduzme;</li><li>čekanje se zatvara u krug: A čeka B, a B čeka A.</li></ol>
+<ol class="plain" lang="en"><li>only one can use the resource (mutual exclusion);</li><li>whoever holds one resource also waits for another (hold and wait);</li><li>a resource cannot be taken away by force;</li><li>the waiting forms a circle: A waits for B, and B waits for A.</li></ol>
+<p lang="sr">Najlakša odbrana je da svi uzimaju resurse <strong>istim redom</strong>: uvek prvo štampač, pa skener. Tada krug ne može da nastane.</p>
+<p lang="en">The easiest defence is for everyone to take resources <strong>in the same order</strong>: always the printer first, then the scanner. Then no circle can form.</p>
+</div>
+  </div>
+</section>
+
+<section class="sec" id="komunikacija" data-toc>
+  <div class="sec-head">
+    <p class="eyebrow"><b><span lang="sr">Deo 6</span><span lang="en">Part 6</span></b> · <span lang="sr">razgovor između procesa</span><span lang="en">processes talking</span></p>
+    <h2><span lang="sr">Komunikacija procesa</span><span lang="en">Process communication</span></h2>
+  </div>
+  <div class="grid nolab">
+<div class="intro">
+<p lang="sr">Procesi imaju odvojenu memoriju, pa jedan ne može da pročita podatke drugog. Kad treba da sarađuju, koriste <strong>međuprocesnu komunikaciju</strong> (IPC), koju obezbeđuje OS.</p>
+<p lang="en">Processes have separate memory, so one cannot read another's data. When they need to work together, they use <strong>inter-process communication</strong> (IPC), which the OS provides.</p>
+<figure class="fig" style="max-width:820px"><div class="os-scroll"><svg class="dg" viewBox="0 0 640 200" role="img" aria-label="Deljena memorija, cev i red poruka / Shared memory, a pipe and a message queue"><defs><marker id="ipc" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="7" markerHeight="7" orient="auto"><path d="M0 0L10 5L0 10z" fill="var(--copper)"/></marker></defs>
+<g><text x="105" y="18" text-anchor="middle" lang="sr">deljena memorija</text><text x="105" y="18" text-anchor="middle" lang="en">shared memory</text><rect x="10" y="40" width="66" height="44" rx="6" class="fillfs" stroke="var(--field)"/><text x="43" y="67" text-anchor="middle">A</text><rect x="134" y="40" width="66" height="44" rx="6" class="fillfs" stroke="var(--field)"/><text x="167" y="67" text-anchor="middle">B</text><rect x="56" y="122" width="98" height="44" rx="6" class="fillcs" stroke="var(--copper)"/><text x="105" y="149" text-anchor="middle" class="sm" lang="sr">isti deo RAM-a</text><text x="105" y="149" text-anchor="middle" class="sm" lang="en">the same RAM</text>
+<line class="wc" x1="46" y1="86" x2="82" y2="119" marker-end="url(#ipc)"/><line class="wc" x1="164" y1="86" x2="128" y2="119" marker-end="url(#ipc)"/><text x="105" y="190" text-anchor="middle" class="sm mu" lang="sr">najbrže, traži katanac</text><text x="105" y="190" text-anchor="middle" class="sm mu" lang="en">fastest, needs a lock</text></g>
+<g transform="translate(215 0)"><text x="105" y="18" text-anchor="middle" lang="sr">cev (pipe)</text><text x="105" y="18" text-anchor="middle" lang="en">pipe</text><rect x="10" y="72" width="66" height="44" rx="6" class="fillfs" stroke="var(--field)"/><text x="43" y="99" text-anchor="middle">A</text><rect x="134" y="72" width="66" height="44" rx="6" class="fillfs" stroke="var(--field)"/><text x="167" y="99" text-anchor="middle">B</text><line class="wc" x1="78" y1="94" x2="130" y2="94" marker-end="url(#ipc)"/><rect x="82" y="120" width="46" height="18" rx="6" class="fillcs" stroke="var(--copper)"/><text x="105" y="133" text-anchor="middle" class="sm" lang="sr">bajtovi</text><text x="105" y="133" text-anchor="middle" class="sm" lang="en">bytes</text><text x="105" y="190" text-anchor="middle" class="sm mu" lang="sr">jedan smer, redom</text><text x="105" y="190" text-anchor="middle" class="sm mu" lang="en">one way, in order</text></g>
+<g transform="translate(430 0)"><text x="105" y="18" text-anchor="middle" lang="sr">red poruka</text><text x="105" y="18" text-anchor="middle" lang="en">message queue</text><rect x="10" y="72" width="66" height="44" rx="6" class="fillfs" stroke="var(--field)"/><text x="43" y="99" text-anchor="middle">A</text><rect x="134" y="72" width="66" height="44" rx="6" class="fillfs" stroke="var(--field)"/><text x="167" y="99" text-anchor="middle">B</text><rect x="84" y="60" width="42" height="19" rx="6" class="fillcs" stroke="var(--copper)"/><text x="105" y="74" text-anchor="middle" class="sm">p3</text><rect x="84" y="84" width="42" height="19" rx="6" class="fillcs" stroke="var(--copper)"/><text x="105" y="98" text-anchor="middle" class="sm">p2</text><rect x="84" y="108" width="42" height="19" rx="6" class="fillcs" stroke="var(--copper)"/><text x="105" y="122" text-anchor="middle" class="sm">p1</text><text x="105" y="190" text-anchor="middle" class="sm mu" lang="sr">poruke čekaju u jezgru</text><text x="105" y="190" text-anchor="middle" class="sm mu" lang="en">messages wait in the kernel</text></g>
+</svg></div><figcaption><span lang="sr">Tri najčešća načina razmene podataka između procesa A i B.</span><span lang="en">The three most common ways for processes A and B to exchange data.</span></figcaption></figure>
+<div class="tbl-wrap"><table class="scale free os-t"><caption><span lang="sr">Načini komunikacije</span><span lang="en">Ways to communicate</span></caption><thead><tr><th><span lang="sr">Način</span><span lang="en">Way</span></th><th><span lang="sr">Kako radi</span><span lang="en">How it works</span></th><th><span lang="sr">Primer</span><span lang="en">Example</span></th></tr></thead><tbody>
+<tr><td><span lang="sr">deljena memorija</span><span lang="en">shared memory</span></td><td><span lang="sr">oba procesa vide isti deo RAM-a</span><span lang="en">both processes see the same part of RAM</span></td><td><span lang="sr">program za video i program koji crta prozore</span><span lang="en">a video player and the program that draws the windows</span></td></tr>
+<tr><td><span lang="sr">cev (pipe)</span><span lang="en">pipe</span></td><td><span lang="sr">izlaz jednog programa ide na ulaz drugog</span><span lang="en">the output of one program goes to the input of another</span></td><td><code>dir | sort</code></td></tr>
+<tr><td><span lang="sr">red poruka</span><span lang="en">message queue</span></td><td><span lang="sr">pošiljalac ostavi poruku, primalac je uzme kad stigne</span><span lang="en">the sender leaves a message, the receiver takes it when ready</span></td><td><span lang="sr">red za štampu</span><span lang="en">the print queue</span></td></tr>
+<tr><td><span lang="sr">soket (socket)</span><span lang="en">socket</span></td><td><span lang="sr">veza preko mreže, i između različitih računara</span><span lang="en">a connection over the network, also between different computers</span></td><td><span lang="sr">pregledač i veb-server</span><span lang="en">a browser and a web server</span></td></tr>
+<tr><td><span lang="sr">signal</span><span lang="en">signal</span></td><td><span lang="sr">kratko obaveštenje bez podataka</span><span lang="en">a short notice without data</span></td><td><span lang="sr">Ctrl + C prekida program</span><span lang="en">Ctrl + C stops a program</span></td></tr>
+</tbody></table></div>
+<div class="rule-box blue"><p class="eyebrow"><span lang="sr">Proizvođač i potrošač</span><span lang="en">Producer and consumer</span></p><p lang="sr">Čest zadatak: jedan proces pravi podatke, drugi ih troši, a između je bafer sa ograničenim brojem mesta. Kad je bafer <strong>pun</strong>, proizvođač čeka; kad je <strong>prazan</strong>, čeka potrošač. Ovde se spajaju komunikacija (bafer) i sinhronizacija (dva semafora: slobodna i popunjena mesta).</p>
+<p lang="en">A common task: one process makes data, another uses it, and between them is a buffer with a limited number of places. When the buffer is <strong>full</strong>, the producer waits; when it is <strong>empty</strong>, the consumer waits. Communication (the buffer) and synchronization (two semaphores: free and filled places) come together here.</p></div>
+</div>
+  </div>
+</section>
+
+<section class="sec" id="primeri" data-toc>
+  <div class="sec-head">
+    <p class="eyebrow"><b><span lang="sr">Deo 7</span><span lang="en">Part 7</span></b> · <span lang="sr">vežbaj</span><span lang="en">practice</span></p>
+    <h2><span lang="sr">Rešeni primeri</span><span lang="en">Worked examples</span></h2>
+  </div>
+  <div class="grid nolab">
+<div class="rest">
+<div class="ex"><h4><span lang="sr">Primer 1 · kvant i odziv</span><span lang="en">Example 1 · time slice and response</span></h4><p class="given" lang="sr">Dato: n = 5 programa, kvant q = 20 ms, prebacivanje s = 1 ms. Koliko program čeka na svoj red i koliko se vremena korisno troši?</p>
+<p class="given" lang="en">Given: n = 5 programs, slice q = 20 ms, switching s = 1 ms. How long does a program wait for its turn, and how much of the time is useful?</p><ol lang="sr"><li>Jedan krug traje \(5\cdot(20+1) = 105\) ms.</li><li>Program radi 20 ms, pa čeka \(105 - 20 = 85\) ms.</li><li>\(\eta = 20/21 \approx 0{,}95\).</li></ol>
+<ol lang="en"><li>One round takes \(5\cdot(20+1) = 105\) ms.</li><li>The program runs for 20 ms, so it waits \(105 - 20 = 85\) ms.</li><li>\(\eta = 20/21 \approx 0.95\).</li></ol><p class="answer"><span lang="sr">čeka 85 ms, korisno je oko 95 % vremena</span><span lang="en">it waits 85 ms, about 95 % of the time is useful</span></p></div><div class="ex"><h4><span lang="sr">Primer 2 · proces ili nit</span><span lang="en">Example 2 · process or thread</span></h4><p class="given" lang="sr">Dato: pregledač otvara svaki sajt u posebnom procesu, a unutar sajta posebne niti učitavaju slike. Zašto baš tako?</p>
+<p class="given" lang="en">Given: a browser opens every site in a separate process, while separate threads load the images inside a site. Why this way?</p><ol lang="sr"><li>Sajtovi ne smeju da čitaju podatke jedan drugog: trebaju odvojene memorije, znači procesi.</li><li>Ako jedan sajt padne, ostali rade dalje.</li><li>Slike pripadaju istom sajtu i dele podatke, pa su niti jednostavnije i brže.</li></ol>
+<ol lang="en"><li>Sites must not read each other's data: they need separate memories, so processes.</li><li>If one site crashes, the others keep working.</li><li>The images belong to the same site and share data, so threads are simpler and faster.</li></ol><p class="answer"><span lang="sr">proces zbog zaštite, nit zbog brzine</span><span lang="en">a process for protection, a thread for speed</span></p></div><div class="ex"><h4><span lang="sr">Primer 3 · izgubljeno uvećanje</span><span lang="en">Example 3 · a lost increment</span></h4><p class="given" lang="sr">Dato: brojač = 7. Nit 1 pročita 7, zatim nit 2 pročita 7. Obe saberu i upišu. Koliko je brojač, a koliko bi trebalo?</p>
+<p class="given" lang="en">Given: counter = 7. Thread 1 reads 7, then thread 2 reads 7. Both add and write. What is the counter, and what should it be?</p><ol lang="sr"><li>Nit 1 računa 7 + 1 = 8 i upisuje 8.</li><li>Nit 2 i dalje ima staru vrednost 7, računa 8 i upisuje 8.</li><li>Dva uvećanja su dala samo jedno.</li></ol>
+<ol lang="en"><li>Thread 1 computes 7 + 1 = 8 and writes 8.</li><li>Thread 2 still has the old value 7, computes 8 and writes 8.</li><li>Two increments gave only one.</li></ol><p class="answer"><span lang="sr">brojač je 8, a trebalo bi 9; rešenje je katanac</span><span lang="en">the counter is 8 but should be 9; the fix is a lock</span></p></div>
+</div>
+  </div>
+</section>
+
+<section class="sec" id="greske" data-toc>
+  <div class="sec-head">
+    <p class="eyebrow"><b><span lang="sr">Deo 8</span><span lang="en">Part 8</span></b> · <span lang="sr">pazi</span><span lang="en">watch out</span></p>
+    <h2><span lang="sr">Česte greške</span><span lang="en">Common mistakes</span></h2>
+  </div>
+  <div class="grid nolab">
+<div class="rest">
+<ul class="pitfalls" lang="sr"><li><div><b>Program i proces kao ista stvar.</b> Program je datoteka, a proces je program koji radi. Jedan program može da ima više procesa.</div></li><li><div><b>„Svaka nit ima svoju memoriju.”</b> Svaka nit ima svoj stek i registre, ali kod, podatke i datoteke deli sa ostalim nitima procesa.</div></li><li><div><b>„Konkurentno znači istovremeno.”</b> Na jednom jezgru se poslovi smenjuju. Zaista istovremeno (paralelno) rade samo na više jezgara.</div></li><li><div><b>„Radilo je sto puta, znači da trke nema.”</b> Trka se javlja samo pri nezgodnom redosledu, pa može da se pokaže tek na hiljaditom pokretanju.</div></li><li><div><b>Zaboravljeno otključavanje.</b> Ako nit ne otključa katanac, sve ostale čekaju zauvek.</div></li></ul>
+<ul class="pitfalls" lang="en"><li><div><b>A program and a process as the same thing.</b> A program is a file, a process is a program that is running. One program can have several processes.</div></li><li><div><b>"Every thread has its own memory."</b> Every thread has its own stack and registers, but it shares the code, data and files with the other threads of the process.</div></li><li><div><b>"Concurrent means simultaneous."</b> On one core the jobs take turns. They run truly at the same time (in parallel) only on several cores.</div></li><li><div><b>"It worked a hundred times, so there is no race."</b> A race shows up only with an unlucky order, so it may appear only on the thousandth run.</div></li><li><div><b>Forgetting to unlock.</b> If a thread does not release the lock, all the others wait forever.</div></li></ul>
+</div>
+  </div>
+</section>
+
+<section class="sec" id="sazetak" data-toc>
+  <div class="sec-head">
+    <p class="eyebrow"><b><span lang="sr">Deo 9</span><span lang="en">Part 9</span></b> · <span lang="sr">ukratko</span><span lang="en">in short</span></p>
+    <h2><span lang="sr">Sažetak</span><span lang="en">Summary</span></h2>
+  </div>
+  <div class="grid nolab">
+<div class="rest">
+<div class="summary"><ul lang="sr"><li>Funkcije OS-a: upravljanje procesima, memorijom, datotekama i uređajima, zaštita, mreža i korisnički interfejs.</li><li>Karakteristike: konkurentnost, deljenje resursa, dugotrajno čuvanje podataka i nedeterminizam.</li><li>Kvant vremena je kompromis: mali daje brz odziv, veliki manje gubitka na promenu konteksta.</li><li>Proces je program u izvršavanju sa svojom memorijom i PCB-om; nit je tok izvršavanja unutar procesa.</li><li>Zajednički podatak se štiti međusobnim isključenjem: katancem ili semaforom. Zastoj je kružno čekanje.</li><li>Procesi komuniciraju preko deljene memorije, cevi, redova poruka, soketa i signala.</li></ul>
+<ul lang="en"><li>Functions of an OS: managing processes, memory, files and devices, protection, networking and the user interface.</li><li>Characteristics: concurrency, resource sharing, long-term storage and nondeterminism.</li><li>The time slice is a compromise: a small one gives a quick response, a large one loses less on context switches.</li><li>A process is a running program with its own memory and PCB; a thread is a flow of execution inside a process.</li><li>Shared data is protected by mutual exclusion: a lock or a semaphore. A deadlock is waiting in a circle.</li><li>Processes communicate through shared memory, pipes, message queues, sockets and signals.</li></ul></div>
+</div>
+  </div>
+</section>
+
+<section id="test" data-test="OS02" data-toc data-toc-sr="Test" data-toc-en="Test"></section>
+<nav class="pager" data-slot="pager"></nav>
+</main>
+<div id="site-footer"></div>
+<script src="../config.js"></script>
+<script src="../assets/js/lessons.js"></script>
+<script src="../assets/vendor/katex/katex.min.js"></script>
+<script src="../assets/vendor/katex/auto-render.min.js"></script>
+<script src="../assets/js/core.js"></script>
+<script src="../assets/js/lab2d.js"></script>
+<script src="../assets/js/lessons/os-labs.js"></script>
+</body>
+</html>
